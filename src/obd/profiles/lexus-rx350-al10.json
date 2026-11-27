@@ -1,0 +1,4624 @@
+{
+ "id": "lexus-rx350-al10",
+ "name": "Lexus RX350 (AL10, 2010–2015, 2GR-FE, U660E)",
+ "protocol": "6",
+ "license": "Signal definitions derived from OBDb (https://github.com/OBDb), CC BY-SA 4.0",
+ "commands": [
+  {
+   "id": "7B0.2103",
+   "hdr": "7B0",
+   "rax": "7B8",
+   "cmd": "2103",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_TIRE_FR_SPD",
+     "name": "Колело ПД",
+     "nameEn": "Front right wheel speed",
+     "unit": "kilometersPerHour",
+     "bix": 0,
+     "len": 8,
+     "mul": 256,
+     "div": 200,
+     "max": 326.4,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_TIRE_FL_SPD",
+     "name": "Колело ПЛ",
+     "nameEn": "Front left wheel speed",
+     "unit": "kilometersPerHour",
+     "bix": 8,
+     "len": 8,
+     "mul": 256,
+     "div": 200,
+     "max": 326.4,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_TIRE_RR_SPD",
+     "name": "Колело ЗД",
+     "nameEn": "Rear right wheel speed",
+     "unit": "kilometersPerHour",
+     "bix": 16,
+     "len": 8,
+     "mul": 256,
+     "div": 200,
+     "max": 326.4,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_TIRE_RL_SPD",
+     "name": "Колело ЗЛ",
+     "nameEn": "Rear left wheel speed",
+     "unit": "kilometersPerHour",
+     "bix": 24,
+     "len": 8,
+     "mul": 256,
+     "div": 200,
+     "max": 326.4,
+     "group": "ABS / VSC"
+    }
+   ]
+  },
+  {
+   "id": "7B0.2105",
+   "hdr": "7B0",
+   "rax": "7B8",
+   "cmd": "2105",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_DECEL",
+     "name": "Deceleration",
+     "nameEn": "Deceleration",
+     "unit": "metersPerSecondSquared",
+     "bix": 0,
+     "len": 8,
+     "mul": 36.36,
+     "div": 255,
+     "add": -18.18,
+     "min": -18.18,
+     "max": 18.18,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_DECEL_2",
+     "name": "Deceleration 2",
+     "nameEn": "Deceleration 2",
+     "unit": "metersPerSecondSquared",
+     "bix": 8,
+     "len": 8,
+     "mul": 36.36,
+     "div": 255,
+     "add": -18.18,
+     "min": -18.18,
+     "max": 18.18,
+     "group": "ABS / VSC"
+    }
+   ]
+  },
+  {
+   "id": "7B0.2106",
+   "hdr": "7B0",
+   "rax": "7B8",
+   "cmd": "2106",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_YAW_RATE",
+     "name": "Yaw rate sensor",
+     "nameEn": "Yaw rate sensor",
+     "unit": "degrees",
+     "bix": 0,
+     "len": 8,
+     "add": -128,
+     "min": -128,
+     "max": 127,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_YAW_RATE2",
+     "name": "Yaw rate sensor, alternate",
+     "nameEn": "Yaw rate sensor, alternate",
+     "unit": "degrees",
+     "bix": 8,
+     "len": 8,
+     "add": -128,
+     "min": -128,
+     "max": 127,
+     "group": "ABS / VSC"
+    }
+   ]
+  },
+  {
+   "id": "7B0.211D",
+   "hdr": "7B0",
+   "rax": "7B8",
+   "cmd": "211D",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_RESERVOIR_WARNING_SW",
+     "name": "Reservoir warning",
+     "nameEn": "Reservoir warning",
+     "unit": "offon",
+     "bix": 1,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_MAIN_IDLE_SW",
+     "name": "Main idle",
+     "nameEn": "Main idle",
+     "unit": "offon",
+     "bix": 2,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    }
+   ]
+  },
+  {
+   "id": "7B0.211F",
+   "hdr": "7B0",
+   "rax": "7B8",
+   "cmd": "211F",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_STOP_LIGHT_SW",
+     "name": "Stop light",
+     "nameEn": "Stop light",
+     "unit": "offon",
+     "bix": 0,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_PARKING_BRAKE_SW",
+     "name": "Parking brake",
+     "nameEn": "Parking brake",
+     "unit": "offon",
+     "bix": 1,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    }
+   ]
+  },
+  {
+   "id": "7B0.2121",
+   "hdr": "7B0",
+   "rax": "7B8",
+   "cmd": "2121",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_VSS",
+     "name": "Vehicle speed",
+     "nameEn": "Vehicle speed",
+     "unit": "kilometersPerHour",
+     "bix": 0,
+     "len": 8,
+     "mul": 1.28,
+     "max": 326,
+     "group": "ABS / VSC"
+    }
+   ]
+  },
+  {
+   "id": "7B0.213C",
+   "hdr": "7B0",
+   "rax": "7B8",
+   "cmd": "213C",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_STOP_LIGHT_RELAY",
+     "name": "Stop light relay",
+     "nameEn": "Stop light relay",
+     "unit": "offon",
+     "bix": 0,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    }
+   ]
+  },
+  {
+   "id": "7B0.213D",
+   "hdr": "7B0",
+   "rax": "7B8",
+   "cmd": "213D",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_ABS_WARN",
+     "name": "Anti-lock brake system warning light",
+     "nameEn": "Anti-lock brake system warning light",
+     "unit": "offon",
+     "bix": 0,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_BRAKE_WARN",
+     "name": "Brake warning light",
+     "nameEn": "Brake warning light",
+     "unit": "offon",
+     "bix": 1,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_SLIP_WARN",
+     "name": "Slip indicator light",
+     "nameEn": "Slip indicator light",
+     "unit": "offon",
+     "bix": 2,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_BUZZER",
+     "name": "Buzzer",
+     "nameEn": "Buzzer",
+     "unit": "offon",
+     "bix": 3,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_ECB_WARN",
+     "name": "ECB warning light",
+     "nameEn": "ECB warning light",
+     "unit": "offon",
+     "bix": 6,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    }
+   ]
+  },
+  {
+   "id": "7B0.2142",
+   "hdr": "7B0",
+   "rax": "7B8",
+   "cmd": "2142",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_FR_WHEEL_ACCELERATION",
+     "name": "Front right wheel acceleration",
+     "nameEn": "Front right wheel acceleration",
+     "unit": "metersPerSecondSquared",
+     "bix": 0,
+     "len": 8,
+     "mul": 1.56906,
+     "min": -200.83,
+     "max": 199.27,
+     "sign": true,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_FL_WHEEL_ACCELERATION",
+     "name": "Front left wheel acceleration",
+     "nameEn": "Front left wheel acceleration",
+     "unit": "metersPerSecondSquared",
+     "bix": 8,
+     "len": 8,
+     "mul": 1.56906,
+     "min": -200.83,
+     "max": 199.27,
+     "sign": true,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_RR_WHEEL_ACCELERATION",
+     "name": "Rear right wheel acceleration",
+     "nameEn": "Rear right wheel acceleration",
+     "unit": "metersPerSecondSquared",
+     "bix": 16,
+     "len": 8,
+     "mul": 1.56906,
+     "min": -200.83,
+     "max": 199.27,
+     "sign": true,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_RL_WHEEL_ACCELERATION",
+     "name": "Rear left wheel acceleration",
+     "nameEn": "Rear left wheel acceleration",
+     "unit": "metersPerSecondSquared",
+     "bix": 24,
+     "len": 8,
+     "mul": 1.56906,
+     "min": -200.83,
+     "max": 199.27,
+     "sign": true,
+     "group": "ABS / VSC"
+    }
+   ]
+  },
+  {
+   "id": "7B0.2146",
+   "hdr": "7B0",
+   "rax": "7B8",
+   "cmd": "2146",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_ZP_DEC",
+     "name": "Zero point of deceleration",
+     "nameEn": "Zero point of deceleration",
+     "unit": "gravity",
+     "bix": 0,
+     "len": 8,
+     "div": 50,
+     "min": -2.56,
+     "max": 2.54,
+     "sign": true,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_ZP_DEC2",
+     "name": "Zero point of deceleration 2",
+     "nameEn": "Zero point of deceleration 2",
+     "unit": "gravity",
+     "bix": 8,
+     "len": 8,
+     "div": 50,
+     "min": -2.56,
+     "max": 2.54,
+     "sign": true,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_ZP_YAW_RATE",
+     "name": "Zero point of yaw rate",
+     "nameEn": "Zero point of yaw rate",
+     "unit": "degrees",
+     "bix": 16,
+     "len": 8,
+     "add": -128,
+     "min": -128,
+     "max": 127,
+     "group": "ABS / VSC"
+    }
+   ]
+  },
+  {
+   "id": "7B0.2147",
+   "hdr": "7B0",
+   "rax": "7B8",
+   "cmd": "2147",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_LAT_G",
+     "name": "Странично ускорение",
+     "nameEn": "Lateral g",
+     "unit": "gravity",
+     "bix": 0,
+     "len": 8,
+     "div": 50,
+     "min": -2.5,
+     "max": 2.5,
+     "sign": true,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_LNG_G",
+     "name": "Надлъжно ускорение",
+     "nameEn": "Longitudinal g",
+     "unit": "gravity",
+     "bix": 8,
+     "len": 8,
+     "div": 50,
+     "min": -2.5,
+     "max": 2.5,
+     "sign": true,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_YAW_RATE3",
+     "name": "Yaw rate value",
+     "nameEn": "Yaw rate value",
+     "unit": "degrees",
+     "bix": 16,
+     "len": 8,
+     "add": -128,
+     "min": -128,
+     "max": 127,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_STEER_ANGLE",
+     "name": "Ъгъл на волана",
+     "nameEn": "Steering wheel angle",
+     "unit": "degrees",
+     "bix": 24,
+     "len": 16,
+     "div": 10,
+     "add": -3276.8,
+     "min": -3276,
+     "max": 3276,
+     "group": "ABS / VSC"
+    }
+   ]
+  },
+  {
+   "id": "7B0.215A",
+   "hdr": "7B0",
+   "rax": "7B8",
+   "cmd": "215A",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_TRC_TRAC",
+     "name": "Traction control, status",
+     "nameEn": "Traction control, status",
+     "unit": "offon",
+     "bix": 0,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_TRC_TRAC_ENGINE",
+     "name": "Traction control, engine status",
+     "nameEn": "Traction control, engine status",
+     "unit": "offon",
+     "bix": 1,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_TRC_TRAC_BRAKE",
+     "name": "Traction control, brake status",
+     "nameEn": "Traction control, brake status",
+     "unit": "offon",
+     "bix": 2,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_FR_WHEEL_VSC",
+     "name": "Front right wheel vehicle stability control status",
+     "nameEn": "Front right wheel vehicle stability control status",
+     "unit": "offon",
+     "bix": 8,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_FL_WHEEL_VSC",
+     "name": "Front left wheel vehicle stability control status",
+     "nameEn": "Front left wheel vehicle stability control status",
+     "unit": "offon",
+     "bix": 9,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_RR_WHEEL_VSC",
+     "name": "Rear right wheel vehicle stability control status",
+     "nameEn": "Rear right wheel vehicle stability control status",
+     "unit": "offon",
+     "bix": 10,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_RL_WHEEL_VSC",
+     "name": "Rear left wheel vehicle stability control status",
+     "nameEn": "Rear left wheel vehicle stability control status",
+     "unit": "offon",
+     "bix": 11,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    }
+   ]
+  },
+  {
+   "id": "7B0.215F",
+   "hdr": "7B0",
+   "rax": "7B8",
+   "cmd": "215F",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_FR_WHEEL_ABS_CTRL",
+     "name": "Front right wheel ABS status",
+     "nameEn": "Front right wheel ABS status",
+     "unit": "offon",
+     "bix": 0,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_FL_WHEEL_ABS_CTRL",
+     "name": "Front left wheel ABS status",
+     "nameEn": "Front left wheel ABS status",
+     "unit": "offon",
+     "bix": 1,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_RR_WHEEL_ABS_CTRL",
+     "name": "Rear right wheel ABS status",
+     "nameEn": "Rear right wheel ABS status",
+     "unit": "offon",
+     "bix": 2,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_RL_WHEEL_ABS_CTRL",
+     "name": "Rear left wheel ABS status",
+     "nameEn": "Rear left wheel ABS status",
+     "unit": "offon",
+     "bix": 3,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_RR_WHEEL_EBD_CTRL",
+     "name": "Rear right wheel EBS status",
+     "nameEn": "Rear right wheel EBS status",
+     "unit": "offon",
+     "bix": 6,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_RL_WHEEL_EBD_CTRL",
+     "name": "Rear left wheel EBS status",
+     "nameEn": "Rear left wheel EBS status",
+     "unit": "offon",
+     "bix": 7,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_BA_CTRL_STATUS",
+     "name": "Brake assist status",
+     "nameEn": "Brake assist status",
+     "unit": "offon",
+     "bix": 11,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_PBA_CTRL_STATUS",
+     "name": "Predictive brake assist status",
+     "nameEn": "Predictive brake assist status",
+     "unit": "offon",
+     "bix": 12,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    }
+   ]
+  },
+  {
+   "id": "7B0.21BE",
+   "hdr": "7B0",
+   "rax": "7B8",
+   "cmd": "21BE",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_FR_VSS_OPEN",
+     "name": "Front right wheel speed?",
+     "nameEn": "Front right wheel speed?",
+     "unit": "noyes",
+     "bix": 0,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_FL_VSS_OPEN",
+     "name": "Front left wheel speed?",
+     "nameEn": "Front left wheel speed?",
+     "unit": "noyes",
+     "bix": 1,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_RR_VSS_OPEN",
+     "name": "Rear right wheel speed?",
+     "nameEn": "Rear right wheel speed?",
+     "unit": "noyes",
+     "bix": 2,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_RL_VSS_OPEN",
+     "name": "Rear left wheel speed?",
+     "nameEn": "Rear left wheel speed?",
+     "unit": "noyes",
+     "bix": 3,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_YAW_RATE_OPEN_ERROR",
+     "name": "Yaw rate, error?",
+     "nameEn": "Yaw rate, error?",
+     "unit": "noyes",
+     "bix": 5,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_DECELERATION_OPEN",
+     "name": "Deceleration open",
+     "nameEn": "Deceleration open",
+     "unit": "noyes",
+     "bix": 6,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_MASTER_CYLINDER_OPEN",
+     "name": "Master cylinder open",
+     "nameEn": "Master cylinder open",
+     "unit": "noyes",
+     "bix": 8,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_STROKE_OPEN",
+     "name": "Stroke open",
+     "nameEn": "Stroke open",
+     "unit": "noyes",
+     "bix": 10,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_FR_WHEEL_CYLINDER_OPEN",
+     "name": "Front right wheel cylinder open",
+     "nameEn": "Front right wheel cylinder open",
+     "unit": "noyes",
+     "bix": 12,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_ACCUMULATOR_OPEN",
+     "name": "Accumulator open",
+     "nameEn": "Accumulator open",
+     "unit": "noyes",
+     "bix": 16,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    },
+    {
+     "id": "RX_HV_COMM_OPEN",
+     "name": "Hydraulic valve, communication open",
+     "nameEn": "Hydraulic valve, communication open",
+     "unit": "noyes",
+     "bix": 17,
+     "len": 1,
+     "max": 1,
+     "group": "ABS / VSC"
+    }
+   ]
+  },
+  {
+   "id": "7C4.2143",
+   "hdr": "7C4",
+   "rax": "7CC",
+   "cmd": "2143",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_AIR_OUTLET_SERVO_PULSE_D",
+     "name": "Air outlet servo pulse, driver",
+     "nameEn": "Air outlet servo pulse, driver",
+     "unit": "scalar",
+     "bix": 0,
+     "len": 8,
+     "max": 255,
+     "group": "Климатик"
+    },
+    {
+     "id": "RX_AIR_OUTLET_SERVO_ACTU_PULSE_D",
+     "name": "Air outlet servo actual pulse, driver",
+     "nameEn": "Air outlet servo actual pulse, driver",
+     "unit": "scalar",
+     "bix": 8,
+     "len": 8,
+     "max": 255,
+     "group": "Климатик"
+    }
+   ]
+  },
+  {
+   "id": "7C4.2144",
+   "hdr": "7C4",
+   "rax": "7CC",
+   "cmd": "2144",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_AIR_INLET_DAMPER_TARGET_PULSE",
+     "name": "Air inlet damper target pulse",
+     "nameEn": "Air inlet damper target pulse",
+     "unit": "scalar",
+     "bix": 0,
+     "len": 8,
+     "max": 255,
+     "group": "Климатик"
+    },
+    {
+     "id": "RX_AIR_INLET_DAMPER_ACTUAL_PULSE",
+     "name": "Air inlet damper actual pulse",
+     "nameEn": "Air inlet damper actual pulse",
+     "unit": "scalar",
+     "bix": 8,
+     "len": 8,
+     "max": 255,
+     "group": "Климатик"
+    }
+   ]
+  },
+  {
+   "id": "7C4.214C",
+   "hdr": "7C4",
+   "rax": "7CC",
+   "cmd": "214C",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_EVAP_TARGET_T",
+     "name": "Evaporator target temperature",
+     "nameEn": "Evaporator target temperature",
+     "unit": "scalar",
+     "bix": 0,
+     "len": 16,
+     "div": 100,
+     "add": -327.68,
+     "min": -327.68,
+     "max": 327.67,
+     "group": "Климатик"
+    }
+   ]
+  },
+  {
+   "id": "7C4.2121",
+   "hdr": "7C4",
+   "rax": "7CC",
+   "cmd": "2121",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_CABIN_T",
+     "name": "Купе",
+     "nameEn": "Cabin temperature",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 8,
+     "mul": 63.75,
+     "div": 255,
+     "add": -6.5,
+     "min": -6.5,
+     "max": 57.25,
+     "group": "Климатик"
+    }
+   ]
+  },
+  {
+   "id": "7C4.2122",
+   "hdr": "7C4",
+   "rax": "7CC",
+   "cmd": "2122",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_AAT_7C4",
+     "name": "Навън",
+     "nameEn": "Ambient air temperature",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 8,
+     "mul": 89.25,
+     "div": 255,
+     "add": -23.3,
+     "min": -23.3,
+     "max": 65.95,
+     "group": "Климатик"
+    }
+   ]
+  },
+  {
+   "id": "7C4.2124",
+   "hdr": "7C4",
+   "rax": "7CC",
+   "cmd": "2124",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_SOLAR_DRIVER",
+     "name": "Solar sensor, driver side",
+     "nameEn": "Solar sensor, driver side",
+     "unit": "scalar",
+     "bix": 0,
+     "len": 8,
+     "max": 255,
+     "group": "Климатик"
+    }
+   ]
+  },
+  {
+   "id": "7C4.2126",
+   "hdr": "7C4",
+   "rax": "7CC",
+   "cmd": "2126",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_ECT",
+     "name": "Engine coolant temperature",
+     "nameEn": "Engine coolant temperature",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 8,
+     "mul": 89.25,
+     "div": 255,
+     "add": 1.3,
+     "min": 1.3,
+     "max": 90.55,
+     "group": "Климатик"
+    }
+   ]
+  },
+  {
+   "id": "7C4.2129",
+   "hdr": "7C4",
+   "rax": "7CC",
+   "cmd": "2129",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_T_DRIVER",
+     "name": "Set temperature, driver side",
+     "nameEn": "Set temperature, driver side",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 8,
+     "max": 255,
+     "group": "Климатик"
+    }
+   ]
+  },
+  {
+   "id": "7C4.213C",
+   "hdr": "7C4",
+   "rax": "7CC",
+   "cmd": "213C",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_BLOWER_MOTOR_SPEED_LEVEL",
+     "name": "Blower motor speed level",
+     "nameEn": "Blower motor speed level",
+     "unit": "scalar",
+     "bix": 0,
+     "len": 8,
+     "max": 255,
+     "group": "Климатик"
+    }
+   ]
+  },
+  {
+   "id": "7C4.213D",
+   "hdr": "7C4",
+   "rax": "7CC",
+   "cmd": "213D",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_ADJUSTED_AMBIENT_T",
+     "name": "Adjusted ambient temperature",
+     "nameEn": "Adjusted ambient temperature",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 8,
+     "mul": 81.6,
+     "div": 255,
+     "add": -30.8,
+     "min": -30.8,
+     "max": 50.8,
+     "group": "Климатик"
+    }
+   ]
+  },
+  {
+   "id": "7C4.214B",
+   "hdr": "7C4",
+   "rax": "7CC",
+   "cmd": "214B",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_EVAP_FIN_THERMISTOR",
+     "name": "Evaporator fin thermistor",
+     "nameEn": "Evaporator fin thermistor",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 8,
+     "mul": 89.25,
+     "div": 255,
+     "add": -29.7,
+     "min": -29.7,
+     "max": 59.55,
+     "group": "Климатик"
+    }
+   ]
+  },
+  {
+   "id": "7C4.2153",
+   "hdr": "7C4",
+   "rax": "7CC",
+   "cmd": "2153",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_REGULATOR_P",
+     "name": "Regulator pressure",
+     "nameEn": "Regulator pressure",
+     "unit": "kilopascal",
+     "bix": 0,
+     "len": 8,
+     "mul": 375105,
+     "div": 25500,
+     "add": -456.68,
+     "min": -456.68,
+     "max": 3294,
+     "group": "Климатик"
+    }
+   ]
+  },
+  {
+   "id": "7D0.2162",
+   "hdr": "7D0",
+   "rax": "7D8",
+   "cmd": "2162",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_PARKING_BRAKE",
+     "name": "Parking brake",
+     "nameEn": "Parking brake",
+     "unit": "offon",
+     "bix": 6,
+     "len": 1,
+     "max": 1,
+     "group": "Ръчна спирачка"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0101",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0101",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "MIL",
+     "name": "Malfunction indicator lamp",
+     "nameEn": "Malfunction indicator lamp",
+     "unit": "offon",
+     "bix": 0,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "DTC_CNT",
+     "name": "Number of DTCs stored in this ECU",
+     "nameEn": "Number of DTCs stored in this ECU",
+     "unit": "scalar",
+     "bix": 1,
+     "len": 7,
+     "max": 127,
+     "group": "Двигател"
+    },
+    {
+     "id": "CCM_RDY",
+     "name": "Comprehensive component monitoring ready",
+     "nameEn": "Comprehensive component monitoring ready",
+     "unit": "yesno",
+     "bix": 9,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "FUEL_RDY",
+     "name": "Fuel system monitoring ready",
+     "nameEn": "Fuel system monitoring ready",
+     "unit": "yesno",
+     "bix": 10,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "MIS_RDY",
+     "name": "Misfire monitoring ready",
+     "nameEn": "Misfire monitoring ready",
+     "unit": "yesno",
+     "bix": 11,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "CCM_SUP",
+     "name": "Comprehensive component monitoring supported",
+     "nameEn": "Comprehensive component monitoring supported",
+     "unit": "noyes",
+     "bix": 13,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "FUEL_SUP",
+     "name": "Fuel system monitoring supported",
+     "nameEn": "Fuel system monitoring supported",
+     "unit": "noyes",
+     "bix": 14,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "MIS_SUP",
+     "name": "Misfire monitoring supported",
+     "nameEn": "Misfire monitoring supported",
+     "unit": "noyes",
+     "bix": 15,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "EGR_SUP",
+     "name": "EGR system monitoring supported",
+     "nameEn": "EGR system monitoring supported",
+     "unit": "noyes",
+     "bix": 16,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "HTR_SUP",
+     "name": "Oxygen sensor heater monitoring supported",
+     "nameEn": "Oxygen sensor heater monitoring supported",
+     "unit": "noyes",
+     "bix": 17,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "O2S_SUP",
+     "name": "Oxygen sensor monitoring supported",
+     "nameEn": "Oxygen sensor monitoring supported",
+     "unit": "noyes",
+     "bix": 18,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "ACRF_SUP",
+     "name": "A/C system refrigerant monitoring supported",
+     "nameEn": "A/C system refrigerant monitoring supported",
+     "unit": "noyes",
+     "bix": 19,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "AIR_SUP",
+     "name": "Secondary air system monitoring supported",
+     "nameEn": "Secondary air system monitoring supported",
+     "unit": "noyes",
+     "bix": 20,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "EVAP_SUP",
+     "name": "Evaporative system monitoring supported",
+     "nameEn": "Evaporative system monitoring supported",
+     "unit": "noyes",
+     "bix": 21,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "HCAT_SUP",
+     "name": "Heated catalyst monitoring supported",
+     "nameEn": "Heated catalyst monitoring supported",
+     "unit": "noyes",
+     "bix": 22,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "CAT_SUP",
+     "name": "Catalyst monitoring supported",
+     "nameEn": "Catalyst monitoring supported",
+     "unit": "noyes",
+     "bix": 23,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "EGR_RDY",
+     "name": "EGR system monitoring ready",
+     "nameEn": "EGR system monitoring ready",
+     "unit": "yesno",
+     "bix": 24,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "HTR_RDY",
+     "name": "Oxygen sensor heater monitoring ready",
+     "nameEn": "Oxygen sensor heater monitoring ready",
+     "unit": "yesno",
+     "bix": 25,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "O2S_RDY",
+     "name": "Oxygen sensor monitoring ready",
+     "nameEn": "Oxygen sensor monitoring ready",
+     "unit": "yesno",
+     "bix": 26,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "ACRF_RDY",
+     "name": "A/C system refrigerant monitoring ready",
+     "nameEn": "A/C system refrigerant monitoring ready",
+     "unit": "yesno",
+     "bix": 27,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "AIR_RDY",
+     "name": "Secondary air system monitoring ready",
+     "nameEn": "Secondary air system monitoring ready",
+     "unit": "yesno",
+     "bix": 28,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "EVAP_RDY",
+     "name": "Evaporative system monitoring ready",
+     "nameEn": "Evaporative system monitoring ready",
+     "unit": "yesno",
+     "bix": 29,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "HCAT_RDY",
+     "name": "Heated catalyst monitoring ready",
+     "nameEn": "Heated catalyst monitoring ready",
+     "unit": "yesno",
+     "bix": 30,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "CAT_RDY",
+     "name": "Catalyst monitoring ready",
+     "nameEn": "Catalyst monitoring ready",
+     "unit": "yesno",
+     "bix": 31,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "CIM_SUP",
+     "name": "Compression ignition monitoring supported",
+     "nameEn": "Compression ignition monitoring supported",
+     "unit": null,
+     "bix": 12,
+     "len": 1,
+     "map": {
+      "0": "SPARK",
+      "1": "COMPRESSION"
+     },
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0103",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0103",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "FUELSYS1",
+     "name": "Fuel system 1 status",
+     "nameEn": "Fuel system 1 status",
+     "unit": null,
+     "bix": 0,
+     "len": 8,
+     "map": {
+      "0": "OFF",
+      "1": "OL",
+      "2": "CL",
+      "4": "OL-Drive",
+      "8": "OL-Fault",
+      "16": "CL-Fault",
+      "32": "OL B2",
+      "64": "OL-Drive B2",
+      "68": "OL-Drive B1+B2",
+      "128": "OL-Fault B2"
+     },
+     "group": "Двигател"
+    },
+    {
+     "id": "FUELSYS2",
+     "name": "Fuel system 2 status",
+     "nameEn": "Fuel system 2 status",
+     "unit": null,
+     "bix": 8,
+     "len": 8,
+     "map": {
+      "0": "OFF",
+      "1": "OL",
+      "2": "CL",
+      "4": "OL-Drive",
+      "8": "OL-Fault",
+      "16": "CL-Fault",
+      "32": "OL B2",
+      "64": "OL-Drive B2",
+      "68": "OL-Drive B1+B2",
+      "128": "OL-Fault B2"
+     },
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0104",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0104",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "LOAD_PCT",
+     "name": "Натоварване",
+     "nameEn": "Calculated engine load",
+     "unit": "percent",
+     "bix": 0,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0105",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0105",
+   "tier": "medium",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "ECT",
+     "name": "Охладителна течност",
+     "nameEn": "Engine coolant temperature",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 8,
+     "add": -40,
+     "min": -40,
+     "max": 215,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0106",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0106",
+   "tier": "medium",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "SHRTFT1",
+     "name": "STFT банк 1",
+     "nameEn": "Short term fuel trim (bank 1)",
+     "unit": "percent",
+     "bix": 0,
+     "len": 8,
+     "mul": 100,
+     "div": 128,
+     "add": -100,
+     "min": -100,
+     "max": 99.2,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0107",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0107",
+   "tier": "medium",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "LONGFT1",
+     "name": "LTFT банк 1",
+     "nameEn": "Long term fuel trim (bank 1)",
+     "unit": "percent",
+     "bix": 0,
+     "len": 8,
+     "mul": 100,
+     "div": 128,
+     "add": -100,
+     "min": -100,
+     "max": 99.2,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0108",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0108",
+   "tier": "medium",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "SHRTFT2",
+     "name": "STFT банк 2",
+     "nameEn": "Short term fuel trim (bank 2)",
+     "unit": "percent",
+     "bix": 0,
+     "len": 8,
+     "mul": 100,
+     "div": 128,
+     "add": -100,
+     "min": -100,
+     "max": 99.2,
+     "group": "Двигател"
+    },
+    {
+     "id": "SHRTFT4",
+     "name": "Short term fuel trim (bank 4)",
+     "nameEn": "Short term fuel trim (bank 4)",
+     "unit": "percent",
+     "bix": 8,
+     "len": 8,
+     "mul": 100,
+     "div": 128,
+     "add": -100,
+     "min": -100,
+     "max": 99.2,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0109",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0109",
+   "tier": "medium",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "LONGFT2",
+     "name": "LTFT банк 2",
+     "nameEn": "Long term fuel trim (bank 2)",
+     "unit": "percent",
+     "bix": 0,
+     "len": 8,
+     "mul": 100,
+     "div": 128,
+     "add": -100,
+     "min": -100,
+     "max": 99.2,
+     "group": "Двигател"
+    },
+    {
+     "id": "LONGFT4",
+     "name": "Long term fuel trim (bank 4)",
+     "nameEn": "Long term fuel trim (bank 4)",
+     "unit": "percent",
+     "bix": 8,
+     "len": 8,
+     "mul": 100,
+     "div": 128,
+     "add": -100,
+     "min": -100,
+     "max": 99.2,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.010C",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "010C",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "RPM",
+     "name": "Обороти",
+     "nameEn": "Engine RPM",
+     "unit": "rpm",
+     "bix": 0,
+     "len": 16,
+     "div": 4,
+     "max": 16383.75,
+     "nullmax": 16383.5,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.010D",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "010D",
+   "tier": "medium",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "VSS",
+     "name": "Скорост",
+     "nameEn": "Vehicle speed",
+     "unit": "kilometersPerHour",
+     "bix": 0,
+     "len": 8,
+     "max": 255,
+     "nullmax": 255,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.010E",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "010E",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "SPARKADV",
+     "name": "Timing advance",
+     "nameEn": "Timing advance",
+     "unit": "degrees",
+     "bix": 0,
+     "len": 8,
+     "div": 2,
+     "add": -64,
+     "min": -64,
+     "max": 63.5,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.010F",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "010F",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "IAT",
+     "name": "Въздух на входа",
+     "nameEn": "Intake air temperature",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 8,
+     "add": -40,
+     "min": -40,
+     "max": 215,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0110",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0110",
+   "tier": "medium",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "MAF",
+     "name": "Въздух (MAF)",
+     "nameEn": "Air flow rate from mass air flow sensor",
+     "unit": "gramsPerSecond",
+     "bix": 0,
+     "len": 16,
+     "div": 100,
+     "max": 655.35,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0111",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0111",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "TP",
+     "name": "Дросел",
+     "nameEn": "Absolute throttle position",
+     "unit": "percent",
+     "bix": 0,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0113",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0113",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "O2S24_EXISTS",
+     "name": "02S Bank 2, Sensor 4 present",
+     "nameEn": "02S Bank 2, Sensor 4 present",
+     "unit": "noyes",
+     "bix": 0,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "O2S23_EXISTS",
+     "name": "02S Bank 2, Sensor 3 present",
+     "nameEn": "02S Bank 2, Sensor 3 present",
+     "unit": "noyes",
+     "bix": 1,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "O2S22_EXISTS",
+     "name": "02S Bank 2, Sensor 2 present",
+     "nameEn": "02S Bank 2, Sensor 2 present",
+     "unit": "noyes",
+     "bix": 2,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "O2S21_EXISTS",
+     "name": "02S Bank 2, Sensor 1 present",
+     "nameEn": "02S Bank 2, Sensor 1 present",
+     "unit": "noyes",
+     "bix": 3,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "O2S14_EXISTS",
+     "name": "02S Bank 1, Sensor 4 present",
+     "nameEn": "02S Bank 1, Sensor 4 present",
+     "unit": "noyes",
+     "bix": 4,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "O2S13_EXISTS",
+     "name": "02S Bank 1, Sensor 3 present",
+     "nameEn": "02S Bank 1, Sensor 3 present",
+     "unit": "noyes",
+     "bix": 5,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "O2S12_EXISTS",
+     "name": "02S Bank 1, Sensor 2 present",
+     "nameEn": "02S Bank 1, Sensor 2 present",
+     "unit": "noyes",
+     "bix": 6,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "O2S11_EXISTS",
+     "name": "02S Bank 1, Sensor 1 present",
+     "nameEn": "02S Bank 1, Sensor 1 present",
+     "unit": "noyes",
+     "bix": 7,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0115",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0115",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "O2S12",
+     "name": "O2S Output Voltage Bank 1, Sensor 2",
+     "nameEn": "O2S Output Voltage Bank 1, Sensor 2",
+     "unit": "volts",
+     "bix": 0,
+     "len": 8,
+     "div": 200,
+     "max": 1.275,
+     "group": "Двигател"
+    },
+    {
+     "id": "SHRTFT12",
+     "name": "SHRTFT associated with O2S12",
+     "nameEn": "SHRTFT associated with O2S12",
+     "unit": "percent",
+     "bix": 8,
+     "len": 8,
+     "mul": 100,
+     "div": 128,
+     "add": -100,
+     "min": -100,
+     "max": 99.22,
+     "nullmax": 99.2,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0119",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0119",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "O2S22",
+     "name": "O2S Output Voltage Bank 2, Sensor 2",
+     "nameEn": "O2S Output Voltage Bank 2, Sensor 2",
+     "unit": "volts",
+     "bix": 0,
+     "len": 8,
+     "div": 200,
+     "max": 1.275,
+     "group": "Двигател"
+    },
+    {
+     "id": "SHRTFT22",
+     "name": "SHRTFT associated with O2S22",
+     "nameEn": "SHRTFT associated with O2S22",
+     "unit": "percent",
+     "bix": 8,
+     "len": 8,
+     "mul": 100,
+     "div": 128,
+     "add": -100,
+     "min": -100,
+     "max": 99.22,
+     "nullmax": 99.2,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.011C",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "011C",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "OBDSUP",
+     "name": "OBD requirements to which vehicle is designed",
+     "nameEn": "OBD requirements to which vehicle is designed",
+     "unit": null,
+     "bix": 0,
+     "len": 8,
+     "map": {
+      "1": "OBD II",
+      "2": "OBD",
+      "3": "OBD & OBD II",
+      "4": "OBD I",
+      "5": "NO OBD",
+      "6": "EOBD",
+      "7": "EOBD & OBD II",
+      "8": "EOBD & OBD",
+      "9": "EOBD, OBD, OBD II",
+      "10": "JOBD",
+      "11": "JOBD & OBD II",
+      "12": "JOBD & EOBD",
+      "13": "JOBD, EOBD, OBD II",
+      "14": "EURO IV B1",
+      "15": "EURO V B2",
+      "16": "EURO C",
+      "17": "EMD",
+      "18": "EMD+",
+      "19": "HD OBD-C",
+      "20": "HD OBD",
+      "21": "WWH OBD",
+      "23": "HD EOBD-I",
+      "24": "HD EOBD-I N",
+      "25": "HD EOBD-II",
+      "26": "HD EOBD-II N",
+      "27": "HD-ZEV",
+      "28": "OBDBr-1",
+      "29": "OBDBr-2",
+      "30": "KOBD",
+      "31": "IOBD-I-BS4",
+      "32": "IOBD-II-BS4",
+      "33": "HD EOBD-VI",
+      "34": "OBD, OBD II and HD OBD",
+      "35": "OBDBr-3",
+      "36": "MC EOBD-I",
+      "37": "MC EOBD-II",
+      "38": "MC COBD-I",
+      "39": "MC TOBD-I",
+      "40": "MC JOBD-I",
+      "41": "CN-OBD-6",
+      "42": "OBDBr-P7",
+      "43": "CN-HDOBD-VI",
+      "44": "IOBD-I-BS6",
+      "45": "IOBD-II-BS6",
+      "46": "IHDOBD-BSVI",
+      "47": "OBDBr-P8",
+      "48": "HD-JOBD-II",
+      "49": "HD-KOBD-II",
+      "50": "CN-OROBD-IV",
+      "51": "CARB ACC-II",
+      "52": "MC JOBD-II",
+      "53": "MC CARB OBD",
+      "54": "MC EPA OBD",
+      "55": "MC CARB & EPA OBD",
+      "56": "HD ZEV CARB ZEP",
+      "57": "CARB ACC-II & EPA TIER4",
+      "58": "EPA TIER4",
+      "59": "EPA HD"
+     },
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.011F",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "011F",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "RUNTM",
+     "name": "Time since engine start",
+     "nameEn": "Time since engine start",
+     "unit": "seconds",
+     "bix": 0,
+     "len": 16,
+     "max": 65535,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0121",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0121",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "MIL_DIST",
+     "name": "Distance traveled while MIL was activated",
+     "nameEn": "Distance traveled while MIL was activated",
+     "unit": "kilometers",
+     "bix": 0,
+     "len": 16,
+     "max": 65535,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0124",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0124",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "LAMBDA11_VOLT",
+     "name": "Lambda value, Equivalence Ratio Bank 1, Sensor 1",
+     "nameEn": "Lambda value, Equivalence Ratio Bank 1, Sensor 1",
+     "unit": "scalar",
+     "bix": 0,
+     "len": 16,
+     "div": 32768,
+     "max": 1.99,
+     "group": "Двигател"
+    },
+    {
+     "id": "O2S11_VOLT",
+     "name": "Wide Range O2S Voltage, O2 Sensor Bank 1, Sensor 1",
+     "nameEn": "Wide Range O2S Voltage, O2 Sensor Bank 1, Sensor 1",
+     "unit": "volts",
+     "bix": 16,
+     "len": 16,
+     "div": 8192,
+     "max": 7.999,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.012E",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "012E",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "EVAP_PCT",
+     "name": "Commanded evaporative purge",
+     "nameEn": "Commanded evaporative purge",
+     "unit": "percent",
+     "bix": 0,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0130",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0130",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "WARM_UPS",
+     "name": "Number of warm-ups since diagnostic trouble codes cleared",
+     "nameEn": "Number of warm-ups since diagnostic trouble codes cleared",
+     "unit": "scalar",
+     "bix": 0,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0131",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0131",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "CLR_DIST",
+     "name": "Distance traveled since diagnostic trouble codes cleared",
+     "nameEn": "Distance traveled since diagnostic trouble codes cleared",
+     "unit": "kilometers",
+     "bix": 0,
+     "len": 16,
+     "max": 65535,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0133",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0133",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "BARO",
+     "name": "Barometric pressure",
+     "nameEn": "Barometric pressure",
+     "unit": "kilopascal",
+     "bix": 0,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0134",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0134",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "LAMBDA11_CURRENT",
+     "name": "Lambda value, Equivalence Ratio Bank 1, Sensor 1",
+     "nameEn": "Lambda value, Equivalence Ratio Bank 1, Sensor 1",
+     "unit": "scalar",
+     "bix": 0,
+     "len": 16,
+     "div": 32768,
+     "max": 1.99,
+     "group": "Двигател"
+    },
+    {
+     "id": "O2S11_CURRENT",
+     "name": "Wide Range O2S Current, O2 Sensor Bank 1, Sensor 1",
+     "nameEn": "Wide Range O2S Current, O2 Sensor Bank 1, Sensor 1",
+     "unit": "milliamps",
+     "bix": 16,
+     "len": 16,
+     "div": 256,
+     "add": -128,
+     "min": -128,
+     "max": 127.996,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.013C",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "013C",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "CATEMP11",
+     "name": "Катализатор B1S1",
+     "nameEn": "Catalyst temperature bank 1, sensor 1",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 16,
+     "div": 10,
+     "add": -40,
+     "min": -40,
+     "max": 6513.5,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.013D",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "013D",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "CATEMP21",
+     "name": "Катализатор B2S1",
+     "nameEn": "Catalyst temperature bank 2, sensor 1",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 16,
+     "div": 10,
+     "add": -40,
+     "min": -40,
+     "max": 6513.5,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.013E",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "013E",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "CATEMP12",
+     "name": "Catalyst temperature bank 1, sensor 2",
+     "nameEn": "Catalyst temperature bank 1, sensor 2",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 16,
+     "div": 10,
+     "add": -40,
+     "min": -40,
+     "max": 6513.5,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.013F",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "013F",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "CATEMP22",
+     "name": "Catalyst temperature bank 2, sensor 2",
+     "nameEn": "Catalyst temperature bank 2, sensor 2",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 16,
+     "div": 10,
+     "add": -40,
+     "min": -40,
+     "max": 6513.5,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0141",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0141",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "CCM_CMPL",
+     "name": "Comprehensive component monitoring completed",
+     "nameEn": "Comprehensive component monitoring completed",
+     "unit": "yesno",
+     "bix": 9,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "FUEL_CMPL",
+     "name": "Fuel system monitoring completed",
+     "nameEn": "Fuel system monitoring completed",
+     "unit": "yesno",
+     "bix": 10,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "MIS_CMPL",
+     "name": "Misfire monitoring completed",
+     "nameEn": "Misfire monitoring completed",
+     "unit": "yesno",
+     "bix": 11,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "CCM_ENA",
+     "name": "Comprehensive component monitoring enabled",
+     "nameEn": "Comprehensive component monitoring enabled",
+     "unit": "noyes",
+     "bix": 13,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "FUEL_ENA",
+     "name": "Fuel system monitoring enabled",
+     "nameEn": "Fuel system monitoring enabled",
+     "unit": "noyes",
+     "bix": 14,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "MIS_ENA",
+     "name": "Misfire monitoring enabled",
+     "nameEn": "Misfire monitoring enabled",
+     "unit": "noyes",
+     "bix": 15,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "EGR_ENA",
+     "name": "EGR system monitoring",
+     "nameEn": "EGR system monitoring",
+     "unit": "noyes",
+     "bix": 16,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "HTR_ENA",
+     "name": "Oxygen sensor heater monitoring",
+     "nameEn": "Oxygen sensor heater monitoring",
+     "unit": "noyes",
+     "bix": 17,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "O2S_ENA",
+     "name": "Oxygen sensor monitoring",
+     "nameEn": "Oxygen sensor monitoring",
+     "unit": "noyes",
+     "bix": 18,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "ACRF_ENA",
+     "name": "A/C system refrigerant monitoring",
+     "nameEn": "A/C system refrigerant monitoring",
+     "unit": "noyes",
+     "bix": 19,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "AIR_ENA",
+     "name": "Secondary air system monitoring",
+     "nameEn": "Secondary air system monitoring",
+     "unit": "noyes",
+     "bix": 20,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "EVAP_ENA",
+     "name": "Evaporative system monitoring",
+     "nameEn": "Evaporative system monitoring",
+     "unit": "noyes",
+     "bix": 21,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "HCAT_ENA",
+     "name": "Heated catalyst monitoring",
+     "nameEn": "Heated catalyst monitoring",
+     "unit": "noyes",
+     "bix": 22,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "CAT_ENA",
+     "name": "Catalyst monitoring",
+     "nameEn": "Catalyst monitoring",
+     "unit": "noyes",
+     "bix": 23,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "EGR_CMPL",
+     "name": "EGR system monitoring completed",
+     "nameEn": "EGR system monitoring completed",
+     "unit": "yesno",
+     "bix": 24,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "HTR_CMPL",
+     "name": "Oxygen sensor heater monitoring completed",
+     "nameEn": "Oxygen sensor heater monitoring completed",
+     "unit": "yesno",
+     "bix": 25,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "O2S_CMPL",
+     "name": "Oxygen sensor monitoring completed",
+     "nameEn": "Oxygen sensor monitoring completed",
+     "unit": "yesno",
+     "bix": 26,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "ACRFCMPL",
+     "name": "A/C system refrigerant monitoring completed",
+     "nameEn": "A/C system refrigerant monitoring completed",
+     "unit": "yesno",
+     "bix": 27,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "AIR_CMPL",
+     "name": "Secondary air system monitoring completed",
+     "nameEn": "Secondary air system monitoring completed",
+     "unit": "yesno",
+     "bix": 28,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "EVAPCMPL",
+     "name": "Evaporative system monitoring completed",
+     "nameEn": "Evaporative system monitoring completed",
+     "unit": "yesno",
+     "bix": 29,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "HCATCMPL",
+     "name": "Heated catalyst monitoring completed",
+     "nameEn": "Heated catalyst monitoring completed",
+     "unit": "yesno",
+     "bix": 30,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "CAT_CMPL",
+     "name": "Catalyst monitoring completed",
+     "nameEn": "Catalyst monitoring completed",
+     "unit": "yesno",
+     "bix": 31,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "CIM_SUP_FLAG",
+     "name": "Compression ignition monitoring supported",
+     "nameEn": "Compression ignition monitoring supported",
+     "unit": null,
+     "bix": 12,
+     "len": 1,
+     "map": {
+      "0": "SPARK",
+      "1": "COMPRESSION"
+     },
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0142",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0142",
+   "tier": "medium",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "VPWR",
+     "name": "Напрежение",
+     "nameEn": "Control module voltage",
+     "unit": "volts",
+     "bix": 0,
+     "len": 16,
+     "div": 1000,
+     "max": 65.535,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0143",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0143",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "LOAD_ABS",
+     "name": "Absolute load value",
+     "nameEn": "Absolute load value",
+     "unit": "percent",
+     "bix": 0,
+     "len": 16,
+     "mul": 100,
+     "div": 255,
+     "max": 25700,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0144",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0144",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "EQ_RAT",
+     "name": "Commanded equivalence ratio",
+     "nameEn": "Commanded equivalence ratio",
+     "unit": "scalar",
+     "bix": 0,
+     "len": 16,
+     "div": 32768,
+     "max": 1.99,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0145",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0145",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "TP_R",
+     "name": "Relative throttle position",
+     "nameEn": "Relative throttle position",
+     "unit": "percent",
+     "bix": 0,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0146",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0146",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "AAT",
+     "name": "Ambient air temperature",
+     "nameEn": "Ambient air temperature",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 8,
+     "add": -40,
+     "min": -40,
+     "max": 215,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0147",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0147",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "TP_B",
+     "name": "Absolute throttle position B",
+     "nameEn": "Absolute throttle position B",
+     "unit": "percent",
+     "bix": 0,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0149",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0149",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "APP_D",
+     "name": "Accelerator pedal position D",
+     "nameEn": "Accelerator pedal position D",
+     "unit": "percent",
+     "bix": 0,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.014A",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "014A",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "APP_E",
+     "name": "Accelerator pedal position E",
+     "nameEn": "Accelerator pedal position E",
+     "unit": "percent",
+     "bix": 0,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.014C",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "014C",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "TAC_PCT",
+     "name": "Commanded throttle actuator control",
+     "nameEn": "Commanded throttle actuator control",
+     "unit": "percent",
+     "bix": 0,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.014D",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "014D",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "MIL_TIME",
+     "name": "Time run by the engine while MIL was activated",
+     "nameEn": "Time run by the engine while MIL was activated",
+     "unit": "minutes",
+     "bix": 0,
+     "len": 16,
+     "max": 65535,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.014E",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "014E",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "CLR_TIME",
+     "name": "Engine run time since diagnostic trouble codes cleared",
+     "nameEn": "Engine run time since diagnostic trouble codes cleared",
+     "unit": "minutes",
+     "bix": 0,
+     "len": 16,
+     "max": 65535,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0151",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0151",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "FUEL_TYP",
+     "name": "Type of fuel currently being used by the vehicle",
+     "nameEn": "Type of fuel currently being used by the vehicle",
+     "unit": null,
+     "bix": 0,
+     "len": 8,
+     "map": {
+      "1": "GAS",
+      "2": "METH",
+      "3": "ETH",
+      "4": "DSL",
+      "5": "LPG",
+      "6": "CNG",
+      "7": "PROP",
+      "8": "ELEC",
+      "9": "BI_GAS",
+      "10": "BI_METH",
+      "11": "BI_ETH",
+      "12": "BI_LPG",
+      "13": "BI_CNG",
+      "14": "BI_PROP",
+      "15": "BI_ELEC",
+      "16": "BI_MIX",
+      "17": "HYB_GAS",
+      "18": "HYB_ETH",
+      "19": "HYB_DSL",
+      "20": "HYB_ELEC",
+      "21": "HYB_MIX",
+      "22": "HYB_REG",
+      "23": "BI_DSL",
+      "24": "BI_NG",
+      "25": "BI_DSL",
+      "26": "NG",
+      "27": "DSL_CNG",
+      "28": "DSL_LNG",
+      "29": "FC_H2",
+      "30": "HICE_HHO",
+      "31": "KERO",
+      "32": "HFO"
+     },
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0153",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0153",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "EVAP_VPA",
+     "name": "Absolute evap system vapor pressure",
+     "nameEn": "Absolute evap system vapor pressure",
+     "unit": "kilopascal",
+     "bix": 0,
+     "len": 16,
+     "div": 200,
+     "max": 327.675,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.0165",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "0165",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/SAEJ1979",
+   "signals": [
+    {
+     "id": "GEAR_SUP",
+     "name": "Recommended gear supported",
+     "nameEn": "Recommended gear supported",
+     "unit": "noyes",
+     "bix": 3,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "GPL_SUP",
+     "name": "Glow plug lamp status supported",
+     "nameEn": "Glow plug lamp status supported",
+     "unit": "noyes",
+     "bix": 4,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "N/G_SUP",
+     "name": "Manual trans neutral gear status supported",
+     "nameEn": "Manual trans neutral gear status supported",
+     "unit": "noyes",
+     "bix": 5,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "N/D_SUP",
+     "name": "Auto trans neutral drive status supported",
+     "nameEn": "Auto trans neutral drive status supported",
+     "unit": "noyes",
+     "bix": 6,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "PTO_SUP",
+     "name": "Power Take Off (PTO) output status supported",
+     "nameEn": "Power Take Off (PTO) output status supported",
+     "unit": "noyes",
+     "bix": 7,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "GEAR_RCMD",
+     "name": "Recommended gear",
+     "nameEn": "Recommended gear",
+     "unit": "noyes",
+     "bix": 8,
+     "len": 4,
+     "max": 15,
+     "group": "Двигател"
+    },
+    {
+     "id": "GPL_STAT",
+     "name": "Glow plug lamp status",
+     "nameEn": "Glow plug lamp status",
+     "unit": "noyes",
+     "bix": 12,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "N/G_STAT",
+     "name": "Manual Trans Neutral Gear Status",
+     "nameEn": "Manual Trans Neutral Gear Status",
+     "unit": "noyes",
+     "bix": 13,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "N/D_STAT",
+     "name": "Auto Trans Neutral Drive Status",
+     "nameEn": "Auto Trans Neutral Drive Status",
+     "unit": "noyes",
+     "bix": 14,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "PTO_STAT_AUX",
+     "name": "Power Take Off (PTO) Output Status",
+     "nameEn": "Power Take Off (PTO) Output Status",
+     "unit": "noyes",
+     "bix": 15,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.2101",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "2101",
+   "tier": "fast",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_CALCULATED_LOAD_7E0",
+     "name": "Натоварване",
+     "nameEn": "Calculated load_7e0",
+     "unit": "percent",
+     "bix": 0,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_VEHICLE_LOAD",
+     "name": "Vehicle load",
+     "nameEn": "Vehicle load",
+     "unit": "percent",
+     "bix": 8,
+     "len": 16,
+     "mul": 100,
+     "div": 65535,
+     "max": 100,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_MAF",
+     "name": "Въздух (MAF)",
+     "nameEn": "Mass air flow",
+     "unit": "gramsPerSecond",
+     "bix": 24,
+     "len": 16,
+     "div": 100,
+     "max": 655.35,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_MAP",
+     "name": "Manifold absolute pressure",
+     "nameEn": "Manifold absolute pressure",
+     "unit": "kilopascal",
+     "bix": 40,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ATMOSPHERE_PRESSURE",
+     "name": "Atmosphere pressure",
+     "nameEn": "Atmosphere pressure",
+     "unit": "kilopascal",
+     "bix": 48,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_COOLANT_TEMP",
+     "name": "Охладителна течност",
+     "nameEn": "Coolant temp",
+     "unit": "celsius",
+     "bix": 56,
+     "len": 8,
+     "add": -40,
+     "min": -40,
+     "max": 215,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ENGINE_SPEED",
+     "name": "Обороти",
+     "nameEn": "Engine speed",
+     "unit": "rpm",
+     "bix": 64,
+     "len": 16,
+     "div": 4,
+     "max": 16383.75,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_VEHICLE_SPEED",
+     "name": "Скорост",
+     "nameEn": "Vehicle speed",
+     "unit": "kilometersPerHour",
+     "bix": 80,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ENGINE_RUN_TIME",
+     "name": "Engine run time",
+     "nameEn": "Engine run time",
+     "unit": "seconds",
+     "bix": 88,
+     "len": 16,
+     "max": 65535,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_THROTTLE_SENSOR_POSITION",
+     "name": "Throttle sensor position",
+     "nameEn": "Throttle sensor position",
+     "unit": "percent",
+     "bix": 104,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_THROTTLE_SENSOR_VOLT",
+     "name": "Throttle sensor volt %, 1",
+     "nameEn": "Throttle sensor volt %, 1",
+     "unit": "percent",
+     "bix": 112,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_THROTTL_SENSOR_2_VOLT",
+     "name": "Throttle sensor volt %, 2",
+     "nameEn": "Throttle sensor volt %, 2",
+     "unit": "percent",
+     "bix": 120,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ACCEL_SENS_NO_1_VOLT",
+     "name": "Accelerator sensor volt %, 1",
+     "nameEn": "Accelerator sensor volt %, 1",
+     "unit": "percent",
+     "bix": 128,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ACCEL_SENS_NO_2_VOLT",
+     "name": "Accelerator sensor volt %, 2",
+     "nameEn": "Accelerator sensor volt %, 2",
+     "unit": "percent",
+     "bix": 136,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_THROTTLE_MOTOR_DUTY",
+     "name": "Throttle motor DUTY",
+     "nameEn": "Throttle motor DUTY",
+     "unit": "percent",
+     "bix": 144,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_WARMUP_CYCLE_CLEARED_DTC",
+     "name": "Warm-up cycle cleared DTC",
+     "nameEn": "Warm-up cycle cleared DTC",
+     "unit": "scalar",
+     "bix": 160,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_TIME_AFTER_DTC_CLEARED",
+     "name": "Time after DTC cleared",
+     "nameEn": "Time after DTC cleared",
+     "unit": "minutes",
+     "bix": 176,
+     "len": 16,
+     "max": 65535,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_BATTERY_VOLTAGE",
+     "name": "Напрежение (двигател)",
+     "nameEn": "Battery voltage",
+     "unit": "volts",
+     "bix": 192,
+     "len": 16,
+     "div": 1000,
+     "max": 65.535,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.2103",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "2103",
+   "tier": "medium",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_SHORT_FT_B1S1",
+     "name": "STFT банк 1",
+     "nameEn": "Short FT B1S1",
+     "unit": "percent",
+     "bix": 16,
+     "len": 8,
+     "mul": 200,
+     "div": 256,
+     "add": -100,
+     "min": -100,
+     "max": 99.218,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_LONG_FT_B1S1",
+     "name": "LTFT банк 1",
+     "nameEn": "Long FT B1S1",
+     "unit": "percent",
+     "bix": 24,
+     "len": 8,
+     "mul": 200,
+     "div": 256,
+     "add": -100,
+     "min": -100,
+     "max": 99.218,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_IGN_ADVANCE",
+     "name": "Ъгъл на запалване",
+     "nameEn": "Ignition advance",
+     "unit": "degrees",
+     "bix": 32,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_EVAP_PURGE_DUTY",
+     "name": "EVAP purge duty",
+     "nameEn": "EVAP purge duty",
+     "unit": "percent",
+     "bix": 40,
+     "len": 8,
+     "mul": 100,
+     "div": 255,
+     "max": 100,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.2104",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "2104",
+   "tier": "medium",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_TARGET_AIR_FUEL_RATIO",
+     "name": "Target air-fuel ratio",
+     "nameEn": "Target air-fuel ratio",
+     "unit": "scalar",
+     "bix": 0,
+     "len": 16,
+     "mul": 1.99,
+     "div": 65535,
+     "max": 1.99,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_AF_LAMBDA_B1S1",
+     "name": "AF lambda, bank 1 sensor 1",
+     "nameEn": "AF lambda, bank 1 sensor 1",
+     "unit": "scalar",
+     "bix": 16,
+     "len": 16,
+     "mul": 1.99,
+     "div": 65535,
+     "max": 1.99,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_AFS_VOLTAGE_B1S1",
+     "name": "Air fuel sensor voltage, bank 1 sensor 1",
+     "nameEn": "Air fuel sensor voltage, bank 1 sensor 1",
+     "unit": "volts",
+     "bix": 32,
+     "len": 16,
+     "mul": 7.99,
+     "div": 65535,
+     "max": 7.99,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_AFS_CURRENT_B1S1",
+     "name": "Air fuel sensor current, bank 1 sensor 1",
+     "nameEn": "Air fuel sensor current, bank 1 sensor 1",
+     "unit": "milliamps",
+     "bix": 64,
+     "len": 16,
+     "div": 256,
+     "add": -128,
+     "min": -128,
+     "max": 127.99,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_O2S_B1S2",
+     "name": "O2S, bank 1 sensor 2",
+     "nameEn": "O2S, bank 1 sensor 2",
+     "unit": "volts",
+     "bix": 80,
+     "len": 8,
+     "mul": 5,
+     "div": 1000,
+     "max": 1.275,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.2105",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "2105",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_CATALYST_T_B1S1",
+     "name": "Катализатор B1S1",
+     "nameEn": "Catalyst temperature B1S1",
+     "unit": "celsius",
+     "bix": 16,
+     "len": 16,
+     "div": 10,
+     "add": -40,
+     "min": -40,
+     "max": 6513.5,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CATALYST_T_B1S2",
+     "name": "Катализатор B1S2",
+     "nameEn": "Catalyst temperature B1S2",
+     "unit": "celsius",
+     "bix": 32,
+     "len": 16,
+     "div": 10,
+     "add": -40,
+     "min": -40,
+     "max": 6513.5,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.2106",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "2106",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_MIL",
+     "name": "MIL",
+     "nameEn": "MIL",
+     "unit": "offon",
+     "bix": 0,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_NUMBER_OF_EMISSION_DTC",
+     "name": "Number of emission DTC",
+     "nameEn": "Number of emission DTC",
+     "unit": "scalar",
+     "bix": 1,
+     "len": 7,
+     "max": 127,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_COMPLETE_PARTS_MONITOR_AVAIL",
+     "name": "Complete parts monitor_avail",
+     "nameEn": "Complete parts monitor_avail",
+     "unit": "offon",
+     "bix": 13,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_FUEL_SYSTEM_MONITOR_AVAIL",
+     "name": "Fuel system monitor_avail",
+     "nameEn": "Fuel system monitor_avail",
+     "unit": "offon",
+     "bix": 14,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_MISFIRE_MONITOR_AVAIL",
+     "name": "Misfire monitor_avail",
+     "nameEn": "Misfire monitor_avail",
+     "unit": "offon",
+     "bix": 15,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_EGR_VVT_MONITOR_AVAIL",
+     "name": "EGR/VVT monitor_avail",
+     "nameEn": "EGR/VVT monitor_avail",
+     "unit": "offon",
+     "bix": 16,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_O2S_A_FS_HEATER_MONITOR_AVAIL",
+     "name": "O2S heater monitor_avail",
+     "nameEn": "O2S heater monitor_avail",
+     "unit": "offon",
+     "bix": 17,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_O2S_A_FS_MONITOR_AVAIL",
+     "name": "O2S monitor_avail",
+     "nameEn": "O2S monitor_avail",
+     "unit": "offon",
+     "bix": 18,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_A_C_MONITOR_AVAIL",
+     "name": "A/C monitor_avail",
+     "nameEn": "A/C monitor_avail",
+     "unit": "offon",
+     "bix": 19,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_2ND_AIR_MONITOR_AVAIL",
+     "name": "2nd air monitor_avail",
+     "nameEn": "2nd air monitor_avail",
+     "unit": "offon",
+     "bix": 20,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_EVAP_MONITOR_AVAIL",
+     "name": "EVAP monitor_avail",
+     "nameEn": "EVAP monitor_avail",
+     "unit": "offon",
+     "bix": 21,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_HEATED_CATALYST_MONITOR_AVAIL",
+     "name": "Heated catalyst monitor_avail",
+     "nameEn": "Heated catalyst monitor_avail",
+     "unit": "offon",
+     "bix": 22,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CATALYST_MONITOR_AVAIL",
+     "name": "Catalyst monitor_avail",
+     "nameEn": "Catalyst monitor_avail",
+     "unit": "offon",
+     "bix": 23,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_EGR_VVT_MONITOR_INCMPL",
+     "name": "EGR/VVT monitor_incmpl",
+     "nameEn": "EGR/VVT monitor_incmpl",
+     "unit": "offon",
+     "bix": 24,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_O2S_A_FS_HEATER_MONITOR_INCMPL",
+     "name": "O2S heater monitor_incmpl",
+     "nameEn": "O2S heater monitor_incmpl",
+     "unit": "offon",
+     "bix": 25,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_O2S_A_FS_MONITOR_INCMPL",
+     "name": "O2S monitor_incmpl",
+     "nameEn": "O2S monitor_incmpl",
+     "unit": "offon",
+     "bix": 26,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_A_C_MONITOR_INCMPL",
+     "name": "A/C monitor_incmpl",
+     "nameEn": "A/C monitor_incmpl",
+     "unit": "offon",
+     "bix": 27,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_2ND_AIR_MONITOR_INCMPL",
+     "name": "2nd air monitor_incmpl",
+     "nameEn": "2nd air monitor_incmpl",
+     "unit": "offon",
+     "bix": 28,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_EVAP_MONITOR_ICMPL",
+     "name": "EVAP monitor_icmpl",
+     "nameEn": "EVAP monitor_icmpl",
+     "unit": "offon",
+     "bix": 29,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_HEATED_CATALYST_MONITOR_INCMPL",
+     "name": "Heated catalyst monitor_incmpl",
+     "nameEn": "Heated catalyst monitor_incmpl",
+     "unit": "offon",
+     "bix": 30,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CATALYST_MONITOR_INCMPL",
+     "name": "Catalyst monitor_incmpl",
+     "nameEn": "Catalyst monitor_incmpl",
+     "unit": "offon",
+     "bix": 31,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_MILON_RUN_DISTANCE",
+     "name": "MIL ON run distance",
+     "nameEn": "MIL ON run distance",
+     "unit": "kilometers",
+     "bix": 48,
+     "len": 16,
+     "max": 65535,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_RUNNING_TIME_FROM_MIL_ON",
+     "name": "Running time from MIL ON",
+     "nameEn": "Running time from MIL ON",
+     "unit": "minutes",
+     "bix": 64,
+     "len": 16,
+     "max": 65535,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.2121",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "2121",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_CC_VSS",
+     "name": "Cruise control speed",
+     "nameEn": "Cruise control speed",
+     "unit": "kilometersPerHour",
+     "bix": 0,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CC_S",
+     "name": "Cruise control speed",
+     "nameEn": "Cruise control speed",
+     "unit": "kilometersPerHour",
+     "bix": 8,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CC_DRIVING_FORCE",
+     "name": "Requested driving force",
+     "nameEn": "Requested driving force",
+     "unit": "scalar",
+     "bix": 16,
+     "len": 8,
+     "mul": 102,
+     "div": 255,
+     "add": -51.2,
+     "min": -51.2,
+     "max": 50.8,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CC_ON",
+     "name": "Cruise control, on",
+     "nameEn": "Cruise control, on",
+     "unit": "offon",
+     "bix": 24,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CC_CC_ON",
+     "name": "Cruise control, activated?",
+     "nameEn": "Cruise control, activated?",
+     "unit": "noyes",
+     "bix": 25,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CC_CCS_INDICATOR_M_CPU_ON",
+     "name": "Cruise control indicator",
+     "nameEn": "Cruise control indicator",
+     "unit": "offon",
+     "bix": 26,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CC_CCS_READY_M_CPU_ON",
+     "name": "Cruise control ready?",
+     "nameEn": "Cruise control ready?",
+     "unit": "noyes",
+     "bix": 28,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CC_MAIN_SW_M_CPU_ON",
+     "name": "Cruise control, main switch",
+     "nameEn": "Cruise control, main switch",
+     "unit": "offon",
+     "bix": 30,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CC_STOP_LIGHT_SWITCH_1_ON",
+     "name": "Cruise control stop light switch 1",
+     "nameEn": "Cruise control stop light switch 1",
+     "unit": "offon",
+     "bix": 32,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CC_STOP_LIGHT_SWITCH_2_ON",
+     "name": "Cruise control stop light switch 2",
+     "nameEn": "Cruise control stop light switch 2",
+     "unit": "offon",
+     "bix": 33,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CC_RES_ACC_SWITCH_ON",
+     "name": "Resume/accelerate switch",
+     "nameEn": "Resume/accelerate switch",
+     "unit": "offon",
+     "bix": 35,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CC_LIVE_SET_COAST_SWITCH_ON",
+     "name": "Coast switch",
+     "nameEn": "Coast switch",
+     "unit": "offon",
+     "bix": 36,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CC_CANCEL_SWITCH_ON",
+     "name": "Cancel switch",
+     "nameEn": "Cancel switch",
+     "unit": "offon",
+     "bix": 37,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.2124",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "2124",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_COMMUNICATION_WITH_HV",
+     "name": "Communication with HV",
+     "nameEn": "Communication with HV",
+     "unit": "offon",
+     "bix": 2,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_COMMUNICATION_WITH_BRAKE",
+     "name": "Communication with brake",
+     "nameEn": "Communication with brake",
+     "unit": "offon",
+     "bix": 4,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_COMM_WITH_AIR_CONDITIONER",
+     "name": "Communication with air conditioner",
+     "nameEn": "Communication with air conditioner",
+     "unit": "offon",
+     "bix": 5,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_COMM_WITH_VALVEMATIC_COMM",
+     "name": "Communication with valvematic",
+     "nameEn": "Communication with valvematic",
+     "unit": "scalar",
+     "bix": 6,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.2125",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "2125",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_POWER_STEERING_SIGNAL",
+     "name": "Power steering",
+     "nameEn": "Power steering",
+     "unit": "scalar",
+     "bix": 4,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_STOP_LIGHT_SWITCH",
+     "name": "Stop light",
+     "nameEn": "Stop light",
+     "unit": "scalar",
+     "bix": 5,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CRUISE_CONTROL_LIVE_BRAKE_CANCEL_SWITCH",
+     "name": "Cruise control live brake cancel",
+     "nameEn": "Cruise control live brake cancel",
+     "unit": "scalar",
+     "bix": 6,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_STARTER_SIGNAL",
+     "name": "Starter signal",
+     "nameEn": "Starter signal",
+     "unit": "scalar",
+     "bix": 11,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_STARTER_CONTROL",
+     "name": "Starter control",
+     "nameEn": "Starter control",
+     "unit": "scalar",
+     "bix": 12,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ELECTRICAL_LOAD_SIGNAL_1",
+     "name": "Electrical load signal 1",
+     "nameEn": "Electrical load signal 1",
+     "unit": "scalar",
+     "bix": 16,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ELECTRICAL_LOAD_SIGNAL_2",
+     "name": "Electrical load signal 2",
+     "nameEn": "Electrical load signal 2",
+     "unit": "scalar",
+     "bix": 17,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_SHIFT_SW_STATUS_P_RANGE",
+     "name": "Shift SW status, parking",
+     "nameEn": "Shift SW status, parking",
+     "unit": "scalar",
+     "bix": 24,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_SHIFT_SW_STATUS_R_RANGE",
+     "name": "Shift SW status, reverse",
+     "nameEn": "Shift SW status, reverse",
+     "unit": "scalar",
+     "bix": 25,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_SHIFT_SW_STATUS_N_RANGE",
+     "name": "Shift SW status, neutral",
+     "nameEn": "Shift SW status, neutral",
+     "unit": "scalar",
+     "bix": 26,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_SHIFT_SW_STATUS_D_RANGE",
+     "name": "Shift SW status, drive",
+     "nameEn": "Shift SW status, drive",
+     "unit": "scalar",
+     "bix": 27,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_SPORTS_MODE_SELECTION_SW",
+     "name": "Sports mode selection",
+     "nameEn": "Sports mode selection",
+     "unit": "scalar",
+     "bix": 32,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_SPORTS_SHIFT_UP_SW",
+     "name": "Sports shift up",
+     "nameEn": "Sports shift up",
+     "unit": "scalar",
+     "bix": 33,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_SPORTS_SHIFT_DOWN_SW",
+     "name": "Sports shift down",
+     "nameEn": "Sports shift down",
+     "unit": "scalar",
+     "bix": 34,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_PATTERN_SWITCH_PWR_M",
+     "name": "Pattern switch",
+     "nameEn": "Pattern switch",
+     "unit": "scalar",
+     "bix": 42,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_NEUTRAL_POSITION_SW_SIGNAL",
+     "name": "Neutral position",
+     "nameEn": "Neutral position",
+     "unit": "scalar",
+     "bix": 53,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_TC_TERMINAL",
+     "name": "TC",
+     "nameEn": "TC",
+     "unit": "scalar",
+     "bix": 61,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_A_C_COMPRESSOR",
+     "name": "A/C compressor",
+     "nameEn": "A/C compressor",
+     "unit": "offon",
+     "bix": 64,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.2145",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "2145",
+   "tier": "medium",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_MISFIRE_RPM_V2",
+     "name": "Misfire RPM",
+     "nameEn": "Misfire RPM",
+     "unit": "rpm",
+     "bix": 8,
+     "len": 8,
+     "mul": 25,
+     "max": 6375,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_MISFIRE_LOAD_V2",
+     "name": "Misfire load",
+     "nameEn": "Misfire load",
+     "unit": "scalar",
+     "bix": 16,
+     "len": 8,
+     "mul": 4,
+     "div": 256,
+     "max": 3.98,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CYL1_MISFIRE_CNT",
+     "name": "Cylinder #1 misfire count",
+     "nameEn": "Cylinder #1 misfire count",
+     "unit": "scalar",
+     "bix": 24,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CYL2_MISFIRE_CNT",
+     "name": "Cylinder #2 misfire count",
+     "nameEn": "Cylinder #2 misfire count",
+     "unit": "scalar",
+     "bix": 32,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CYL3_MISFIRE_CNT",
+     "name": "Cylinder #3 misfire count",
+     "nameEn": "Cylinder #3 misfire count",
+     "unit": "scalar",
+     "bix": 40,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_CYL4_MISFIRE_CNT",
+     "name": "Cylinder #4 misfire count",
+     "nameEn": "Cylinder #4 misfire count",
+     "unit": "scalar",
+     "bix": 48,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ALL_CYLINDERS_MISFIRE_CNT",
+     "name": "Пропуски общо",
+     "nameEn": "All cylinders misfire count",
+     "unit": "scalar",
+     "bix": 56,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_IGNITION_TRIG_CNT",
+     "name": "Ignition trigger count",
+     "nameEn": "Ignition trigger count",
+     "unit": "scalar",
+     "bix": 64,
+     "len": 16,
+     "max": 65535,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_MISFIRE_MARGIN_V2",
+     "name": "Misfire margin",
+     "nameEn": "Misfire margin",
+     "unit": "percent",
+     "bix": 80,
+     "len": 8,
+     "add": -128,
+     "min": -128,
+     "max": 127,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.2151",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "2151",
+   "tier": "medium",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_ENG_START_T",
+     "name": "Engine starting time",
+     "nameEn": "Engine starting time",
+     "unit": "milliseconds",
+     "bix": 0,
+     "len": 16,
+     "mul": 10,
+     "max": 655350,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ENG_SPD_START_OFF",
+     "name": "Engine speed, starter off",
+     "nameEn": "Engine speed, starter off",
+     "unit": "rpm",
+     "bix": 16,
+     "len": 16,
+     "mul": 100,
+     "div": 128,
+     "max": 51199,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_IMMOB_FUEL_CUT",
+     "name": "Immobilizer fuel cut",
+     "nameEn": "Immobilizer fuel cut",
+     "unit": "offon",
+     "bix": 32,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_STARTER_CNT",
+     "name": "Starter count",
+     "nameEn": "Starter count",
+     "unit": "scalar",
+     "bix": 33,
+     "len": 7,
+     "max": 127,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_PREV_TRIP_DST",
+     "name": "Previous trip distance",
+     "nameEn": "Previous trip distance",
+     "unit": "kilometers",
+     "bix": 40,
+     "len": 16,
+     "div": 100,
+     "max": 655.35,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_VVTOT",
+     "name": "Масло (VVT)",
+     "nameEn": "Variable valve timing oil temperature",
+     "unit": "celsius",
+     "bix": 56,
+     "len": 8,
+     "add": -40,
+     "min": -40,
+     "max": 215,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_PREV_TRIP_IAT",
+     "name": "Intake air temperature, previous trip",
+     "nameEn": "Intake air temperature, previous trip",
+     "unit": "celsius",
+     "bix": 64,
+     "len": 8,
+     "add": -40,
+     "min": -40,
+     "max": 215,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_EOT_V2",
+     "name": "Масло на двигателя",
+     "nameEn": "Engine oil temperature",
+     "unit": "celsius",
+     "bix": 72,
+     "len": 8,
+     "add": -40,
+     "min": -40,
+     "max": 215,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_PREV_TRIP_EOT",
+     "name": "Engine oil temperature, previous trip",
+     "nameEn": "Engine oil temperature, previous trip",
+     "unit": "celsius",
+     "bix": 80,
+     "len": 8,
+     "add": -40,
+     "min": -40,
+     "max": 215,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_AC_AMB_T",
+     "name": "Ambient temperature for A/C",
+     "nameEn": "Ambient temperature for A/C",
+     "unit": "celsius",
+     "bix": 88,
+     "len": 8,
+     "add": -40,
+     "min": -40,
+     "max": 215,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_PREV_TRIP_AMB_T",
+     "name": "Ambient temperature, previous trip",
+     "nameEn": "Ambient temperature, previous trip",
+     "unit": "celsius",
+     "bix": 96,
+     "len": 8,
+     "add": -40,
+     "min": -40,
+     "max": 215,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_TPS",
+     "name": "Throttle position",
+     "nameEn": "Throttle position",
+     "unit": "degrees",
+     "bix": 104,
+     "len": 16,
+     "mul": 125,
+     "div": 16384,
+     "max": 499.99,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ISC_FLOW",
+     "name": "Idle speed control flow",
+     "nameEn": "Idle speed control flow",
+     "unit": "scalar",
+     "bix": 120,
+     "len": 16,
+     "mul": 10,
+     "div": 8192,
+     "max": 79.99,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ISC_POS",
+     "name": "Idle speed control position",
+     "nameEn": "Idle speed control position",
+     "unit": "degrees",
+     "bix": 136,
+     "len": 16,
+     "mul": 125,
+     "div": 16384,
+     "max": 499.99,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ISC_FB",
+     "name": "Idle speed control feedback",
+     "nameEn": "Idle speed control feedback",
+     "unit": "scalar",
+     "bix": 168,
+     "len": 16,
+     "mul": 10,
+     "div": 8192,
+     "add": -40,
+     "min": -40,
+     "max": 39.99,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ISC_LEARN",
+     "name": "Idle speed control learning value",
+     "nameEn": "Idle speed control learning value",
+     "unit": "scalar",
+     "bix": 184,
+     "len": 16,
+     "mul": 10,
+     "div": 8192,
+     "add": -40,
+     "min": -40,
+     "max": 39.99,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ELEC_LOAD_FB",
+     "name": "Electric load feedback",
+     "nameEn": "Electric load feedback",
+     "unit": "scalar",
+     "bix": 200,
+     "len": 16,
+     "mul": 10,
+     "div": 8192,
+     "add": -40,
+     "min": -40,
+     "max": 39.99,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_AC_FB",
+     "name": "Air conditioner feedback",
+     "nameEn": "Air conditioner feedback",
+     "unit": "scalar",
+     "bix": 216,
+     "len": 16,
+     "mul": 10,
+     "div": 8192,
+     "add": -40,
+     "min": -40,
+     "max": 39.99,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_N_RANGE_STS",
+     "name": "Neutral range status",
+     "nameEn": "Neutral range status",
+     "unit": "offon",
+     "bix": 232,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_NEUTRAL_CTRL",
+     "name": "Neutral control",
+     "nameEn": "Neutral control",
+     "unit": "offon",
+     "bix": 233,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_LOW_RPM_CTRL",
+     "name": "Low revolution control",
+     "nameEn": "Low revolution control",
+     "unit": "offon",
+     "bix": 234,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_VVT_ADV_FAIL",
+     "name": "Variable valve timing advance fail",
+     "nameEn": "Variable valve timing advance fail",
+     "unit": "offon",
+     "bix": 235,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_LOW_RPM_START",
+     "name": "Low revolution for engine start",
+     "nameEn": "Low revolution for engine start",
+     "unit": "offon",
+     "bix": 236,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_ENG_START_HESIT",
+     "name": "Engine start hesitation",
+     "nameEn": "Engine start hesitation",
+     "unit": "offon",
+     "bix": 237,
+     "len": 1,
+     "max": 1,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E0.21C1",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "21C1",
+   "tier": "slow",
+   "status": "verified",
+   "source": "OBDb/Lexus-RX",
+   "signals": [
+    {
+     "id": "RX_CYLINDER_NUMBER",
+     "name": "Cylinder number",
+     "nameEn": "Cylinder number",
+     "unit": "scalar",
+     "bix": 104,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_DESTINATION",
+     "name": "Destination",
+     "nameEn": "Destination",
+     "unit": "scalar",
+     "bix": 120,
+     "len": 8,
+     "max": 255,
+     "group": "Двигател"
+    },
+    {
+     "id": "RX_MODEL_YEAR",
+     "name": "Model year",
+     "nameEn": "Model year",
+     "unit": "scalar",
+     "bix": 128,
+     "len": 8,
+     "add": 1900,
+     "min": 1900,
+     "max": 2155,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "750.2130",
+   "hdr": "750",
+   "rax": "758",
+   "cmd": "2130",
+   "tier": "slow",
+   "status": "candidate",
+   "source": "OBDb/Toyota",
+   "signals": [
+    {
+     "id": "TOYOTA_TP_FL_V3",
+     "name": "Гума ПЛ",
+     "nameEn": "Front left tire pressure",
+     "unit": "unknown",
+     "bix": 0,
+     "len": 8,
+     "div": 58,
+     "add": -0.5,
+     "max": 4,
+     "group": "Гуми"
+    },
+    {
+     "id": "TOYOTA_TP_FR_V3",
+     "name": "Гума ПД",
+     "nameEn": "Front left tire pressure",
+     "unit": "unknown",
+     "bix": 8,
+     "len": 8,
+     "div": 58,
+     "add": -0.5,
+     "max": 4,
+     "group": "Гуми"
+    },
+    {
+     "id": "TOYOTA_TP_RL_V3",
+     "name": "Гума ЗЛ",
+     "nameEn": "Front left tire pressure",
+     "unit": "unknown",
+     "bix": 16,
+     "len": 8,
+     "div": 58,
+     "add": -0.5,
+     "max": 4,
+     "group": "Гуми"
+    },
+    {
+     "id": "TOYOTA_TP_RR_V3",
+     "name": "Гума ЗД",
+     "nameEn": "Front left tire pressure",
+     "unit": "unknown",
+     "bix": 24,
+     "len": 8,
+     "div": 58,
+     "add": -0.5,
+     "max": 4,
+     "group": "Гуми"
+    },
+    {
+     "id": "TOYOTA_TP_SPARE_V3",
+     "name": "Резервна гума",
+     "nameEn": "Front left tire pressure",
+     "unit": "unknown",
+     "bix": 32,
+     "len": 8,
+     "div": 58,
+     "add": -0.5,
+     "max": 4,
+     "group": "Гуми"
+    }
+   ],
+   "fcm1": true,
+   "eax": "2A"
+  },
+  {
+   "id": "7C0.2113",
+   "hdr": "7C0",
+   "rax": "7C8",
+   "cmd": "2113",
+   "tier": "slow",
+   "status": "candidate",
+   "source": "OBDb/Toyota",
+   "signals": [
+    {
+     "id": "TOYOTA_BAT_V",
+     "name": "Напрежение (табло)",
+     "nameEn": "Battery voltage",
+     "unit": "volts",
+     "bix": 0,
+     "len": 8,
+     "div": 10,
+     "max": 25.5,
+     "group": "Табло"
+    }
+   ]
+  },
+  {
+   "id": "7C0.2141",
+   "hdr": "7C0",
+   "rax": "7C8",
+   "cmd": "2141",
+   "tier": "slow",
+   "status": "candidate",
+   "source": "OBDb/Toyota",
+   "signals": [
+    {
+     "id": "TOYOTA_OIL_CHANGE_ODO",
+     "name": "Км от смяна на масло",
+     "nameEn": "Distance since oil change",
+     "unit": "kilometers",
+     "bix": 0,
+     "len": 8,
+     "mul": 2514600,
+     "div": 15625,
+     "max": 41038.272,
+     "group": "Табло"
+    }
+   ]
+  },
+  {
+   "id": "7E0.2128",
+   "hdr": "7E0",
+   "rax": "7E8",
+   "cmd": "2128",
+   "tier": "medium",
+   "status": "candidate",
+   "source": "OBDb/Toyota",
+   "signals": [
+    {
+     "id": "TOYOTA_ODO",
+     "name": "Километраж",
+     "nameEn": "Odometer",
+     "unit": "kilometers",
+     "bix": 0,
+     "len": 24,
+     "max": 16777215,
+     "nullmax": 16777215,
+     "group": "Двигател"
+    }
+   ]
+  },
+  {
+   "id": "7E1.2182",
+   "hdr": "7E1",
+   "rax": "7E9",
+   "cmd": "2182",
+   "tier": "fast",
+   "status": "candidate",
+   "source": "OBDb/Toyota",
+   "signals": [
+    {
+     "id": "TOYOTA_ATF_T_V_10_7E1",
+     "name": "ATF (2182, вариант А)",
+     "nameEn": "Transmission fluid temperature, variant 10",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 16,
+     "div": 256,
+     "add": -40,
+     "min": -40,
+     "max": 215.996,
+     "group": "Скоростна кутия"
+    },
+    {
+     "id": "TOYOTA_ATF_T_V_11",
+     "name": "ATF (2182, вариант Б)",
+     "nameEn": "Transmission fluid temperature, variant 11",
+     "unit": "celsius",
+     "bix": 16,
+     "len": 16,
+     "div": 256,
+     "add": -40,
+     "min": -40,
+     "max": 215.996,
+     "group": "Скоростна кутия"
+    }
+   ]
+  },
+  {
+   "id": "7E1.21D9",
+   "hdr": "7E1",
+   "rax": "7E9",
+   "cmd": "21D9",
+   "tier": "fast",
+   "status": "candidate",
+   "source": "OBDb/Toyota",
+   "signals": [
+    {
+     "id": "TOYOTA_ATF_T_V_14_7E1",
+     "name": "ATF (21D9, вариант А)",
+     "nameEn": "Transmission fluid temperature, variant 14",
+     "unit": "celsius",
+     "bix": 0,
+     "len": 16,
+     "div": 256,
+     "add": -40,
+     "min": -40,
+     "max": 215.996,
+     "group": "Скоростна кутия"
+    },
+    {
+     "id": "TOYOTA_ATF_T_V_21_7E1",
+     "name": "ATF (21D9, вариант Б)",
+     "nameEn": "Transmission fluid temperature, variant 21",
+     "unit": "celsius",
+     "bix": 24,
+     "len": 8,
+     "add": -40,
+     "min": -40,
+     "max": 215,
+     "group": "Скоростна кутия"
+    },
+    {
+     "id": "TOYOTA_ATF_T_V_9",
+     "name": "Transmission fluid temperature, variant 9",
+     "nameEn": "Transmission fluid temperature, variant 9",
+     "unit": "celsius",
+     "bix": 32,
+     "len": 16,
+     "div": 256,
+     "add": -40,
+     "min": -40,
+     "max": 215.996,
+     "group": "Скоростна кутия"
+    },
+    {
+     "id": "TOYOTA_ATF_T_V_12",
+     "name": "Transmission fluid temperature, variant 12",
+     "nameEn": "Transmission fluid temperature, variant 12",
+     "unit": "celsius",
+     "bix": 48,
+     "len": 16,
+     "div": 256,
+     "add": -40,
+     "min": -40,
+     "max": 215.996,
+     "group": "Скоростна кутия"
+    }
+   ]
+  }
+ ]
+}

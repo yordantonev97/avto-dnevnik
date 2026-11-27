@@ -1,0 +1,77 @@
+import type { SignalDef, VehicleProfile } from './types';
+import rx350 from './profiles/lexus-rx350-al10.json';
+
+export const PROFILES: VehicleProfile[] = [rx350 as VehicleProfile];
+export const DEFAULT_PROFILE = PROFILES[0];
+
+/** Изчислени показатели, които не идват директно от колата. */
+export const SYNTHETIC: SignalDef[] = [
+  { id: 'SYN_FUEL_LH', name: 'Разход (л/ч)', nameEn: 'Fuel rate', unit: 'litersPerHour', bix: 0, len: 0, group: 'Гориво' },
+  { id: 'SYN_FUEL_L100', name: 'Разход (л/100 км)', nameEn: 'Fuel economy', unit: 'litersPer100km', bix: 0, len: 0, group: 'Гориво' },
+  { id: 'SYN_TRIM_B1', name: 'Обща корекция банк 1', nameEn: 'Total fuel trim B1', unit: 'percent', bix: 0, len: 0, group: 'Гориво' },
+  { id: 'SYN_DISTANCE', name: 'Изминато в сесията', nameEn: 'Session distance', unit: 'kilometers', bix: 0, len: 0, group: 'Пътуване' },
+];
+
+export function allSignals(profile: VehicleProfile): SignalDef[] {
+  const seen = new Set<string>();
+  const out: SignalDef[] = [];
+  for (const c of profile.commands)
+    for (const s of c.signals)
+      if (!seen.has(s.id)) {
+        seen.add(s.id);
+        out.push(s);
+      }
+  return [...SYNTHETIC, ...out];
+}
+
+/** Първата налична стойност от няколко алтернативни сигнала (напр. RPM от 21 01 или от 01 0C). */
+export const ALIASES: Record<string, string[]> = {
+  rpm: ['RX_ENGINE_SPEED', 'RPM'],
+  speed: ['RX_VEHICLE_SPEED', 'VSS'],
+  coolant: ['RX_COOLANT_TEMP', 'ECT'],
+  maf: ['MAF', 'RX_MAF'],
+  stft1: ['SHRTFT1', 'RX_SHORT_FT_B1S1'],
+  ltft1: ['LONGFT1', 'RX_LONG_FT_B1S1'],
+  voltage: ['VPWR', 'RX_BATTERY_VOLTAGE', 'TOYOTA_BAT_V'],
+  oil: ['RX_EOT_V2', 'RX_VVTOT'],
+  atf: ['TOYOTA_ATF_T_V_10_7E1', 'TOYOTA_ATF_T_V_14_7E1', 'TOYOTA_ATF_T_V_21_7E1'],
+  odo: ['TOYOTA_ODO'],
+};
+
+/** Начални 6 плочки (решение от въпросника): ATF, двигател/масло, гориво, акумулатор. */
+export const DEFAULT_TILES = [
+  'TOYOTA_ATF_T_V_10_7E1',
+  'RX_COOLANT_TEMP',
+  'RX_EOT_V2',
+  'SYN_TRIM_B1',
+  'SYN_FUEL_L100',
+  'VPWR',
+];
+
+export const UNIT_LABEL: Record<string, string> = {
+  celsius: '°C',
+  percent: '%',
+  rpm: 'об/мин',
+  kilometersPerHour: 'км/ч',
+  volts: 'V',
+  kilopascal: 'kPa',
+  gramsPerSecond: 'г/с',
+  degrees: '°',
+  kilometers: 'км',
+  litersPerHour: 'л/ч',
+  litersPer100km: 'л/100км',
+  seconds: 'с',
+  milliseconds: 'мс',
+  bars: 'bar',
+  gravity: 'g',
+  metersPerSecondSquared: 'м/с²',
+};
+
+/** Граници по подразбиране — предварителни, редактират се. null = само сравнение с историята. */
+export const DEFAULT_LIMITS: Record<string, { low?: number; high?: number }> = {
+  RX_COOLANT_TEMP: { high: 105 },
+  ECT: { high: 105 },
+  SYN_TRIM_B1: { low: -15, high: 15 },
+  VPWR: { low: 12.4, high: 15 },
+  RX_BATTERY_VOLTAGE: { low: 12.4, high: 15 },
+};

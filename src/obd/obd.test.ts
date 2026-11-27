@@ -1,0 +1,133 @@
+import { describe, expect, it } from 'vitest';
+import { decodeSignal, encodeSignal, extractBits } from './decoder';
+import { extractServiceData, parseElmResponse } from './isotp';
+import { ElmClient } from './elm327';
+import { Poller } from './poller';
+import { SimulatorTransport } from './transport/SimulatorTransport';
+import { DEFAULT_PROFILE } from './signals';
+import type { Reading, SignalDef } from './types';
+import { StatsAccumulator, compare, windowStats, type SessionSummary } from '../data/stats';
+
+const sig = (o: Partial<SignalDef>): SignalDef => ({ id: 'x', name: 'x', nameEn: 'x', bix: 0, len: 8, group: 'g', ...o });
+
+describe('decoder', () => {
+  it('чете битове big-endian от най-старшия бит', () => {
+    const b = Uint8Array.from([0b1010_0000, 0xff]);
+    expect(extractBits(b, 0, 1)).toBe(1);
+    expect(extractBits(b, 1, 1)).toBe(0);
+    expect(extractBits(b, 8, 8)).toBe(255);
+    expect(extractBits(b, 4, 8)).toBe(0x0f);
+  });
+
+  it('ATF по формулата на Toyota 21 82: (A*256+B)/256-40', () => {
+    // 85 °C → (85+40)*256 = 32000 = 0x7D00
+    const atf = sig({ len: 16, div: 256, add: -40 });
+    expect(decodeSignal(Uint8Array.from([0x7d, 0x00]), atf)).toBe(85);
+  });
+
+  it('стандартни PID-ове: обороти (010C) и охладителна (0105)', () => {
+    expect(decodeSignal(Uint8Array.from([0x1a, 0xf8]), sig({ len: 16, div: 4 }))).toBe(1726);
+    expect(decodeSignal(Uint8Array.from([0x7b]), sig({ add: -40 }))).toBe(83);
+  });
+
+  it('знакови стойности и корекции на горивото', () => {
+    // STFT = A*100/128 - 100; A = 0x80 → 0 %
+    const trim = sig({ mul: 100, div: 128, add: -100 });
+    expect(decodeSignal(Uint8Array.from([0x80]), trim)).toBe(0);
+    expect(decodeSignal(Uint8Array.from([0xff]), sig({ sign: true }))).toBe(-1);
+  });
+
+  it('encode/decode са обратни', () => {
+    const s = sig({ bix: 4, len: 12, div: 10, add: -40 });
+    const b = new Uint8Array(3);
+    encodeSignal(b, s, 87.5);
+    expect(decodeSignal(b, s)).toBe(87.5);
+  });
+
+  it('nullmax дава null', () => {
+    expect(decodeSignal(Uint8Array.from([0xff, 0xff, 0xff]), sig({ len: 24, nullmax: 16777215 }))).toBeNull();
+  });
+});
+
+describe('isotp', () => {
+  it('единичен кадър със заглавие', () => {
+    const r = parseElmResponse('7E804410C1AF8\r\r');
+    expect([...r.byHeader.get('7E8')!]).toEqual([0x41, 0x0c, 0x1a, 0xf8]);
+  });
+
+  it('многокадров отговор', () => {
+    const text = ['7E9100A618211223344', '7E92155667788000000'].join('\r');
+    const r = parseElmResponse(text);
+    expect([...r.byHeader.get('7E9')!]).toEqual([0x61, 0x82, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88]);
+  });
+
+  it('грешки и отрицателни отговори', () => {
+    expect(parseElmResponse('NO DATA').error).toBe('NO DATA');
+    const neg = extractServiceData(Uint8Array.from([0x7f, 0x21, 0x31]), '2182');
+    expect(neg.ok).toBe(false);
+    expect(neg.nrc).toBe(0x31);
+    const pos = extractServiceData(Uint8Array.from([0x61, 0x82, 1, 2]), '2182');
+    expect([...pos.data!]).toEqual([1, 2]);
+  });
+});
+
+describe('ElmClient + симулатор', () => {
+  it('инициализира се и чете 21 01 и ATF', async () => {
+    const t = new SimulatorTransport(DEFAULT_PROFILE, { speedup: 600, supportCandidates: true });
+    await t.connect();
+    const elm = new ElmClient(t);
+    const info = await elm.init('6');
+    expect(info.id).toContain('ELM327');
+    const cmd2101 = DEFAULT_PROFILE.commands.find((c) => c.id === '7E0.2101')!;
+    const res = await elm.query(cmd2101);
+    expect(res.ok).toBe(true);
+    const coolant = cmd2101.signals.find((s) => s.id === 'RX_COOLANT_TEMP')!;
+    const v = decodeSignal(res.data!, coolant)!;
+    expect(v).toBeGreaterThan(15);
+    expect(v).toBeLessThan(100);
+    const atf = DEFAULT_PROFILE.commands.find((c) => c.id === '7E1.2182')!;
+    expect((await elm.query(atf)).ok).toBe(true);
+  });
+
+  it('Poller изключва командите без отговор', async () => {
+    const t = new SimulatorTransport(DEFAULT_PROFILE, { speedup: 60, supportCandidates: false });
+    await t.connect();
+    const elm = new ElmClient(t);
+    await elm.init('6');
+    const got: Reading[] = [];
+    const states: Record<string, string> = {};
+    const only = new Set(['7E0.2101', '750.2130']);
+    const p = new Poller(elm, { ...DEFAULT_PROFILE, commands: DEFAULT_PROFILE.commands.filter((c) => only.has(c.id)) }, {
+      onReadings: (r) => got.push(...r),
+      onCommandState: (id, s) => (states[id] = s),
+    });
+    void p.start();
+    await new Promise((r) => setTimeout(r, 900));
+    p.stop();
+    expect(got.some((r) => r.signalId === 'RX_ENGINE_SPEED')).toBe(true);
+    expect(states['750.2130']).toBe('unsupported');
+  }, 5000);
+});
+
+describe('сравнения по километри', () => {
+  const mk = (odoEnd: number, mean: number): SessionSummary => ({
+    id: String(odoEnd), profileId: 'p', startedAt: odoEnd, endedAt: odoEnd, odoEnd, distanceKm: 30,
+    all: {}, warm: { ATF: { count: 100, mean, min: mean - 5, max: mean + 5, p95: mean + 4 } },
+  });
+
+  it('открива аномалия спрямо последните 5000 км', () => {
+    const hist = [mk(10000, 80), mk(11000, 81), mk(12000, 79.5), mk(13000, 80.5)];
+    const ws = windowStats(hist, 'ATF', 14000, 5000)!;
+    expect(ws.sessions).toBe(4);
+    const acc = new StatsAccumulator();
+    for (let i = 0; i < 50; i++) acc.add(92);
+    expect(compare(acc.result()!, ws).verdict).toBe('anomaly');
+    const ok = new StatsAccumulator();
+    ok.add(80.2);
+    expect(compare(ok.result()!, ws).verdict).toBe('ok');
+  });
+
+  it('без достатъчно история не дава оценка', () => {
+    expect(compare(undefined, null).verdict).toBe('no-history');
+  });
+});

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0e1116" />
+    <title>Тест на OBD адаптера</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; padding: 16px; background: #0e1116; color: #e8ebf0; font: 15px/1.4 -apple-system, sans-serif; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      p { color: #8b94a3; margin: 4px 0 12px; }
+      button { font: inherit; color: #e8ebf0; background: #171b22; border: 1px solid #262c36; border-radius: 10px; padding: 10px 12px; margin: 4px 4px 4px 0; }
+      button.primary { background: #4ea1ff; border-color: #4ea1ff; color: #06121f; font-weight: 700; }
+      input { font: inherit; color: #e8ebf0; background: #171b22; border: 1px solid #262c36; border-radius: 10px; padding: 10px; width: 100%; box-sizing: border-box; margin: 6px 0; }
+      .box { background: #171b22; border: 1px solid #262c36; border-radius: 12px; padding: 12px; margin: 12px 0; }
+      #log { white-space: pre-wrap; font: 12px/1.35 ui-monospace, Menlo, monospace; max-height: 45vh; overflow: auto; }
+      .row { display: flex; gap: 8px; }
+      .row input { flex: 1; }
+      small { display: block; color: #8b94a3; margin-top: 6px; }
+      a { color: #4ea1ff; }
+    </style>
+  </head>
+  <body>
+    <h1>Тест на OBD адаптера</h1>
+    <p>За Bluefy на iPhone. Сканира адаптера, показва BLE услугите му и праща команди. Копирай дневника и ми го прати.</p>
+
+    <div class="box">
+      <b>1. Сканиране</b>
+      <small>UUID от nRF Connect (по желание):</small>
+      <input id="uuid" placeholder="напр. FFF0 или пълен UUID" />
+      <button class="primary" id="scan">Сканирай и свържи</button>
+      <button id="scanAll">Покажи всички устройства</button>
+      <button id="disc">Прекъсни</button>
+    </div>
+
+    <div class="box">
+      <b>2. Команди</b>
+      <div id="quick"></div>
+      <div class="row">
+        <input id="cmd" placeholder="Команда, напр. 010C" autocapitalize="characters" autocomplete="off" />
+        <button id="send">Прати</button>
+      </div>
+    </div>
+
+    <div class="box">
+      <b>3. Екран и връзка</b>
+      <p id="wl">Заключване на екрана: —</p>
+      <p id="up">Връзка: —</p>
+      <button id="wakelock">Дръж екрана включен</button>
+    </div>
+
+    <div class="box">
+      <b>Дневник</b> <button id="copy">Копирай</button> <button id="clear">Изчисти</button>
+      <div id="log"></div>
+    </div>
+    <p><a href="./">← Към приложението</a></p>
+    <script type="module" src="./src/testpage/main.ts"></script>
+  </body>
+</html>
