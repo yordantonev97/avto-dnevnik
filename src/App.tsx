@@ -8,7 +8,7 @@ import { TrendsScreen } from './ui/TrendsScreen';
 type Tab = 'connect' | 'tiles' | 'all' | 'trends';
 const TABS: { id: Tab; label: string }[] = [
   { id: 'connect', label: 'Връзка' },
-  { id: 'tiles', label: 'Плочки' },
+  { id: 'tiles', label: 'Табло' },
   { id: 'all', label: 'Всичко' },
   { id: 'trends', label: 'Тенденции' },
 ];

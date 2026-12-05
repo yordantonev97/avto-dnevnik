@@ -7,7 +7,8 @@ export function fmtValue(sig: SignalDef | undefined, v: number | undefined): str
   if (sig?.unit === 'noyes' || sig?.unit === 'yesno') return v ? 'да' : 'не';
   if (sig?.map) return sig.map[String(v)] ?? String(v);
   const abs = Math.abs(v);
-  const digits = abs >= 100 ? 0 : abs >= 10 ? 1 : 2;
+  let digits = abs >= 100 ? 0 : abs >= 10 ? 1 : 2;
+  if (sig?.unit === 'celsius') digits = Math.min(digits, 1);
   return v.toLocaleString('bg-BG', { maximumFractionDigits: digits, minimumFractionDigits: 0 });
 }
 

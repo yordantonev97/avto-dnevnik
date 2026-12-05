@@ -387,3 +387,119 @@ table.cmp tr.watch td {
   color: var(--accent);
   font-weight: 700;
 }
+
+/* ---------- Табло ---------- */
+.values svg {
+  color: var(--accent);
+}
+
+button.link {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: var(--accent);
+  font-size: 13px;
+}
+
+.dash {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .dash {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.dtile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 118px;
+  padding: 14px 14px 10px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #1a1f27 0%, #141820 100%);
+  border: 1px solid #232a35;
+  overflow: hidden;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.dtile.hero {
+  grid-column: 1 / -1;
+  min-height: 190px;
+  align-items: center;
+  text-align: center;
+}
+
+.dtile-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.dtile-value {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin: 6px 0 4px;
+}
+
+.dtile-value .num {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dtile.hero .dtile-value .num {
+  font-size: 96px;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+}
+
+.dtile-unit {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.dtile.hero .dtile-unit {
+  font-size: 18px;
+}
+
+.dtile-spark {
+  display: block;
+  color: var(--accent);
+  opacity: 0.45;
+}
+
+.dtile.empty .num {
+  color: #4a5260;
+}
+
+.dtile.bad {
+  border-color: var(--bad);
+  background: linear-gradient(180deg, #2a1418 0%, #1c1013 100%);
+}
+
+.dtile.bad .num,
+.dtile.bad .dtile-label {
+  color: #ff8a8d;
+}
+
+.dtile.bad .dtile-spark {
+  color: var(--bad);
+  opacity: 0.8;
+}
+
+/* Последната плочка, ако остане сама на реда, се разпъва (само при 2 колони). */
+@media (max-width: 639px) {
+  .dash .dtile:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+}

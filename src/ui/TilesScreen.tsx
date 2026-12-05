@@ -1,81 +1,92 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ObdApi } from '../obd/useObd';
-import { DEFAULT_TILES, allSignals } from '../obd/signals';
+import { DASH_DEFAULT, DASH_ITEMS, allSignals } from '../obd/signals';
 import { getSetting, setSetting } from '../data/db';
 import { fmtValue, outOfLimits, unitLabel } from './format';
 import { Sparkline } from './Sparkline';
+import { resolveTile } from './dash';
 
-const MAX_TILES = 7;
+const MAX_TILES = 10;
+const KEY = 'dash.tiles.v2';
 
 export function TilesScreen({ obd }: { obd: ObdApi }) {
   const signals = useMemo(() => allSignals(obd.profile), [obd.profile]);
   const byId = useMemo(() => new Map(signals.map((s) => [s.id, s])), [signals]);
-  const [tiles, setTiles] = useState<string[]>(DEFAULT_TILES);
+  const [tiles, setTiles] = useState<string[]>(DASH_DEFAULT);
   const [editing, setEditing] = useState(false);
   const [filter, setFilter] = useState('');
 
   useEffect(() => {
-    void getSetting<string[]>('tiles', DEFAULT_TILES).then(setTiles);
+    void getSetting<string[]>(KEY, DASH_DEFAULT).then(setTiles);
   }, []);
 
-  const toggle = (id: string) => {
-    const next = tiles.includes(id) ? tiles.filter((t) => t !== id) : tiles.length < MAX_TILES ? [...tiles, id] : tiles;
+  const save = (next: string[]) => {
     setTiles(next);
-    void setSetting('tiles', next);
+    void setSetting(KEY, next);
   };
+  const toggle = (id: string) =>
+    save(tiles.includes(id) ? tiles.filter((t) => t !== id) : tiles.length < MAX_TILES ? [...tiles, id] : tiles);
+  const makeHero = (id: string) => save([id, ...tiles.filter((t) => t !== id)]);
 
   if (editing) {
     const q = filter.toLowerCase();
-    const list = signals.filter((s) => !q || s.name.toLowerCase().includes(q) || s.nameEn.toLowerCase().includes(q) || s.group.toLowerCase().includes(q));
+    const main = Object.entries(DASH_ITEMS).map(([id, it]) => ({ id, name: it.label, group: it.group }));
+    const rest = signals.map((s) => ({ id: s.id, name: s.name, group: s.group, en: s.nameEn }));
+    const match = (x: { name: string; group: string; en?: string }) =>
+      !q || x.name.toLowerCase().includes(q) || x.group.toLowerCase().includes(q) || (x.en ?? '').toLowerCase().includes(q);
+    const row = (x: { id: string; name: string; group: string }) => (
+      <li key={x.id}>
+        <label>
+          <input type="checkbox" checked={tiles.includes(x.id)} onChange={() => toggle(x.id)} />
+          <span>{x.name}</span>
+          {tiles[0] === x.id ? <small>голяма</small> : tiles.includes(x.id) ? (
+            <button className="link" onClick={(e) => { e.preventDefault(); makeHero(x.id); }}>направи голяма</button>
+          ) : <small>{x.group}</small>}
+        </label>
+      </li>
+    );
     return (
       <section className="screen">
         <div className="head">
-          <h1>Избор на плочки</h1>
+          <h1>Плочки на таблото</h1>
           <button onClick={() => setEditing(false)}>Готово</button>
         </div>
         <p className="muted">
-          Избрани {tiles.length} от {MAX_TILES}
+          Избрани {tiles.length} от {MAX_TILES}. Първата е голямата.
         </p>
         <input className="search" placeholder="Търси показател" value={filter} onChange={(e) => setFilter(e.target.value)} />
-        <ul className="pick">
-          {list.map((s) => (
-            <li key={s.id}>
-              <label>
-                <input type="checkbox" checked={tiles.includes(s.id)} onChange={() => toggle(s.id)} />
-                <span>{s.name}</span>
-                <small>{s.group}</small>
-              </label>
-            </li>
-          ))}
-        </ul>
+        <h2>Основни</h2>
+        <ul className="pick">{main.filter(match).map(row)}</ul>
+        <h2>Всички показатели</h2>
+        <ul className="pick">{rest.filter(match).map(row)}</ul>
       </section>
     );
   }
 
   return (
-    <section className="screen">
+    <section className="screen dash-screen">
       <div className="head">
-        <h1>Моите плочки</h1>
+        <h1>Табло</h1>
         <button onClick={() => setEditing(true)}>Промени</button>
       </div>
-      <div className="tiles">
-        {tiles.map((id) => {
-          const sig = byId.get(id);
-          const v = obd.values[id]?.value;
-          const bad = outOfLimits(id, v);
+      <div className="dash">
+        {tiles.map((id, i) => {
+          const t = resolveTile(id, obd.values, byId);
+          const bad = outOfLimits(id, t.value) || outOfLimits(t.sourceId, t.value);
+          const cls = ['dtile', i === 0 ? 'hero' : '', bad ? 'bad' : '', t.value === undefined ? 'empty' : ''].join(' ');
           return (
-            <div key={id} className={`tile${bad ? ' bad' : ''}${v === undefined ? ' empty' : ''}`}>
-              <div className="tile-name">{sig?.name ?? id}</div>
-              <div className="tile-value">
-                {fmtValue(sig, v)}
-                <span className="unit">{unitLabel(sig)}</span>
+            <div key={id} className={cls}>
+              <div className="dtile-label">{t.label}</div>
+              <div className="dtile-value">
+                <span className="num">{fmtValue(t.sig, t.value)}</span>
+                <span className="dtile-unit">{unitLabel(t.sig)}</span>
               </div>
-              <Sparkline data={obd.history.get(id) ?? []} width={140} height={26} />
+              <Sparkline className="dtile-spark" data={obd.history.get(t.sourceId) ?? []} width={200} height={i === 0 ? 34 : 22} fluid />
             </div>
           );
         })}
       </div>
-      {obd.status !== 'connected' && <p className="muted">Свържи адаптера или пусни демо режима от „Връзка“.</p>}
+      {obd.status !== 'connected' && <p className="muted small">Свържи адаптера или пусни демо режима от „Връзка“.</p>}
     </section>
   );
 }

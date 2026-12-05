@@ -36,7 +36,31 @@ export const ALIASES: Record<string, string[]> = {
   oil: ['RX_EOT_V2', 'RX_VVTOT'],
   atf: ['TOYOTA_ATF_T_V_10_7E1', 'TOYOTA_ATF_T_V_14_7E1', 'TOYOTA_ATF_T_V_21_7E1'],
   odo: ['TOYOTA_ODO'],
+  ambient: ['RX_AAT_7C4', 'AAT', 'RX_ADJUSTED_AMBIENT_T'],
+  cabin: ['RX_CABIN_T'],
+  fuelL100: ['SYN_FUEL_L100'],
+  trim: ['SYN_TRIM_B1'],
 };
+
+/**
+ * Основни показатели за таблото. Ключът е псевдоним от ALIASES — плочката
+ * показва първия сигнал, за който колата отговаря (напр. ATF от 21 82 или 21 D9).
+ */
+export const DASH_ITEMS: Record<string, { label: string; unit: string; group: string }> = {
+  speed: { label: 'Скорост', unit: 'kilometersPerHour', group: 'Основни' },
+  rpm: { label: 'Обороти', unit: 'rpm', group: 'Основни' },
+  coolant: { label: 'Двигател', unit: 'celsius', group: 'Основни' },
+  oil: { label: 'Масло', unit: 'celsius', group: 'Основни' },
+  atf: { label: 'Скоростна кутия', unit: 'celsius', group: 'Основни' },
+  voltage: { label: 'Акумулатор', unit: 'volts', group: 'Основни' },
+  fuelL100: { label: 'Разход', unit: 'litersPer100km', group: 'Основни' },
+  trim: { label: 'Корекция гориво', unit: 'percent', group: 'Основни' },
+  ambient: { label: 'Навън', unit: 'celsius', group: 'Основни' },
+  cabin: { label: 'Купе', unit: 'celsius', group: 'Основни' },
+};
+
+/** Таблото по подразбиране: първата плочка е голямата. */
+export const DASH_DEFAULT = ['speed', 'rpm', 'coolant', 'atf', 'oil', 'voltage', 'fuelL100', 'trim', 'ambient', 'cabin'];
 
 /** Начални 6 плочки (решение от въпросника): ATF, двигател/масло, гориво, акумулатор. */
 export const DEFAULT_TILES = [
@@ -74,4 +98,10 @@ export const DEFAULT_LIMITS: Record<string, { low?: number; high?: number }> = {
   SYN_TRIM_B1: { low: -15, high: 15 },
   VPWR: { low: 12.4, high: 15 },
   RX_BATTERY_VOLTAGE: { low: 12.4, high: 15 },
+  // за плочките с псевдоними (предварителни, ще се уточнят по историята)
+  coolant: { high: 105 },
+  oil: { high: 125 },
+  atf: { high: 110 },
+  voltage: { low: 12.4, high: 15 },
+  trim: { low: -15, high: 15 },
 };
