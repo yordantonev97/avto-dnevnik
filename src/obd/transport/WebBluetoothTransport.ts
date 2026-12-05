@@ -1,5 +1,6 @@
 import type { Transport } from './Transport';
 import { NAME_PREFIXES, candidateServices } from './bleCandidates';
+import { errorText, isUserCancel } from '../errors';
 
 export interface BleChannelInfo {
   service: string;
@@ -20,7 +21,11 @@ export class WebBluetoothTransport implements Transport {
   private encoder = new TextEncoder();
   info?: BleChannelInfo;
 
-  constructor(private opts: { acceptAll?: boolean } = {}) {}
+  constructor(private opts: { acceptAll?: boolean; log?: (msg: string) => void } = {}) {}
+
+  private get log() {
+    return this.opts.log;
+  }
 
   static isAvailable(): boolean {
     return typeof navigator !== 'undefined' && !!navigator.bluetooth;
@@ -31,13 +36,31 @@ export class WebBluetoothTransport implements Transport {
       throw new Error('Този браузър няма Bluetooth. На iPhone отвори страницата в Bluefy.');
     }
     const optionalServices = candidateServices();
-    this.device = await navigator.bluetooth.requestDevice(
-      this.opts.acceptAll
-        ? { acceptAllDevices: true, optionalServices }
-        : { filters: NAME_PREFIXES.map((namePrefix) => ({ namePrefix })), optionalServices },
-    );
+    const all = { acceptAllDevices: true, optionalServices };
+    const filtered = { filters: NAME_PREFIXES.map((namePrefix) => ({ namePrefix })), optionalServices };
+    try {
+      this.device = await navigator.bluetooth.requestDevice(this.opts.acceptAll ? all : filtered);
+    } catch (e) {
+      if (isUserCancel(e)) throw new Error('Изборът на адаптер е отказан.');
+      if (this.opts.acceptAll) throw new Error(`Търсене на адаптер: ${errorText(e)}`);
+      // Някои браузъри (Bluefy) не приемат филтъра по име — показваме всички устройства.
+      this.log?.(`Търсене с филтър: ${errorText(e)}. Показвам всички устройства…`);
+      try {
+        this.device = await navigator.bluetooth.requestDevice(all);
+      } catch (e2) {
+        if (isUserCancel(e2)) throw new Error('Изборът на адаптер е отказан.');
+        throw new Error(`Търсене на адаптер: ${errorText(e2)}`);
+      }
+    }
+    this.log?.(`Избран: ${this.device.name ?? '(без име)'}`);
     this.device.addEventListener('gattserverdisconnected', () => this.discCbs.forEach((cb) => cb()));
-    const server = await this.device.gatt!.connect();
+    let server: BluetoothRemoteGATTServer;
+    try {
+      server = await this.device.gatt!.connect();
+    } catch (e) {
+      throw new Error(`Свързване с ${this.device.name ?? 'адаптера'}: ${errorText(e)}`);
+    }
+    this.log?.('Връзка с адаптера — търся услугата…');
 
     for (const uuid of optionalServices) {
       let service: BluetoothRemoteGATTService;
@@ -50,6 +73,7 @@ export class WebBluetoothTransport implements Transport {
       const notify = chars.find((c) => c.properties.notify || c.properties.indicate);
       const write = chars.find((c) => c.properties.write || c.properties.writeWithoutResponse);
       if (notify && write) {
+        this.log?.(`Услуга ${service.uuid}`);
         this.notifyChar = notify;
         this.writeChar = write;
         this.info = {

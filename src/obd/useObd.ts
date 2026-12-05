@@ -10,6 +10,7 @@ import { SimulatorTransport } from './transport/SimulatorTransport';
 import { SessionRecorder } from '../data/recorder';
 import { getSetting } from '../data/db';
 import type { SessionSummary } from '../data/stats';
+import { errorText } from './errors';
 
 export type ConnStatus = 'idle' | 'connecting' | 'connected' | 'error';
 const HISTORY_POINTS = 300;
@@ -93,7 +94,7 @@ export function useObd() {
       try {
         const profile = DEFAULT_PROFILE;
         const transport: Transport =
-          mode === 'demo' ? new SimulatorTransport(profile, { speedup: 8, supportCandidates: true }) : new WebBluetoothTransport();
+          mode === 'demo' ? new SimulatorTransport(profile, { speedup: 8, supportCandidates: true }) : new WebBluetoothTransport({ log: addLog });
         await transport.connect();
         transport.onDisconnect(() => {
           if (refs.current.transport !== transport) return; // спряно от нас
@@ -131,7 +132,7 @@ export function useObd() {
             if (st === 'unsupported') addLog(`${id}: не се поддържа ${detail ?? ''}`);
           },
           onStats: (s) => setRps(Math.round(s.requestsPerSec * 10) / 10),
-          onError: (e) => addLog(`Грешка: ${e.message}`),
+          onError: (e) => addLog(`Грешка: ${errorText(e)}`),
         });
         refs.current = { transport, poller, recorder, synth };
         refs.current.wl = await requestWakeLock();
@@ -140,8 +141,8 @@ export function useObd() {
         void poller.start();
       } catch (e) {
         setStatus('error');
-        setError((e as Error).message);
-        addLog(`Неуспешно свързване: ${(e as Error).message}`);
+        setError(errorText(e));
+        addLog(`Неуспешно свързване: ${errorText(e)}`);
       }
     },
     [addLog, stop],

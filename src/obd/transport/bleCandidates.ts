@@ -3,10 +3,12 @@
 // пазим списък с известните + един, който потребителят въвежда ръчно
 // (прочетен от nRF Connect). Точният UUID на vLinker MC+ още не е потвърден.
 
-export const KNOWN_SERVICES: { uuid: BluetoothServiceUUID; note: string }[] = [
-  { uuid: 0xfff0, note: 'FFF0 — най-често (OBDLink CX, много клонинги)' },
-  { uuid: 0xffe0, note: 'FFE0 — HM-10 тип модули' },
-  { uuid: 0x18f0, note: '18F0 — някои ELM327 BLE' },
+// Всички UUID-и са пълни текстови (128-битови): Bluefy не приема винаги
+// кратките числови (0xfff0), а стандартът позволява и двете форми.
+export const KNOWN_SERVICES: { uuid: string; note: string }[] = [
+  { uuid: full16(0xfff0), note: 'FFF0 — най-често (OBDLink CX, много клонинги)' },
+  { uuid: full16(0xffe0), note: 'FFE0 — HM-10 тип модули' },
+  { uuid: full16(0x18f0), note: '18F0 — някои ELM327 BLE' },
   { uuid: 'e7810a71-73ae-499d-8c15-faa9aef0c3f2', note: 'Vgate iCar Pro BLE (непотвърден за MC+)' },
 ];
 
@@ -31,15 +33,21 @@ export function setCustomServiceUuid(uuid: string | null): void {
   }
 }
 
-/** Нормализира "FFF0" → 0xfff0, а пълен UUID оставя като текст. */
-export function normalizeUuid(input: string): BluetoothServiceUUID {
+/** 16-битов UUID (напр. 0xfff0) → пълен текстов UUID. */
+export function full16(n: number): string {
+  return `0000${n.toString(16).padStart(4, '0')}-0000-1000-8000-00805f9b34fb`;
+}
+
+/** Нормализира "FFF0" / "0xFFF0" / пълен UUID → пълен текстов UUID с малки букви. */
+export function normalizeUuid(input: string): string {
   const s = input.trim().toLowerCase();
-  if (/^(0x)?[0-9a-f]{4}$/.test(s)) return parseInt(s.replace('0x', ''), 16);
+  if (/^(0x)?[0-9a-f]{4}$/.test(s)) return full16(parseInt(s.replace('0x', ''), 16));
+  if (/^(0x)?[0-9a-f]{8}$/.test(s)) return `${s.replace('0x', '')}-0000-1000-8000-00805f9b34fb`;
   return s;
 }
 
-export function candidateServices(): BluetoothServiceUUID[] {
-  const list: BluetoothServiceUUID[] = KNOWN_SERVICES.map((s) => s.uuid);
+export function candidateServices(): string[] {
+  const list: string[] = KNOWN_SERVICES.map((s) => s.uuid);
   const custom = getCustomServiceUuid();
   if (custom) list.unshift(normalizeUuid(custom));
   return list;

@@ -131,3 +131,21 @@ describe('сравнения по километри', () => {
     expect(compare(undefined, null).verdict).toBe('no-history');
   });
 });
+
+import { errorText } from './errors';
+import { normalizeUuid } from './transport/bleCandidates';
+
+describe('грешки и UUID-и', () => {
+  it('errorText никога не връща „undefined“', () => {
+    expect(errorText(undefined)).not.toContain('undefined');
+    expect(errorText('User cancelled')).toBe('User cancelled');
+    expect(errorText({ name: 'NotFoundError', message: 'x' })).toBe('NotFoundError: x');
+    expect(errorText({ foo: 1 })).toBe('{"foo":1}');
+    expect(errorText({})).toBe('[object Object]');
+  });
+  it('normalizeUuid дава пълен текстов UUID', () => {
+    expect(normalizeUuid('FFF0')).toBe('0000fff0-0000-1000-8000-00805f9b34fb');
+    expect(normalizeUuid('0x18F0')).toBe('000018f0-0000-1000-8000-00805f9b34fb');
+    expect(normalizeUuid('E7810A71-73AE-499D-8C15-FAA9AEF0C3F2')).toBe('e7810a71-73ae-499d-8c15-faa9aef0c3f2');
+  });
+});

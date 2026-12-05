@@ -1,5 +1,6 @@
 // Тестова страница за адаптера: работи без React, за да е максимално проста.
 import { KNOWN_SERVICES, NAME_PREFIXES, normalizeUuid, setCustomServiceUuid, getCustomServiceUuid } from '../obd/transport/bleCandidates';
+import { errorText, isUserCancel } from '../obd/errors';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const logEl = $('log');
@@ -24,8 +25,8 @@ const uuidInput = $<HTMLInputElement>('uuid');
 uuidInput.value = getCustomServiceUuid() ?? '';
 uuidInput.addEventListener('change', () => setCustomServiceUuid(uuidInput.value || null));
 
-function services(): BluetoothServiceUUID[] {
-  const list: BluetoothServiceUUID[] = KNOWN_SERVICES.map((s) => s.uuid);
+function services(): string[] {
+  const list: string[] = KNOWN_SERVICES.map((s) => s.uuid);
   if (uuidInput.value.trim()) list.unshift(normalizeUuid(uuidInput.value));
   return list;
 }
@@ -37,9 +38,16 @@ async function connect(acceptAll: boolean) {
   }
   try {
     const optionalServices = services();
-    device = await navigator.bluetooth.requestDevice(
-      acceptAll ? { acceptAllDevices: true, optionalServices } : { filters: NAME_PREFIXES.map((namePrefix) => ({ namePrefix })), optionalServices },
-    );
+    const all = { acceptAllDevices: true, optionalServices };
+    try {
+      device = await navigator.bluetooth.requestDevice(
+        acceptAll ? all : { filters: NAME_PREFIXES.map((namePrefix) => ({ namePrefix })), optionalServices },
+      );
+    } catch (e) {
+      if (acceptAll || isUserCancel(e)) throw e;
+      log(`Търсене с филтър: ${errorText(e)}. Показвам всички устройства…`);
+      device = await navigator.bluetooth.requestDevice(all);
+    }
     log(`Избрано устройство: ${device.name ?? '(без име)'} id=${device.id}`);
     device.addEventListener('gattserverdisconnected', () => {
       const secs = connectedAt ? Math.round((Date.now() - connectedAt) / 1000) : 0;
@@ -83,7 +91,7 @@ async function connect(acceptAll: boolean) {
     }
     log(writeChar ? `Готово. Пиша в ${writeChar.uuid}` : 'Не намерих характеристика за запис — прати ми дневника и UUID-ите от nRF Connect.');
   } catch (e) {
-    log(`Грешка: ${(e as Error).message}`);
+    log(`Грешка: ${errorText(e)}`);
   }
 }
 
@@ -157,7 +165,7 @@ $('wakelock').onclick = async () => {
     wl.addEventListener('release', () => log('Wake Lock: освободен'));
   } catch (e) {
     $('wl').textContent = 'Заключване на екрана: не се поддържа тук';
-    log(`Wake Lock: не се поддържа (${(e as Error).message})`);
+    log(`Wake Lock: не се поддържа (${errorText(e)})`);
   }
 };
 document.addEventListener('visibilitychange', () => log(`Страницата е ${document.visibilityState === 'visible' ? 'видима' : 'скрита'}`));
