@@ -1609,7 +1609,7 @@
    "hdr": "7E0",
    "rax": "7E8",
    "cmd": "010D",
-   "tier": "medium",
+   "tier": "fast",
    "status": "verified",
    "source": "OBDb/SAEJ1979",
    "signals": [

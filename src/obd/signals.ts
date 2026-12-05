@@ -27,7 +27,8 @@ export function allSignals(profile: VehicleProfile): SignalDef[] {
 /** Първата налична стойност от няколко алтернативни сигнала (напр. RPM от 21 01 или от 01 0C). */
 export const ALIASES: Record<string, string[]> = {
   rpm: ['RX_ENGINE_SPEED', 'RPM'],
-  speed: ['RX_VEHICLE_SPEED', 'VSS'],
+  // Стандартната 01 0D е сигурна за всяка кола; 21 01 е резервна.
+  speed: ['VSS', 'RX_VEHICLE_SPEED', 'RX_VSS'],
   coolant: ['RX_COOLANT_TEMP', 'ECT'],
   maf: ['MAF', 'RX_MAF'],
   stft1: ['SHRTFT1', 'RX_SHORT_FT_B1S1'],
