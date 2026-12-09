@@ -7,17 +7,31 @@ export interface PollerEvents {
   onCommandState?(id: string, state: CommandState, detail?: string): void;
   onStats?(stats: { requestsPerSec: number; cycle: number }): void;
   onError?(err: Error): void;
+  onLog?(msg: string): void;
 }
 
+/** Отговори, които значат „този блок наистина не поддържа заявката“. */
+const UNSUPPORTED_NRC = new Set([0x11, 0x12, 0x31]);
+/** Без нито една успешна заявка толкова време → рестарт на адаптера. */
+const WATCHDOG_MS = 6000;
+
 /**
- * Обикаля командите на три нива: бързите — всеки цикъл, средните — на всеки
- * 5-и цикъл, бавните — по една на цикъл, на ред. Команда, която два пъти
- * върне „няма данни“ или отказ, се изключва до края на сесията.
+ * Всеки цикъл: всички бързи + една средна + една бавна (на ред). Така бързите
+ * (скорост, обороти, ATF) не чакат цели серии от бавни заявки.
+ *
+ * Изключване: команда, която никога не е отговорила, се изключва след 3
+ * неуспеха (или веднага при „не се поддържа“). Команда, която веднъж е
+ * отговорила, НЕ се изключва — моментни грешки при движение са нормални.
+ * Ако нищо не отговори 6 с, адаптерът се рестартира (ATWS) без нова връзка.
  */
 export class Poller {
   private running = false;
   private cycle = 0;
   private slowIndex = 0;
+  private mediumIndex = 0;
+  private everOk = new Set<string>();
+  private lastOkAt = Date.now();
+  private lastRecoverAt = 0;
   private failures = new Map<string, number>();
   private disabled = new Set<string>();
   private requests = 0;
@@ -52,6 +66,7 @@ export class Poller {
         this.windowStart = now;
       }
       if (batch.length === 0) await new Promise((r) => setTimeout(r, 500));
+      if (this.running) await this.watchdog();
     }
   }
 
@@ -66,10 +81,37 @@ export class Poller {
   private nextBatch(): CommandDef[] {
     const cmds = this.profile.commands.filter((c) => this.usable(c));
     const fast = cmds.filter((c) => c.tier === 'fast');
-    const medium = this.cycle % 5 === 0 ? cmds.filter((c) => c.tier === 'medium') : [];
+    const mediumAll = cmds.filter((c) => c.tier === 'medium');
     const slowAll = cmds.filter((c) => c.tier === 'slow');
+    const medium = mediumAll.length ? [mediumAll[this.mediumIndex++ % mediumAll.length]] : [];
     const slow = slowAll.length ? [slowAll[this.slowIndex++ % slowAll.length]] : [];
     return [...fast, ...medium, ...slow];
+  }
+
+  /** Ако дълго нищо не отговаря — бърз рестарт на адаптера, без да губим връзката. */
+  private async watchdog(): Promise<void> {
+    const now = Date.now();
+    if (this.everOk.size === 0 || now - this.lastOkAt < WATCHDOG_MS || now - this.lastRecoverAt < 15000) return;
+    this.lastRecoverAt = now;
+    this.events.onLog?.(`Няма данни ${Math.round((now - this.lastOkAt) / 1000)} с — рестартирам адаптера`);
+    try {
+      await this.elm.init(this.profile.protocol, true);
+      this.events.onLog?.('Адаптерът е рестартиран');
+    } catch (e) {
+      this.events.onError?.(e as Error);
+    }
+    this.lastOkAt = Date.now();
+  }
+
+  private fail(cmd: CommandDef, detail: string, definitive = false): void {
+    if (this.everOk.has(cmd.id)) return; // работила е — не я изключваме
+    const n = (this.failures.get(cmd.id) ?? 0) + 1;
+    this.failures.set(cmd.id, n);
+    if (definitive || n >= 3) {
+      this.disabled.add(cmd.id);
+      this.state.set(cmd.id, 'unsupported');
+      this.events.onCommandState?.(cmd.id, 'unsupported', detail);
+    }
   }
 
   private async run(cmd: CommandDef): Promise<void> {
@@ -77,16 +119,13 @@ export class Poller {
       this.requests++;
       const res = await this.elm.query(cmd);
       if (!res.ok || !res.data) {
-        const n = (this.failures.get(cmd.id) ?? 0) + 1;
-        this.failures.set(cmd.id, n);
-        if (n >= 2) {
-          this.disabled.add(cmd.id);
-          this.state.set(cmd.id, 'unsupported');
-          this.events.onCommandState?.(cmd.id, 'unsupported', res.error ?? (res.nrc ? `NRC 0x${res.nrc.toString(16)}` : ''));
-        }
+        const definitive = res.nrc !== undefined && UNSUPPORTED_NRC.has(res.nrc);
+        this.fail(cmd, res.error ?? (res.nrc !== undefined ? `NRC 0x${res.nrc.toString(16)}` : ''), definitive);
         return;
       }
       this.failures.set(cmd.id, 0);
+      this.everOk.add(cmd.id);
+      this.lastOkAt = Date.now();
       if (this.state.get(cmd.id) !== 'ok') {
         this.state.set(cmd.id, 'ok');
         this.events.onCommandState?.(cmd.id, 'ok');
@@ -99,6 +138,9 @@ export class Poller {
       }
       if (readings.length) this.events.onReadings(readings);
     } catch (e) {
+      // Изтекло време / прекъсната заявка: броим като неуспех, но не спираме цикъла.
+      this.fail(cmd, (e as Error)?.message ?? 'грешка');
+      if (!this.everOk.has(cmd.id)) return;
       this.state.set(cmd.id, 'error');
       this.events.onError?.(e as Error);
     }

@@ -133,6 +133,7 @@ export function useObd() {
           },
           onStats: (s) => setRps(Math.round(s.requestsPerSec * 10) / 10),
           onError: (e) => addLog(`Грешка: ${errorText(e)}`),
+          onLog: addLog,
         });
         refs.current = { transport, poller, recorder, synth };
         refs.current.wl = await requestWakeLock();

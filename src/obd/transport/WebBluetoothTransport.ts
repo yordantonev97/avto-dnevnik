@@ -80,7 +80,8 @@ export class WebBluetoothTransport implements Transport {
           service: service.uuid,
           notify: notify.uuid,
           write: write.uuid,
-          writeWithoutResponse: !write.properties.write && write.properties.writeWithoutResponse,
+          // Без потвърждение е по-бързо (няма излишно чакане при всяка команда).
+          writeWithoutResponse: write.properties.writeWithoutResponse,
         };
         break;
       }
@@ -120,8 +121,17 @@ export class WebBluetoothTransport implements Transport {
     // BLE по подразбиране пренася до 20 байта на запис.
     for (let i = 0; i < bytes.length; i += 20) {
       const part = bytes.slice(i, i + 20);
-      if (this.info?.writeWithoutResponse) await this.writeChar.writeValueWithoutResponse(part);
-      else await this.writeChar.writeValue(part);
+      if (this.info?.writeWithoutResponse) {
+        try {
+          await this.writeChar.writeValueWithoutResponse(part);
+          continue;
+        } catch {
+          // Някои браузъри/адаптери не го приемат — минаваме на запис с потвърждение.
+          if (this.writeChar.properties.write) this.info.writeWithoutResponse = false;
+          else throw new Error('Неуспешен запис към адаптера');
+        }
+      }
+      await this.writeChar.writeValue(part);
     }
   }
 

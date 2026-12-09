@@ -149,3 +149,29 @@ describe('грешки и UUID-и', () => {
     expect(normalizeUuid('E7810A71-73AE-499D-8C15-FAA9AEF0C3F2')).toBe('e7810a71-73ae-499d-8c15-faa9aef0c3f2');
   });
 });
+
+describe('устойчивост при забавени отговори', () => {
+  /** Фалшив адаптер: на „SLOW“ отговаря след 300 мс, на всичко друго — след 250 мс. */
+  class LaggyTransport {
+    name = 'laggy';
+    private cbs: ((s: string) => void)[] = [];
+    async connect() {}
+    async disconnect() {}
+    onDisconnect() {}
+    onData(cb: (s: string) => void) {
+      this.cbs.push(cb);
+    }
+    async write(text: string) {
+      const cmd = text.trim();
+      const reply = `${cmd}-OK\r\r>`;
+      setTimeout(() => this.cbs.forEach((cb) => cb(reply)), cmd === 'SLOW' ? 300 : 250);
+    }
+  }
+
+  it('закъснял отговор не се взима за отговор на следващата команда', async () => {
+    const elm = new ElmClient(new LaggyTransport() as never);
+    await expect(elm.send('SLOW', 100)).rejects.toThrow();
+    expect(await elm.send('NEXT')).toBe('NEXT-OK');
+    expect(await elm.send('THIRD')).toBe('THIRD-OK');
+  });
+});

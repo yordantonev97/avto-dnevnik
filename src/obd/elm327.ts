@@ -10,6 +10,9 @@ export class ElmClient {
   private currentHeader = '';
   private currentRx = '';
   private fcmMode = false;
+  /** След изтекло време отговорът на старата команда може да дойде късно — трябва да го изчакаме. */
+  private stale = false;
+  private staleWaiter?: () => void;
   log: (dir: '>' | '<', text: string) => void = () => {};
 
   constructor(private transport: Transport) {
@@ -19,6 +22,13 @@ export class ElmClient {
   private onChunk(chunk: string) {
     this.buffer += chunk;
     const idx = this.buffer.indexOf('>');
+    if (idx >= 0 && !this.waiter) {
+      // Закъснял отговор на команда, за която вече сме се отказали — изхвърляме го.
+      this.buffer = this.buffer.slice(idx + 1);
+      this.stale = false;
+      this.staleWaiter?.();
+      return;
+    }
     if (idx >= 0 && this.waiter) {
       const text = this.buffer.slice(0, idx);
       this.buffer = this.buffer.slice(idx + 1);
@@ -32,10 +42,12 @@ export class ElmClient {
   /** Изпраща една команда и връща суровия текстов отговор (без '>' и ехо). */
   send(cmd: string, timeoutMs = 2500): Promise<string> {
     const run = async () => {
+      if (this.stale) await this.waitStale(1500);
       this.buffer = '';
       const p = new Promise<string>((resolve, reject) => {
         const timer = setTimeout(() => {
           this.waiter = undefined;
+          this.stale = true;
           reject(new Error(`Няма отговор на ${cmd}`));
         }, timeoutMs);
         this.waiter = { resolve, reject, timer };
@@ -56,9 +68,24 @@ export class ElmClient {
     return next;
   }
 
-  /** Стандартна инициализация. Връща описание на адаптера. */
-  async init(protocol = '6'): Promise<{ id: string; voltage: string }> {
-    const id = await this.send('ATZ', 4000).catch(() => '');
+  /** Изчаква закъснелия отговор (до `ms`), за да не го вземем за отговор на следващата команда. */
+  private waitStale(ms: number): Promise<void> {
+    return new Promise((resolve) => {
+      const done = () => {
+        clearTimeout(timer);
+        this.staleWaiter = undefined;
+        this.stale = false;
+        resolve();
+      };
+      const timer = setTimeout(done, ms);
+      this.staleWaiter = done;
+    });
+  }
+
+  /** Стандартна инициализация. `warm` — бърз рестарт (ATWS) при забиване по време на път. */
+  async init(protocol = '6', warm = false): Promise<{ id: string; voltage: string }> {
+    this.fcmMode = false;
+    const id = await this.send(warm ? 'ATWS' : 'ATZ', 4000).catch(() => '');
     for (const c of ['ATE0', 'ATL0', 'ATS0', 'ATH1', 'ATAT1', `ATSP${protocol}`]) {
       await this.send(c);
     }
