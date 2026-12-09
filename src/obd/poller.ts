@@ -12,8 +12,10 @@ export interface PollerEvents {
 
 /** Отговори, които значат „този блок наистина не поддържа заявката“. */
 const UNSUPPORTED_NRC = new Set([0x11, 0x12, 0x31]);
-/** Без нито една успешна заявка толкова време → рестарт на адаптера. */
+/** Без нито един отговор на бързите команди толкова време → рестарт на адаптера. */
 const WATCHDOG_MS = 6000;
+/** Цикълът не е мръднал толкова време (увиснала заявка) → принудително разблокиране. */
+const STALL_MS = 10000;
 
 /**
  * Всеки цикъл: всички бързи + една средна + една бавна (на ред). Така бързите
@@ -31,6 +33,12 @@ export class Poller {
   private mediumIndex = 0;
   private everOk = new Set<string>();
   private lastOkAt = Date.now();
+  /** Последен успех на бърза команда (2101, скорост, ATF) — по тях съдим дали данните текат. */
+  private lastFastOkAt = Date.now();
+  private everFastOk = false;
+  /** Последно приключила заявка (успешна или не) — ако спре, цикълът е увиснал. */
+  private lastProgressAt = Date.now();
+  private stallTimer?: ReturnType<typeof setInterval>;
   private lastRecoverAt = 0;
   private failures = new Map<string, number>();
   private disabled = new Set<string>();
@@ -52,6 +60,15 @@ export class Poller {
   async start(): Promise<void> {
     if (this.running) return;
     this.running = true;
+    this.lastProgressAt = Date.now();
+    // Отделен таймер, който работи дори ако самият цикъл е блокирал на някоя заявка.
+    this.stallTimer = setInterval(() => {
+      if (this.running && Date.now() - this.lastProgressAt > STALL_MS) {
+        this.events.onLog?.(`Връзката увисна (${Math.round((Date.now() - this.lastProgressAt) / 1000)} с) — разблокирам`);
+        this.lastProgressAt = Date.now();
+        this.elm.reset();
+      }
+    }, 2000);
     while (this.running) {
       const batch = this.nextBatch();
       for (const cmd of batch) {
@@ -72,6 +89,8 @@ export class Poller {
 
   stop(): void {
     this.running = false;
+    if (this.stallTimer) clearInterval(this.stallTimer);
+    this.stallTimer = undefined;
   }
 
   private usable(c: CommandDef) {
@@ -91,9 +110,12 @@ export class Poller {
   /** Ако дълго нищо не отговаря — бърз рестарт на адаптера, без да губим връзката. */
   private async watchdog(): Promise<void> {
     const now = Date.now();
-    if (this.everOk.size === 0 || now - this.lastOkAt < WATCHDOG_MS || now - this.lastRecoverAt < 15000) return;
+    // Следим бързите команди: ако само бавните отговарят, таблото пак е замръзнало.
+    const last = this.everFastOk ? this.lastFastOkAt : this.lastOkAt;
+    if (this.everOk.size === 0 || now - last < WATCHDOG_MS || now - this.lastRecoverAt < 15000) return;
     this.lastRecoverAt = now;
-    this.events.onLog?.(`Няма данни ${Math.round((now - this.lastOkAt) / 1000)} с — рестартирам адаптера`);
+    this.events.onLog?.(`Няма данни ${Math.round((now - last) / 1000)} с — рестартирам адаптера`);
+    this.elm.reset();
     try {
       await this.elm.init(this.profile.protocol, true);
       this.events.onLog?.('Адаптерът е рестартиран');
@@ -101,6 +123,7 @@ export class Poller {
       this.events.onError?.(e as Error);
     }
     this.lastOkAt = Date.now();
+    this.lastFastOkAt = Date.now();
   }
 
   private fail(cmd: CommandDef, detail: string, definitive = false): void {
@@ -116,6 +139,14 @@ export class Poller {
 
   private async run(cmd: CommandDef): Promise<void> {
     try {
+      await this.runInner(cmd);
+    } finally {
+      this.lastProgressAt = Date.now();
+    }
+  }
+
+  private async runInner(cmd: CommandDef): Promise<void> {
+    try {
       this.requests++;
       const res = await this.elm.query(cmd);
       if (!res.ok || !res.data) {
@@ -126,6 +157,10 @@ export class Poller {
       this.failures.set(cmd.id, 0);
       this.everOk.add(cmd.id);
       this.lastOkAt = Date.now();
+      if (cmd.tier === 'fast') {
+        this.lastFastOkAt = this.lastOkAt;
+        this.everFastOk = true;
+      }
       if (this.state.get(cmd.id) !== 'ok') {
         this.state.set(cmd.id, 'ok');
         this.events.onCommandState?.(cmd.id, 'ok');

@@ -35,6 +35,14 @@ export function useObd() {
   const [lastSummary, setLastSummary] = useState<SessionSummary | null>(null);
   const [log, setLog] = useState<string[]>([]);
 
+  // Часовник за „остарели“ стойности: екранът трябва да се обновява и когато данните спрат.
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  const lastDataAt = useRef(0);
+
   const history = useRef(new Map<string, number[]>());
   const pending = useRef<Record<string, Reading>>({});
   const refs = useRef<{
@@ -91,6 +99,7 @@ export function useObd() {
       setValues({});
       setCmdStates({});
       history.current.clear();
+      lastDataAt.current = Date.now();
       try {
         const profile = DEFAULT_PROFILE;
         const transport: Transport =
@@ -119,6 +128,7 @@ export function useObd() {
             const odo = synth.odometer();
             if (odo !== undefined && recorder.odoStart === undefined) recorder.odoStart = odo;
             recorder.add(all);
+            lastDataAt.current = Date.now();
             for (const r of all) {
               pending.current[r.signalId] = r;
               const h = history.current.get(r.signalId) ?? [];
@@ -172,6 +182,8 @@ export function useObd() {
     wakeLock,
     lastSummary,
     log,
+    now,
+    lastDataAt: lastDataAt.current,
     start,
     stop,
     profile: DEFAULT_PROFILE,

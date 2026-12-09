@@ -69,6 +69,14 @@ body {
   background: #46c46b;
 }
 
+.dot.warn {
+  color: #e8a33d;
+}
+
+.dot.warn::before {
+  background: #e8a33d;
+}
+
 main {
   flex: 1;
   padding-bottom: calc(env(safe-area-inset-bottom) + 72px);
@@ -476,6 +484,19 @@ button.link {
   display: block;
   color: var(--accent);
   opacity: 0.45;
+}
+
+.dtile.stale .num {
+  color: #5d6574;
+}
+
+.dtile-age {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #e8a33d;
 }
 
 .dtile.empty .num {

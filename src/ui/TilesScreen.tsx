@@ -4,7 +4,7 @@ import { DASH_DEFAULT, DASH_ITEMS, allSignals } from '../obd/signals';
 import { getSetting, setSetting } from '../data/db';
 import { fmtValue, outOfLimits, unitLabel } from './format';
 import { Sparkline } from './Sparkline';
-import { resolveTile } from './dash';
+import { resolveTile, STALE_MS } from './dash';
 
 const MAX_TILES = 10;
 const KEY = 'dash.tiles.v2';
@@ -73,10 +73,13 @@ export function TilesScreen({ obd }: { obd: ObdApi }) {
         {tiles.map((id, i) => {
           const t = resolveTile(id, obd.values, byId);
           const bad = outOfLimits(id, t.value) || outOfLimits(t.sourceId, t.value);
-          const cls = ['dtile', i === 0 ? 'hero' : '', bad ? 'bad' : '', t.value === undefined ? 'empty' : ''].join(' ');
+          const age = t.t !== undefined ? Math.max(0, Math.round((obd.now - t.t) / 1000)) : 0;
+          const stale = obd.status === 'connected' && t.t !== undefined && obd.now - t.t > STALE_MS;
+          const cls = ['dtile', i === 0 ? 'hero' : '', bad ? 'bad' : '', t.value === undefined ? 'empty' : '', stale ? 'stale' : ''].join(' ');
           return (
             <div key={id} className={cls}>
               <div className="dtile-label">{t.label}</div>
+              {stale && <span className="dtile-age">{age < 60 ? `${age} с` : `${Math.floor(age / 60)} мин`}</span>}
               <div className="dtile-value">
                 <span className="num">{fmtValue(t.sig, t.value)}</span>
                 <span className="dtile-unit">{unitLabel(t.sig)}</span>

@@ -123,15 +123,17 @@ export class WebBluetoothTransport implements Transport {
       const part = bytes.slice(i, i + 20);
       if (this.info?.writeWithoutResponse) {
         try {
-          await this.writeChar.writeValueWithoutResponse(part);
+          await withTimeout(this.writeChar.writeValueWithoutResponse(part), 800);
           continue;
         } catch {
-          // Някои браузъри/адаптери не го приемат — минаваме на запис с потвърждение.
-          if (this.writeChar.properties.write) this.info.writeWithoutResponse = false;
-          else throw new Error('Неуспешен запис към адаптера');
+          // Някои браузъри/адаптери не го приемат или увисват — минаваме на запис с потвърждение.
+          if (this.writeChar.properties.write) {
+            this.info.writeWithoutResponse = false;
+            this.log?.('Запис без потвърждение не работи — минавам на запис с потвърждение');
+          } else throw new Error('Неуспешен запис към адаптера');
         }
       }
-      await this.writeChar.writeValue(part);
+      await withTimeout(this.writeChar.writeValue(part), 2000);
     }
   }
 
@@ -142,4 +144,20 @@ export class WebBluetoothTransport implements Transport {
   onDisconnect(cb: () => void): void {
     this.discCbs.push(cb);
   }
+}
+
+function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error('Записът към адаптера увисна')), ms);
+    p.then(
+      (v) => {
+        clearTimeout(t);
+        resolve(v);
+      },
+      (e) => {
+        clearTimeout(t);
+        reject(e);
+      },
+    );
+  });
 }

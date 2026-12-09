@@ -53,7 +53,21 @@ export class ElmClient {
         this.waiter = { resolve, reject, timer };
       });
       this.log('>', cmd);
-      await this.transport.write(cmd + '\r');
+      // Записът също може да увисне (Bluefy понякога не връща отговор) —
+      // затова чакаме и него най-много до изтичане на времето за командата.
+      const w = this.transport.write(cmd + '\r');
+      w.catch(() => undefined);
+      p.catch(() => undefined);
+      try {
+        await Promise.race([w, p]);
+      } catch (e) {
+        if (this.waiter) {
+          clearTimeout(this.waiter.timer);
+          this.waiter = undefined;
+          this.stale = true;
+        }
+        throw e;
+      }
       const raw = await p;
       const clean = raw
         .split(/[\r\n]+/)
@@ -66,6 +80,22 @@ export class ElmClient {
     const next = this.queue.then(run, run);
     this.queue = next.catch(() => undefined);
     return next;
+  }
+
+  /** Аварийно: прекъсва чакащата команда и изчиства опашката, за да тръгне всичко наново. */
+  reset(): void {
+    const w = this.waiter;
+    this.waiter = undefined;
+    if (w) {
+      clearTimeout(w.timer);
+      w.reject(new Error('Рестарт на връзката'));
+    }
+    this.queue = Promise.resolve();
+    this.buffer = '';
+    this.staleWaiter?.();
+    this.stale = false;
+    this.currentHeader = '';
+    this.currentRx = '';
   }
 
   /** Изчаква закъснелия отговор (до `ms`), за да не го вземем за отговор на следващата команда. */

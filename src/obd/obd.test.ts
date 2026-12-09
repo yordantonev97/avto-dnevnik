@@ -6,6 +6,7 @@ import { Poller } from './poller';
 import { SimulatorTransport } from './transport/SimulatorTransport';
 import { DEFAULT_PROFILE } from './signals';
 import type { Reading, SignalDef } from './types';
+import type { Transport } from './transport/Transport';
 import { StatsAccumulator, compare, windowStats, type SessionSummary } from '../data/stats';
 
 const sig = (o: Partial<SignalDef>): SignalDef => ({ id: 'x', name: 'x', nameEn: 'x', bix: 0, len: 8, group: 'g', ...o });
@@ -175,3 +176,28 @@ describe('устойчивост при забавени отговори', () =
     expect(await elm.send('THIRD')).toBe('THIRD-OK');
   });
 });
+
+describe('увиснал запис към адаптера', () => {
+  it('командата изтича, вместо да блокира всичко', async () => {
+    let hang = true;
+    let onData: (s: string) => void = () => {};
+    const t: Transport = {
+      name: 'test',
+      connect: async () => {},
+      disconnect: async () => {},
+      write: () => {
+        if (hang) return new Promise<void>(() => {}); // никога не приключва
+        setTimeout(() => onData(`OK\r\r>`), 5);
+        return Promise.resolve();
+      },
+      onData: (cb) => (onData = cb),
+      onDisconnect: () => {},
+    };
+    const elm = new ElmClient(t);
+    await expect(elm.send('ATI', 150)).rejects.toThrow();
+    hang = false;
+    elm.reset();
+    await expect(elm.send('ATE0', 500)).resolves.toBe('OK');
+  });
+});
+
