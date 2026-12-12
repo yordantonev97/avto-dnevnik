@@ -513,6 +513,12 @@ button.link {
   color: #ff8a8d;
 }
 
+.dtile-note {
+  font-size: 13px;
+  font-weight: 600;
+  color: #ff8a8d;
+}
+
 .dtile.bad .dtile-spark {
   color: var(--bad);
   opacity: 0.8;

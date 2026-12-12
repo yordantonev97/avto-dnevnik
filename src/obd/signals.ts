@@ -99,10 +99,23 @@ export const DEFAULT_LIMITS: Record<string, { low?: number; high?: number }> = {
   SYN_TRIM_B1: { low: -15, high: 15 },
   VPWR: { low: 12.4, high: 15 },
   RX_BATTERY_VOLTAGE: { low: 12.4, high: 15 },
+  // Навън: под 3 °C е възможна поледица (пътят е по-студен от въздуха)
+  RX_AAT_7C4: { low: 3 },
+  AAT: { low: 3 },
+  RX_ADJUSTED_AMBIENT_T: { low: 3 },
   // за плочките с псевдоними (предварителни, ще се уточнят по историята)
   coolant: { high: 105 },
   oil: { high: 125 },
   atf: { high: 110 },
   voltage: { low: 12.4, high: 15 },
   trim: { low: -15, high: 15 },
+  ambient: { low: 3 },
+};
+
+/** Текст в самата плочка, когато показателят е извън нормата. */
+export const LIMIT_NOTES: Record<string, string> = {
+  ambient: '⚠ Възможна поледица',
+  RX_AAT_7C4: '⚠ Възможна поледица',
+  AAT: '⚠ Възможна поледица',
+  RX_ADJUSTED_AMBIENT_T: '⚠ Възможна поледица',
 };

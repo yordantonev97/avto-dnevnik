@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ObdApi } from '../obd/useObd';
-import { DASH_DEFAULT, DASH_ITEMS, allSignals } from '../obd/signals';
+import { DASH_DEFAULT, DASH_ITEMS, LIMIT_NOTES, allSignals } from '../obd/signals';
 import { getSetting, setSetting } from '../data/db';
 import { fmtValue, outOfLimits, unitLabel } from './format';
 import { Sparkline } from './Sparkline';
@@ -73,6 +73,7 @@ export function TilesScreen({ obd }: { obd: ObdApi }) {
         {tiles.map((id, i) => {
           const t = resolveTile(id, obd.values, byId);
           const bad = outOfLimits(id, t.value) || outOfLimits(t.sourceId, t.value);
+          const note = bad ? LIMIT_NOTES[id] ?? LIMIT_NOTES[t.sourceId] : undefined;
           const age = t.t !== undefined ? Math.max(0, Math.round((obd.now - t.t) / 1000)) : 0;
           const stale = obd.status === 'connected' && t.t !== undefined && obd.now - t.t > STALE_MS;
           const cls = ['dtile', i === 0 ? 'hero' : '', bad ? 'bad' : '', t.value === undefined ? 'empty' : '', stale ? 'stale' : ''].join(' ');
@@ -84,6 +85,7 @@ export function TilesScreen({ obd }: { obd: ObdApi }) {
                 <span className="num">{fmtValue(t.sig, t.value)}</span>
                 <span className="dtile-unit">{unitLabel(t.sig)}</span>
               </div>
+              {note && <div className="dtile-note">{note}</div>}
               <Sparkline className="dtile-spark" data={obd.history.get(t.sourceId) ?? []} width={200} height={i === 0 ? 34 : 22} fluid />
             </div>
           );

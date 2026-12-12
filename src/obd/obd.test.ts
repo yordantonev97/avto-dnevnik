@@ -201,3 +201,15 @@ describe('увиснал запис към адаптера', () => {
   });
 });
 
+
+describe('плочка „Навън“ — поледица', () => {
+  it('е червена под 3 °C и нормална от 3 °C нагоре', async () => {
+    const { outOfLimits } = await import('../ui/format');
+    for (const id of ['ambient', 'RX_AAT_7C4', 'AAT', 'RX_ADJUSTED_AMBIENT_T']) {
+      expect(outOfLimits(id, 2.9)).toBe(true);
+      expect(outOfLimits(id, -5)).toBe(true);
+      expect(outOfLimits(id, 3)).toBe(false);
+      expect(outOfLimits(id, 15)).toBe(false);
+    }
+  });
+});
