@@ -33,6 +33,9 @@ export const ALIASES: Record<string, string[]> = {
   maf: ['MAF', 'RX_MAF'],
   stft1: ['SHRTFT1', 'RX_SHORT_FT_B1S1'],
   ltft1: ['LONGFT1', 'RX_LONG_FT_B1S1'],
+  // V6: банк 2 е другата редица цилиндри
+  stft2: ['SHRTFT2'],
+  ltft2: ['LONGFT2'],
   voltage: ['VPWR', 'RX_BATTERY_VOLTAGE', 'TOYOTA_BAT_V'],
   oil: ['RX_EOT_V2', 'RX_VVTOT'],
   atf: ['TOYOTA_ATF_T_V_10_7E1', 'TOYOTA_ATF_T_V_14_7E1', 'TOYOTA_ATF_T_V_21_7E1'],
@@ -55,13 +58,17 @@ export const DASH_ITEMS: Record<string, { label: string; unit: string; group: st
   atf: { label: 'Скоростна кутия', unit: 'celsius', group: 'Основни' },
   voltage: { label: 'Акумулатор', unit: 'volts', group: 'Основни' },
   fuelL100: { label: 'Разход', unit: 'litersPer100km', group: 'Основни' },
-  trim: { label: 'Корекция гориво', unit: 'percent', group: 'Основни' },
+  stft1: { label: 'Кратка корекция Б1', unit: 'percent', group: 'Основни' },
+  ltft1: { label: 'Дълга корекция Б1', unit: 'percent', group: 'Основни' },
+  stft2: { label: 'Кратка корекция Б2', unit: 'percent', group: 'Основни' },
+  ltft2: { label: 'Дълга корекция Б2', unit: 'percent', group: 'Основни' },
+  trim: { label: 'Обща корекция Б1', unit: 'percent', group: 'Основни' },
   ambient: { label: 'Навън', unit: 'celsius', group: 'Основни' },
   cabin: { label: 'Купе', unit: 'celsius', group: 'Основни' },
 };
 
 /** Таблото по подразбиране: първата плочка е голямата. */
-export const DASH_DEFAULT = ['speed', 'rpm', 'coolant', 'atf', 'oil', 'voltage', 'fuelL100', 'trim', 'ambient', 'cabin'];
+export const DASH_DEFAULT = ['speed', 'rpm', 'coolant', 'atf', 'oil', 'voltage', 'fuelL100', 'stft1', 'ltft1', 'ambient', 'cabin'];
 
 /** Начални 6 плочки (решение от въпросника): ATF, двигател/масло, гориво, акумулатор. */
 export const DEFAULT_TILES = [
@@ -109,6 +116,17 @@ export const DEFAULT_LIMITS: Record<string, { low?: number; high?: number }> = {
   RX_AAT_7C4: { low: 3 },
   AAT: { low: 3 },
   RX_ADJUSTED_AMBIENT_T: { low: 3 },
+  // Корекции на горивото (виж бележката при WARN_LIMITS)
+  stft1: { low: -25, high: 25 },
+  stft2: { low: -25, high: 25 },
+  SHRTFT1: { low: -25, high: 25 },
+  SHRTFT2: { low: -25, high: 25 },
+  RX_SHORT_FT_B1S1: { low: -25, high: 25 },
+  ltft1: { low: -10, high: 10 },
+  ltft2: { low: -10, high: 10 },
+  LONGFT1: { low: -10, high: 10 },
+  LONGFT2: { low: -10, high: 10 },
+  RX_LONG_FT_B1S1: { low: -10, high: 10 },
   // за плочките с псевдоними (предварителни, ще се уточнят по историята)
   coolant: { high: 105 },
   oil: { high: 110 },
@@ -130,6 +148,25 @@ export const WARN_LIMITS: Record<string, { low?: number; high?: number }> = {
   // Обща корекция на горивото: до ±10 % е нормално
   SYN_TRIM_B1: { low: -10, high: 10 },
   trim: { low: -10, high: 10 },
+  /*
+   * Корекции на горивото (проучване, дек. 2026):
+   * - Toyota 2GR-FE пали P0171/P0174 (беден) или P0172/P0175 (богат), когато
+   *   кратка + дълга надхвърлят ±35 % при двигател над 75 °C.
+   * - Сервизна практика: идеално до ±5 %, приемливо до ±10 %.
+   * - Кратката подскача постоянно (нормално ±10 %, за миг и до ±25 %) — по-свободни граници.
+   * - Дългата е наученото от компютъра — тя показва истинското състояние, затова е по-строга.
+   * Под 75 °C (студен двигател) корекциите не се оценяват.
+   */
+  stft1: { low: -10, high: 10 },
+  stft2: { low: -10, high: 10 },
+  SHRTFT1: { low: -10, high: 10 },
+  SHRTFT2: { low: -10, high: 10 },
+  RX_SHORT_FT_B1S1: { low: -10, high: 10 },
+  ltft1: { low: -5, high: 5 },
+  ltft2: { low: -5, high: 5 },
+  LONGFT1: { low: -5, high: 5 },
+  LONGFT2: { low: -5, high: 5 },
+  RX_LONG_FT_B1S1: { low: -5, high: 5 },
   // Масло: жълто над 100 °C, червено над 110 °C
   RX_EOT_V2: { high: 100 },
   RX_VVTOT: { high: 100 },
@@ -147,6 +184,13 @@ export const WARN_LIMITS: Record<string, { low?: number; high?: number }> = {
 };
 
 /** Показатели, при които зеленото „норма“ не се изписва (има смисъл само предупреждението). */
+/** Корекциите се оценяват само на загрят двигател (Toyota: над 75 °C). */
+export const TRIM_WARM_C = 75;
+export const TRIM_IDS = new Set([
+  'trim', 'stft1', 'stft2', 'ltft1', 'ltft2',
+  'SYN_TRIM_B1', 'SHRTFT1', 'SHRTFT2', 'LONGFT1', 'LONGFT2', 'RX_SHORT_FT_B1S1', 'RX_LONG_FT_B1S1',
+]);
+
 export const NO_OK_NOTE = new Set(['ambient', 'RX_AAT_7C4', 'AAT', 'RX_ADJUSTED_AMBIENT_T']);
 
 /** Текст в самата плочка, когато показателят е извън нормата. */

@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ObdApi } from '../obd/useObd';
-import { DASH_DEFAULT, DASH_ITEMS, LIMIT_NOTES, NO_OK_NOTE, allSignals } from '../obd/signals';
+import { DASH_DEFAULT, DASH_ITEMS, allSignals } from '../obd/signals';
 import { getSetting, setSetting } from '../data/db';
-import { fmtValue, levelNote, limitLevel, unitLabel, worstLevel } from './format';
+import { fmtValue, unitLabel } from './format';
 import { Sparkline } from './Sparkline';
-import { resolveTile, STALE_MS } from './dash';
+import { migrateTiles, resolveTile, STALE_MS, tileStatus } from './dash';
 
-const MAX_TILES = 10;
+const MAX_TILES = 12;
 const KEY = 'dash.tiles.v2';
 
 export function TilesScreen({ obd }: { obd: ObdApi }) {
@@ -17,7 +17,11 @@ export function TilesScreen({ obd }: { obd: ObdApi }) {
   const [filter, setFilter] = useState('');
 
   useEffect(() => {
-    void getSetting<string[]>(KEY, DASH_DEFAULT).then(setTiles);
+    void getSetting<string[]>(KEY, DASH_DEFAULT).then((saved) => {
+      const next = migrateTiles(saved, MAX_TILES);
+      setTiles(next);
+      if (next !== saved) void setSetting(KEY, next);
+    });
   }, []);
 
   const save = (next: string[]) => {
@@ -63,6 +67,9 @@ export function TilesScreen({ obd }: { obd: ObdApi }) {
     );
   }
 
+  // Корекциите на горивото се оценяват само на загрят двигател.
+  const coolant = resolveTile('coolant', obd.values, byId).value;
+
   return (
     <section className="screen dash-screen">
       <div className="head">
@@ -72,11 +79,7 @@ export function TilesScreen({ obd }: { obd: ObdApi }) {
       <div className="dash">
         {tiles.map((id, i) => {
           const t = resolveTile(id, obd.values, byId);
-          const level = worstLevel(limitLevel(id, t.value), limitLevel(t.sourceId, t.value));
-          const bad = level === 'bad';
-          const note =
-            (bad ? LIMIT_NOTES[id] ?? LIMIT_NOTES[t.sourceId] : undefined) ??
-            (level === 'ok' && (NO_OK_NOTE.has(id) || NO_OK_NOTE.has(t.sourceId)) ? undefined : levelNote(id, t.value, level) ?? levelNote(t.sourceId, t.value, level));
+          const { level, note } = tileStatus(t, coolant);
           const age = t.t !== undefined ? Math.max(0, Math.round((obd.now - t.t) / 1000)) : 0;
           const stale = obd.status === 'connected' && t.t !== undefined && obd.now - t.t > STALE_MS;
           const cls = ['dtile', i === 0 ? 'hero' : '', level ?? '', t.value === undefined ? 'empty' : '', stale ? 'stale' : ''].join(' ');

@@ -268,3 +268,40 @@ describe('скоростна кутия — по-строго жълто', () =>
     }
   });
 });
+
+describe('корекции на горивото — кратка и дълга отделно', () => {
+  it('дълга: до ±5 норма, до ±10 внимание, над ±10 червено', async () => {
+    const { limitLevel } = await import('../ui/format');
+    for (const id of ['ltft1', 'ltft2', 'LONGFT1', 'LONGFT2', 'RX_LONG_FT_B1S1']) {
+      expect(limitLevel(id, 3)).toBe('ok');
+      expect(limitLevel(id, -5)).toBe('ok');
+      expect(limitLevel(id, 7)).toBe('warn');
+      expect(limitLevel(id, -8)).toBe('warn');
+      expect(limitLevel(id, 11)).toBe('bad');
+    }
+  });
+
+  it('кратка: до ±10 норма, до ±25 внимание, над ±25 червено', async () => {
+    const { limitLevel } = await import('../ui/format');
+    for (const id of ['stft1', 'stft2', 'SHRTFT1', 'SHRTFT2', 'RX_SHORT_FT_B1S1']) {
+      expect(limitLevel(id, -9)).toBe('ok');
+      expect(limitLevel(id, 15)).toBe('warn');
+      expect(limitLevel(id, -26)).toBe('bad');
+    }
+  });
+
+  it('на студен двигател (под 75 °C) корекцията не се оценява', async () => {
+    const { tileStatus } = await import('../ui/dash');
+    const tile = { id: 'ltft1', label: 'x', sourceId: 'LONGFT1', value: 12 };
+    expect(tileStatus(tile, 60)).toEqual({ note: 'загрява' });
+    expect(tileStatus(tile, 85).level).toBe('bad');
+    expect(tileStatus({ ...tile, value: 2 }, 85)).toEqual({ level: 'ok', note: 'норма' });
+  });
+
+  it('старата плочка „Корекция гориво“ се заменя с кратка и дълга', async () => {
+    const { migrateTiles } = await import('../ui/dash');
+    expect(migrateTiles(['speed', 'trim', 'cabin'], 12)).toEqual(['speed', 'stft1', 'ltft1', 'cabin']);
+    const done = ['speed', 'stft1'];
+    expect(migrateTiles(done, 12)).toBe(done);
+  });
+});
