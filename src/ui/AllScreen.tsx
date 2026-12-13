@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import type { ObdApi } from '../obd/useObd';
 import { allSignals } from '../obd/signals';
-import { fmtValue, outOfLimits, unitLabel } from './format';
+import { fmtValue, limitLevel, unitLabel } from './format';
 import { Sparkline } from './Sparkline';
 
 export function AllScreen({ obd }: { obd: ObdApi }) {
@@ -30,7 +30,7 @@ export function AllScreen({ obd }: { obd: ObdApi }) {
               const v = obd.values[s.id]?.value;
               const numeric = !['offon', 'noyes', 'onoff', 'yesno'].includes(s.unit ?? '') && !s.map;
               return (
-                <li key={s.id} className={outOfLimits(s.id, v) ? 'bad' : ''}>
+                <li key={s.id} className={limitLevel(s.id, v) === 'ok' ? '' : limitLevel(s.id, v) ?? ''}>
                   <span className="name">{s.name}</span>
                   {numeric && <Sparkline data={obd.history.get(s.id) ?? []} width={70} height={18} />}
                   <span className="val">

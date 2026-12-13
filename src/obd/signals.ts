@@ -92,13 +92,19 @@ export const UNIT_LABEL: Record<string, string> = {
   metersPerSecondSquared: 'м/с²',
 };
 
-/** Граници по подразбиране — предварителни, редактират се. null = само сравнение с историята. */
+/** Граници по подразбиране (червено) — предварителни, редактират се. null = само сравнение с историята. */
 export const DEFAULT_LIMITS: Record<string, { low?: number; high?: number }> = {
   RX_COOLANT_TEMP: { high: 105 },
   ECT: { high: 105 },
   SYN_TRIM_B1: { low: -15, high: 15 },
   VPWR: { low: 12.4, high: 15 },
   RX_BATTERY_VOLTAGE: { low: 12.4, high: 15 },
+  TOYOTA_BAT_V: { low: 12.4, high: 15 },
+  RX_EOT_V2: { high: 125 },
+  RX_VVTOT: { high: 125 },
+  TOYOTA_ATF_T_V_10_7E1: { high: 110 },
+  TOYOTA_ATF_T_V_14_7E1: { high: 110 },
+  TOYOTA_ATF_T_V_21_7E1: { high: 110 },
   // Навън: под 3 °C е възможна поледица (пътят е по-студен от въздуха)
   RX_AAT_7C4: { low: 3 },
   AAT: { low: 3 },
@@ -111,6 +117,37 @@ export const DEFAULT_LIMITS: Record<string, { low?: number; high?: number }> = {
   trim: { low: -15, high: 15 },
   ambient: { low: 3 },
 };
+
+/**
+ * Жълта зона — „внимание“: стойността е извън обичайното, но още не е проблем.
+ * Между жълтите граници плочката е зелена („норма“).
+ */
+export const WARN_LIMITS: Record<string, { low?: number; high?: number }> = {
+  // Двигател: обичайно 83–90 °C; над 90 искам да го забелязвам
+  RX_COOLANT_TEMP: { high: 90 },
+  ECT: { high: 90 },
+  coolant: { high: 90 },
+  // Обща корекция на горивото: до ±10 % е нормално
+  SYN_TRIM_B1: { low: -10, high: 10 },
+  trim: { low: -10, high: 10 },
+  // Масло
+  RX_EOT_V2: { high: 115 },
+  RX_VVTOT: { high: 115 },
+  oil: { high: 115 },
+  // Скоростна кутия (ATF)
+  TOYOTA_ATF_T_V_10_7E1: { high: 100 },
+  TOYOTA_ATF_T_V_14_7E1: { high: 100 },
+  TOYOTA_ATF_T_V_21_7E1: { high: 100 },
+  atf: { high: 100 },
+  // Акумулатор при работещ двигател: 13,0–14,8 V
+  VPWR: { low: 13, high: 14.8 },
+  RX_BATTERY_VOLTAGE: { low: 13, high: 14.8 },
+  TOYOTA_BAT_V: { low: 13, high: 14.8 },
+  voltage: { low: 13, high: 14.8 },
+};
+
+/** Показатели, при които зеленото „норма“ не се изписва (има смисъл само предупреждението). */
+export const NO_OK_NOTE = new Set(['ambient', 'RX_AAT_7C4', 'AAT', 'RX_ADJUSTED_AMBIENT_T']);
 
 /** Текст в самата плочка, когато показателят е извън нормата. */
 export const LIMIT_NOTES: Record<string, string> = {

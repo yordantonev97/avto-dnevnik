@@ -8,6 +8,8 @@
   --bad: #e5484d;
   --bad-bg: #3a1416;
   --warn: #f5a524;
+  --warn-bg: #33270f;
+  --ok: #3dd68c;
   color-scheme: dark;
 }
 
@@ -300,6 +302,10 @@ a {
   background: var(--bad-bg);
 }
 
+.values li.warn {
+  background: var(--warn-bg);
+}
+
 .values .val {
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -516,7 +522,37 @@ button.link {
 .dtile-note {
   font-size: 13px;
   font-weight: 600;
+  color: var(--muted);
+}
+
+.dtile.bad .dtile-note {
   color: #ff8a8d;
+}
+
+/* Зелено: в нормата — само тънка лента и надпис, за да не крещи. */
+.dtile.ok {
+  border-color: #1f4d36;
+}
+
+.dtile.ok .dtile-note {
+  color: var(--ok);
+}
+
+/* Жълто: внимание — видимо, но по-тихо от червеното. */
+.dtile.warn {
+  border-color: var(--warn);
+  background: linear-gradient(180deg, #2a2312 0%, #1c180e 100%);
+}
+
+.dtile.warn .num,
+.dtile.warn .dtile-label,
+.dtile.warn .dtile-note {
+  color: #ffc861;
+}
+
+.dtile.warn .dtile-spark {
+  color: var(--warn);
+  opacity: 0.8;
 }
 
 .dtile.bad .dtile-spark {

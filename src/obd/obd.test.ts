@@ -213,3 +213,34 @@ describe('плочка „Навън“ — поледица', () => {
     }
   });
 });
+
+describe('нива на плочките — зелено / жълто / червено', () => {
+  it('двигател: до 90 °C норма, над 90 внимание, над 105 червено', async () => {
+    const { limitLevel, levelNote } = await import('../ui/format');
+    for (const id of ['coolant', 'RX_COOLANT_TEMP', 'ECT']) {
+      expect(limitLevel(id, 85)).toBe('ok');
+      expect(limitLevel(id, 90)).toBe('ok');
+      expect(limitLevel(id, 90.5)).toBe('warn');
+      expect(limitLevel(id, 104)).toBe('warn');
+      expect(limitLevel(id, 106)).toBe('bad');
+    }
+    expect(levelNote('coolant', 85, 'ok')).toBe('норма');
+    expect(levelNote('coolant', 92, 'warn')).toBe('▲ над 90');
+  });
+
+  it('корекция на горивото: ±10 норма, ±10–15 внимание, над ±15 червено', async () => {
+    const { limitLevel } = await import('../ui/format');
+    for (const id of ['trim', 'SYN_TRIM_B1']) {
+      expect(limitLevel(id, 4)).toBe('ok');
+      expect(limitLevel(id, -9.9)).toBe('ok');
+      expect(limitLevel(id, 12)).toBe('warn');
+      expect(limitLevel(id, -12)).toBe('warn');
+      expect(limitLevel(id, 16)).toBe('bad');
+    }
+  });
+
+  it('показател без граници няма ниво', async () => {
+    const { limitLevel } = await import('../ui/format');
+    expect(limitLevel('speed', 120)).toBeUndefined();
+  });
+});

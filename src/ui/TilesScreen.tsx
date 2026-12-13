@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ObdApi } from '../obd/useObd';
-import { DASH_DEFAULT, DASH_ITEMS, LIMIT_NOTES, allSignals } from '../obd/signals';
+import { DASH_DEFAULT, DASH_ITEMS, LIMIT_NOTES, NO_OK_NOTE, allSignals } from '../obd/signals';
 import { getSetting, setSetting } from '../data/db';
-import { fmtValue, outOfLimits, unitLabel } from './format';
+import { fmtValue, levelNote, limitLevel, unitLabel, worstLevel } from './format';
 import { Sparkline } from './Sparkline';
 import { resolveTile, STALE_MS } from './dash';
 
@@ -72,11 +72,14 @@ export function TilesScreen({ obd }: { obd: ObdApi }) {
       <div className="dash">
         {tiles.map((id, i) => {
           const t = resolveTile(id, obd.values, byId);
-          const bad = outOfLimits(id, t.value) || outOfLimits(t.sourceId, t.value);
-          const note = bad ? LIMIT_NOTES[id] ?? LIMIT_NOTES[t.sourceId] : undefined;
+          const level = worstLevel(limitLevel(id, t.value), limitLevel(t.sourceId, t.value));
+          const bad = level === 'bad';
+          const note =
+            (bad ? LIMIT_NOTES[id] ?? LIMIT_NOTES[t.sourceId] : undefined) ??
+            (level === 'ok' && (NO_OK_NOTE.has(id) || NO_OK_NOTE.has(t.sourceId)) ? undefined : levelNote(id, t.value, level) ?? levelNote(t.sourceId, t.value, level));
           const age = t.t !== undefined ? Math.max(0, Math.round((obd.now - t.t) / 1000)) : 0;
           const stale = obd.status === 'connected' && t.t !== undefined && obd.now - t.t > STALE_MS;
-          const cls = ['dtile', i === 0 ? 'hero' : '', bad ? 'bad' : '', t.value === undefined ? 'empty' : '', stale ? 'stale' : ''].join(' ');
+          const cls = ['dtile', i === 0 ? 'hero' : '', level ?? '', t.value === undefined ? 'empty' : '', stale ? 'stale' : ''].join(' ');
           return (
             <div key={id} className={cls}>
               <div className="dtile-label">{t.label}</div>
