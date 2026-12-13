@@ -134,11 +134,11 @@ export const WARN_LIMITS: Record<string, { low?: number; high?: number }> = {
   RX_EOT_V2: { high: 100 },
   RX_VVTOT: { high: 100 },
   oil: { high: 100 },
-  // Скоростна кутия (ATF)
-  TOYOTA_ATF_T_V_10_7E1: { high: 100 },
-  TOYOTA_ATF_T_V_14_7E1: { high: 100 },
-  TOYOTA_ATF_T_V_21_7E1: { high: 100 },
-  atf: { high: 100 },
+  // Скоростна кутия (ATF): жълто над 95 °C, червено над 110 °C
+  TOYOTA_ATF_T_V_10_7E1: { high: 95 },
+  TOYOTA_ATF_T_V_14_7E1: { high: 95 },
+  TOYOTA_ATF_T_V_21_7E1: { high: 95 },
+  atf: { high: 95 },
   // Акумулатор при работещ двигател: 13,0–14,8 V
   VPWR: { low: 13, high: 14.8 },
   RX_BATTERY_VOLTAGE: { low: 13, high: 14.8 },

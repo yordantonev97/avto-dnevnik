@@ -256,3 +256,15 @@ describe('масло — по-строги граници', () => {
     }
   });
 });
+
+describe('скоростна кутия — по-строго жълто', () => {
+  it('до 95 °C норма, над 95 внимание, над 110 червено', async () => {
+    const { limitLevel } = await import('../ui/format');
+    for (const id of ['atf', 'TOYOTA_ATF_T_V_10_7E1', 'TOYOTA_ATF_T_V_14_7E1', 'TOYOTA_ATF_T_V_21_7E1']) {
+      expect(limitLevel(id, 80)).toBe('ok');
+      expect(limitLevel(id, 95)).toBe('ok');
+      expect(limitLevel(id, 96)).toBe('warn');
+      expect(limitLevel(id, 111)).toBe('bad');
+    }
+  });
+});
