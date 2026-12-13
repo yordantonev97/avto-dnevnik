@@ -244,3 +244,15 @@ describe('нива на плочките — зелено / жълто / чер�
     expect(limitLevel('speed', 120)).toBeUndefined();
   });
 });
+
+describe('масло — по-строги граници', () => {
+  it('до 100 °C норма, над 100 внимание, над 110 червено', async () => {
+    const { limitLevel } = await import('../ui/format');
+    for (const id of ['oil', 'RX_EOT_V2', 'RX_VVTOT']) {
+      expect(limitLevel(id, 70)).toBe('ok');
+      expect(limitLevel(id, 100)).toBe('ok');
+      expect(limitLevel(id, 101)).toBe('warn');
+      expect(limitLevel(id, 111)).toBe('bad');
+    }
+  });
+});

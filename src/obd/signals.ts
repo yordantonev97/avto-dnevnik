@@ -100,8 +100,8 @@ export const DEFAULT_LIMITS: Record<string, { low?: number; high?: number }> = {
   VPWR: { low: 12.4, high: 15 },
   RX_BATTERY_VOLTAGE: { low: 12.4, high: 15 },
   TOYOTA_BAT_V: { low: 12.4, high: 15 },
-  RX_EOT_V2: { high: 125 },
-  RX_VVTOT: { high: 125 },
+  RX_EOT_V2: { high: 110 },
+  RX_VVTOT: { high: 110 },
   TOYOTA_ATF_T_V_10_7E1: { high: 110 },
   TOYOTA_ATF_T_V_14_7E1: { high: 110 },
   TOYOTA_ATF_T_V_21_7E1: { high: 110 },
@@ -111,7 +111,7 @@ export const DEFAULT_LIMITS: Record<string, { low?: number; high?: number }> = {
   RX_ADJUSTED_AMBIENT_T: { low: 3 },
   // за плочките с псевдоними (предварителни, ще се уточнят по историята)
   coolant: { high: 105 },
-  oil: { high: 125 },
+  oil: { high: 110 },
   atf: { high: 110 },
   voltage: { low: 12.4, high: 15 },
   trim: { low: -15, high: 15 },
@@ -130,10 +130,10 @@ export const WARN_LIMITS: Record<string, { low?: number; high?: number }> = {
   // Обща корекция на горивото: до ±10 % е нормално
   SYN_TRIM_B1: { low: -10, high: 10 },
   trim: { low: -10, high: 10 },
-  // Масло
-  RX_EOT_V2: { high: 115 },
-  RX_VVTOT: { high: 115 },
-  oil: { high: 115 },
+  // Масло: жълто над 100 °C, червено над 110 °C
+  RX_EOT_V2: { high: 100 },
+  RX_VVTOT: { high: 100 },
+  oil: { high: 100 },
   // Скоростна кутия (ATF)
   TOYOTA_ATF_T_V_10_7E1: { high: 100 },
   TOYOTA_ATF_T_V_14_7E1: { high: 100 },
