@@ -17,9 +17,19 @@ const WATCHDOG_MS = 6000;
 /** Цикълът не е мръднал толкова време (увиснала заявка) → принудително разблокиране. */
 const STALL_MS = 10000;
 
+/** Толкова поредни пропуска и плочката минава на друг източник, ако има. */
+const SOURCE_MISSES = 3;
+/** Колко пъти по-често се чете средна заявка от таблото спрямо бавна (навън, купе). */
+const PRIORITY_WEIGHT = { fast: 0, medium: 3, slow: 1 } as const;
+
 /**
- * Всеки цикъл: всички бързи + една средна + една бавна (на ред). Така бързите
- * (скорост, обороти, ATF) не чакат цели серии от бавни заявки.
+ * Всеки цикъл: всички бързи + две места. Без избрани плочки двете места са
+ * една средна и една бавна (на ред). С избрани плочки първото място е само за
+ * заявките на таблото, а второто обикаля всичко останало за историята.
+ * Броят заявки в цикъла е същият, затова скоростта и оборотите не се забавят.
+ *
+ * Заявките към един и същ блок се пращат една след друга: всяка смяна на
+ * блока струва две допълнителни команди към адаптера.
  *
  * Изключване: команда, която никога не е отговорила, се изключва след 3
  * неуспеха (или веднага при „не се поддържа“). Команда, която веднъж е
@@ -45,6 +55,12 @@ export class Poller {
   private requests = 0;
   private windowStart = Date.now();
   readonly state = new Map<string, CommandState>();
+  /** Показатели на таблото: за всеки — алтернативните му сигнали по ред. */
+  private wanted: string[][] = [];
+  private seen = new Set<string>();
+  private misses = new Map<string, number>();
+  private credit = new Map<string, number>();
+  private background = 0;
 
   constructor(
     private elm: ElmClient,
@@ -93,18 +109,73 @@ export class Poller {
     this.stallTimer = undefined;
   }
 
+  /** Кои показатели се виждат на таблото. Може да се сменя и по време на запис. */
+  setWanted(groups: string[][]): void {
+    this.wanted = groups;
+  }
+
   private usable(c: CommandDef) {
     return !this.disabled.has(c.id) && this.enabled(c);
   }
 
+  /** Може ли командата да даде този сигнал: още не е пробвана или вече го е давала. */
+  private delivers(c: CommandDef, signalId: string): boolean {
+    if ((this.misses.get(c.id) ?? 0) >= SOURCE_MISSES) return false;
+    return !this.everOk.has(c.id) || this.seen.has(signalId);
+  }
+
+  /** Най-малкото заявки извън бързите, които покриват показателите на таблото. */
+  priorityCommands(): CommandDef[] {
+    const cmds = this.profile.commands.filter((c) => this.usable(c));
+    let open = this.wanted
+      .map((ids) =>
+        ids.flatMap((id) => cmds.filter((c) => c.signals.some((s) => s.id === id) && this.delivers(c, id))),
+      )
+      .filter((sources) => sources.length && !sources.some((c) => c.tier === 'fast'));
+    const out: CommandDef[] = [];
+    while (open.length) {
+      const all = open.flat();
+      const covers = (c: CommandDef) => open.filter((sources) => sources.includes(c)).length;
+      const best = all.reduce((a, c) => (covers(c) > covers(a) ? c : a));
+      out.push(best);
+      open = open.filter((sources) => !sources.includes(best));
+    }
+    return out;
+  }
+
+  /** Редува заявките на таблото плавно според теглото им (средните по-често от бавните). */
+  private pickPriority(list: CommandDef[]): CommandDef {
+    let total = 0;
+    let best = list[0];
+    for (const c of list) {
+      const w = PRIORITY_WEIGHT[c.tier];
+      total += w;
+      this.credit.set(c.id, (this.credit.get(c.id) ?? 0) + w);
+      if (this.credit.get(c.id)! > this.credit.get(best.id)!) best = c;
+    }
+    this.credit.set(best.id, this.credit.get(best.id)! - total);
+    return best;
+  }
+
   private nextBatch(): CommandDef[] {
     const cmds = this.profile.commands.filter((c) => this.usable(c));
-    const fast = cmds.filter((c) => c.tier === 'fast');
-    const mediumAll = cmds.filter((c) => c.tier === 'medium');
-    const slowAll = cmds.filter((c) => c.tier === 'slow');
-    const medium = mediumAll.length ? [mediumAll[this.mediumIndex++ % mediumAll.length]] : [];
-    const slow = slowAll.length ? [slowAll[this.slowIndex++ % slowAll.length]] : [];
-    return [...fast, ...medium, ...slow];
+    const priority = this.priorityCommands();
+    const rest = cmds.filter((c) => !priority.includes(c));
+    const mediumAll = rest.filter((c) => c.tier === 'medium');
+    const slowAll = rest.filter((c) => c.tier === 'slow');
+    const medium = () => (mediumAll.length ? [mediumAll[this.mediumIndex++ % mediumAll.length]] : []);
+    const slow = () => (slowAll.length ? [slowAll[this.slowIndex++ % slowAll.length]] : []);
+
+    const batch = cmds.filter((c) => c.tier === 'fast');
+    if (priority.length) {
+      batch.push(this.pickPriority(priority));
+      const useMedium = slowAll.length === 0 || (mediumAll.length > 0 && this.background++ % 2 === 0);
+      batch.push(...(useMedium ? medium() : slow()));
+    } else {
+      batch.push(...medium(), ...slow());
+    }
+    const blocks = [...new Set(batch.map((c) => c.hdr))];
+    return blocks.flatMap((hdr) => batch.filter((c) => c.hdr === hdr));
   }
 
   /** Ако дълго нищо не отговаря — бърз рестарт на адаптера, без да губим връзката. */
@@ -127,6 +198,7 @@ export class Poller {
   }
 
   private fail(cmd: CommandDef, detail: string, definitive = false): void {
+    this.misses.set(cmd.id, (this.misses.get(cmd.id) ?? 0) + 1);
     if (this.everOk.has(cmd.id)) return; // работила е — не я изключваме
     const n = (this.failures.get(cmd.id) ?? 0) + 1;
     this.failures.set(cmd.id, n);
@@ -155,6 +227,7 @@ export class Poller {
         return;
       }
       this.failures.set(cmd.id, 0);
+      this.misses.set(cmd.id, 0);
       this.everOk.add(cmd.id);
       this.lastOkAt = Date.now();
       if (cmd.tier === 'fast') {
@@ -169,7 +242,10 @@ export class Poller {
       const readings: Reading[] = [];
       for (const sig of cmd.signals) {
         const v = decodeSignal(res.data, sig);
-        if (v !== null && Number.isFinite(v)) readings.push({ t, signalId: sig.id, value: v });
+        if (v !== null && Number.isFinite(v)) {
+          readings.push({ t, signalId: sig.id, value: v });
+          this.seen.add(sig.id);
+        }
       }
       if (readings.length) this.events.onReadings(readings);
     } catch (e) {

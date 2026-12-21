@@ -305,3 +305,83 @@ describe('корекции на горивото — кратка и дълга 
     expect(migrateTiles(done, 12)).toBe(done);
   });
 });
+
+describe('четене с предимство за таблото', () => {
+  /** Адаптер, който отговаря веднага; `dead` са блоковете/командите без отговор. */
+  const run = async (tiles: string[], cycles: number, dead = new Set<string>()) => {
+    const { tileSources } = await import('./signals');
+    const { encodeSignal, payloadLength } = await import('./decoder');
+    const asked: string[] = [];
+    let left = Infinity;
+    const elm = {
+      query: async (c: (typeof DEFAULT_PROFILE.commands)[number]) => {
+        await Promise.resolve();
+        asked.push(c.id);
+        if (asked.length >= left) p.stop();
+        if (dead.has(c.id)) return { ok: false, error: 'NO DATA' };
+        const data = new Uint8Array(payloadLength(c.signals));
+        for (const s of c.signals) encodeSignal(data, s, Math.max(s.min ?? 0, 0) + 1);
+        return { ok: true, data };
+      },
+      reset: () => undefined,
+      init: async () => ({ id: '', voltage: '' }),
+    };
+    const p = new Poller(elm as never, DEFAULT_PROFILE, { onReadings: () => undefined });
+    p.setWanted(tileSources(tiles));
+    left = cycles * 6;
+    await p.start();
+    const count = (id: string) => asked.filter((x) => x === id).length;
+    return { asked, count, p };
+  };
+
+  it('маслото и корекциите се четат многократно по-често, а бързите — на всеки цикъл', async () => {
+    const { DASH_DEFAULT } = await import('./signals');
+    const { count } = await run(DASH_DEFAULT, 120);
+    expect(count('7E0.010D')).toBeGreaterThanOrEqual(119);
+    expect(count('7E0.2151')).toBeGreaterThan(35); // преди: 10
+    expect(count('7E0.2103')).toBeGreaterThan(35);
+    expect(count('7C4.2121')).toBeGreaterThan(12); // купе; преди: 1–2
+    expect(count('7C4.2122')).toBeGreaterThan(12); // навън
+  });
+
+  it('останалите показатели пак се обхождат, за да има история', async () => {
+    const { DASH_DEFAULT } = await import('./signals');
+    const { asked } = await run(DASH_DEFAULT, 160);
+    expect(new Set(asked).size).toBe(DEFAULT_PROFILE.commands.length);
+  });
+
+  it('ако източникът мълчи, плочката минава на следващия', async () => {
+    const { p, count } = await run(['speed', 'ambient'], 60, new Set(['7C4.2122']));
+    expect(p.priorityCommands().map((c) => c.id)).toEqual(['7E0.0146']);
+    expect(count('7E0.0146')).toBeGreaterThan(30);
+  });
+
+  it('показател от бърза заявка не заема място', async () => {
+    const { p } = await run(['speed', 'rpm', 'coolant', 'voltage', 'fuelL100'], 5);
+    expect(p.priorityCommands()).toEqual([]);
+  });
+});
+
+describe('числата на таблото', () => {
+  it('ширината не се сменя: „14,0“, а не „14“; корекциите са със знак', async () => {
+    const { fmtDash, scalePct } = await import('../ui/dash');
+    const t = (id: string, value: number, unit: string) => fmtDash({ id, label: '', sourceId: id, value, sig: { id, unit } as never });
+    expect(t('voltage', 14, 'volts')).toBe('14,0');
+    expect(t('stft1', 2.34, 'percent')).toBe('+2,3');
+    expect(t('ltft1', -0.8, 'percent')).toBe('−0,8');
+    expect(t('ltft1', -0.01, 'percent')).toBe('0,0');
+    expect(t('atf', 97.4, 'celsius')).toBe('97');
+    expect(t('atf', -0.3, 'celsius')).toBe('0');
+    expect(t('rpm', 2284, 'rpm')).toBe('2280');
+    expect(scalePct(130, [40, 120])).toBe(100);
+    expect(scalePct(80, [40, 120])).toBe(50);
+  });
+
+  it('кутията не прескача между два източника, но минава на втория, ако първият спре', async () => {
+    const { resolveTile } = await import('../ui/dash');
+    const at = (a: number, b: number) =>
+      resolveTile('atf', { TOYOTA_ATF_T_V_10_7E1: { t: a, signalId: '', value: 80 }, TOYOTA_ATF_T_V_14_7E1: { t: b, signalId: '', value: 60 } }, new Map()).value;
+    expect(at(10_000, 10_200)).toBe(80);
+    expect(at(10_000, 16_000)).toBe(60);
+  });
+});

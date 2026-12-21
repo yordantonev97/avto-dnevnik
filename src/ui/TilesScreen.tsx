@@ -1,19 +1,29 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ObdApi } from '../obd/useObd';
-import { DASH_DEFAULT, DASH_ITEMS, allSignals } from '../obd/signals';
+import { DASH_DEFAULT, DASH_ITEMS, TILES_KEY as KEY, allSignals } from '../obd/signals';
 import { getSetting, setSetting } from '../data/db';
-import { fmtValue, unitLabel } from './format';
-import { Sparkline } from './Sparkline';
-import { migrateTiles, resolveTile, STALE_MS, tileStatus } from './dash';
+import { unitLabel } from './format';
+import { ArcGauge, BalanceBar, LimitBar } from './Gauges';
+import {
+  fmtDash,
+  heroScale,
+  migrateTiles,
+  resolveTile,
+  STALE_MS,
+  TEMP_SCALE,
+  tileKind,
+  tileLimits,
+  tileStatus,
+  type TileData,
+  type TileKind,
+} from './dash';
 
 const MAX_TILES = 12;
-const KEY = 'dash.tiles.v2';
 
-export function TilesScreen({ obd }: { obd: ObdApi }) {
+export function TilesScreen({ obd, editing, onDone }: { obd: ObdApi; editing: boolean; onDone: () => void }) {
   const signals = useMemo(() => allSignals(obd.profile), [obd.profile]);
   const byId = useMemo(() => new Map(signals.map((s) => [s.id, s])), [signals]);
   const [tiles, setTiles] = useState<string[]>(DASH_DEFAULT);
-  const [editing, setEditing] = useState(false);
   const [filter, setFilter] = useState('');
 
   useEffect(() => {
@@ -26,6 +36,7 @@ export function TilesScreen({ obd }: { obd: ObdApi }) {
 
   const save = (next: string[]) => {
     setTiles(next);
+    obd.setDashTiles(next);
     void setSetting(KEY, next);
   };
   const toggle = (id: string) =>
@@ -53,7 +64,7 @@ export function TilesScreen({ obd }: { obd: ObdApi }) {
       <section className="screen">
         <div className="head">
           <h1>Плочки на таблото</h1>
-          <button onClick={() => setEditing(false)}>Готово</button>
+          <button onClick={onDone}>Готово</button>
         </div>
         <p className="muted">
           Избрани {tiles.length} от {MAX_TILES}. Първата е голямата.
@@ -69,35 +80,114 @@ export function TilesScreen({ obd }: { obd: ObdApi }) {
 
   // Корекциите на горивото се оценяват само на загрят двигател.
   const coolant = resolveTile('coolant', obd.values, byId).value;
+  const view = (id: string): TileView => {
+    const t = resolveTile(id, obd.values, byId);
+    const { level, note } = tileStatus(t, coolant);
+    const age = t.t !== undefined ? Math.max(0, Math.round((obd.now - t.t) / 1000)) : 0;
+    const stale = obd.status === 'connected' && t.t !== undefined && obd.now - t.t > STALE_MS;
+    return {
+      t,
+      note,
+      age: stale ? (age < 60 ? `преди ${age} с` : `преди ${Math.floor(age / 60)} мин`) : undefined,
+      cls: [level ?? '', t.value === undefined ? 'empty' : '', stale ? 'stale' : ''].join(' '),
+    };
+  };
+
+  // Скорост + обороти са един уред, когато скоростта е голямата плочка.
+  const [heroId, ...others] = tiles;
+  const withRpm = heroId === 'speed' && others.includes('rpm');
+  const rest = others.filter((id) => !(withRpm && id === 'rpm'));
+  const of = (kind: TileKind) => rest.filter((id) => tileKind(id) === kind).map(view);
+  const temps = of('temp');
+  const trims = of('trim');
+  const small = of('small');
 
   return (
-    <section className="screen dash-screen">
-      <div className="head">
-        <h1>Табло</h1>
-        <button onClick={() => setEditing(true)}>Промени</button>
-      </div>
-      <div className="dash">
-        {tiles.map((id, i) => {
-          const t = resolveTile(id, obd.values, byId);
-          const { level, note } = tileStatus(t, coolant);
-          const age = t.t !== undefined ? Math.max(0, Math.round((obd.now - t.t) / 1000)) : 0;
-          const stale = obd.status === 'connected' && t.t !== undefined && obd.now - t.t > STALE_MS;
-          const cls = ['dtile', i === 0 ? 'hero' : '', level ?? '', t.value === undefined ? 'empty' : '', stale ? 'stale' : ''].join(' ');
-          return (
-            <div key={id} className={cls}>
-              <div className="dtile-label">{t.label}</div>
-              {stale && <span className="dtile-age">{age < 60 ? `${age} с` : `${Math.floor(age / 60)} мин`}</span>}
-              <div className="dtile-value">
-                <span className="num">{fmtValue(t.sig, t.value)}</span>
-                <span className="dtile-unit">{unitLabel(t.sig)}</span>
-              </div>
-              {note && <div className="dtile-note">{note}</div>}
-              <Sparkline className="dtile-spark" data={obd.history.get(t.sourceId) ?? []} width={200} height={i === 0 ? 34 : 22} fluid />
+    <section className="cluster">
+      {heroId && <Hero main={view(heroId)} rpm={withRpm ? view('rpm') : undefined} />}
+      <div className="cluster-rest">
+        {temps.map(({ t, note, age, cls }) => (
+          <div key={t.id} className={`trow ${cls}`}>
+            <div className="trow-head">
+              <span className="trow-name">{t.label}</span>
+              <span className="note">{age ?? note}</span>
             </div>
-          );
-        })}
+            <LimitBar value={t.value} scale={TEMP_SCALE} {...tileLimits(t)} />
+            <div className="trow-value num">
+              {fmtDash(t)}
+              <small>°C</small>
+            </div>
+          </div>
+        ))}
+        {trims.length > 0 && (
+          <div className="trims">
+            {trims.map(({ t, note, age, cls }) => {
+              const { warn = 10, bad = 25 } = tileLimits(t);
+              return (
+                <div key={t.id} className={`trim ${cls}`}>
+                  <span className="cell-name">{t.label}</span>
+                  <div className="trim-line">
+                    <span className="num">
+                      {fmtDash(t)}
+                      <small>%</small>
+                    </span>
+                    <span className="note">{age ?? (note === 'норма' ? '' : note)}</span>
+                  </div>
+                  <BalanceBar value={t.value} warn={warn} bad={bad} />
+                </div>
+              );
+            })}
+          </div>
+        )}
+        {small.length > 0 && (
+          <div className={`cells ${small.some(({ t }) => t.label.length > 11) ? 'wide' : ''}`}>
+            {small.map(({ t, note, age, cls }) => {
+              // Предупреждението заема реда на мерната единица, а тя отива до числото.
+              const alert = age ?? (note === 'норма' ? undefined : note?.replace('⚠ ', ''));
+              return (
+                <div key={t.id} className={`cell ${cls}`}>
+                  <span className="cell-name">{t.label}</span>
+                  <span className="num">
+                    {fmtDash(t)}
+                    {alert && <small>{unitLabel(t.sig)}</small>}
+                  </span>
+                  {alert ? <span className="note">{alert}</span> : <span className="cell-unit">{unitLabel(t.sig)}</span>}
+                </div>
+              );
+            })}
+          </div>
+        )}
+        {obd.status !== 'connected' && <p className="muted small hint">Свържи адаптера или пусни демо режима от „Връзка“.</p>}
       </div>
-      {obd.status !== 'connected' && <p className="muted small">Свържи адаптера или пусни демо режима от „Връзка“.</p>}
     </section>
+  );
+}
+
+interface TileView {
+  t: TileData;
+  note?: string;
+  /** Попълнено само когато стойността е остаряла. */
+  age?: string;
+  cls: string;
+}
+
+function Hero({ main, rpm }: { main: TileView; rpm?: TileView }) {
+  const arc = heroScale(rpm ? 'rpm' : main.t.id);
+  const text = fmtDash(main.t);
+  return (
+    <div className={`hero ${main.cls} ${arc ? '' : 'plain'}`}>
+      {arc && <ArcGauge value={(rpm ?? main).t.value} {...arc} />}
+      <div className="hero-text">
+        {main.t.id !== 'speed' && <span className="cell-name">{main.t.label}</span>}
+        <span className={`num ${text.length > 3 || main.t.id !== 'speed' ? 'long' : ''}`}>{text}</span>
+        <span className="cell-unit">{unitLabel(main.t.sig)}</span>
+        {rpm ? (
+          <span className={`hero-rpm ${rpm.cls}`}>
+            {fmtDash(rpm.t)} <small>{rpm.age ?? 'об/мин'}</small>
+          </span>
+        ) : null}
+        {(main.age || main.note) && <span className="note">{main.age ?? main.note}</span>}
+      </div>
+    </div>
   );
 }

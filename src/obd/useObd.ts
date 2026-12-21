@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ElmClient } from './elm327';
 import { Poller } from './poller';
 import { SyntheticCalculator } from './synthetic';
-import { DEFAULT_PROFILE } from './signals';
+import { DASH_DEFAULT, DEFAULT_PROFILE, TILES_KEY, tileSources } from './signals';
 import type { CommandState, Reading } from './types';
 import type { Transport } from './transport/Transport';
 import { WebBluetoothTransport } from './transport/WebBluetoothTransport';
@@ -63,6 +63,11 @@ export function useObd() {
       }
     }, 250);
     return () => clearInterval(id);
+  }, []);
+
+  // Показателите на таблото се четат с предимство; смяната важи веднага.
+  const setDashTiles = useCallback((tiles: string[]) => {
+    refs.current.poller?.setWanted(tileSources(tiles));
   }, []);
 
   const addLog = useCallback((line: string) => {
@@ -145,6 +150,7 @@ export function useObd() {
           onError: (e) => addLog(`Грешка: ${errorText(e)}`),
           onLog: addLog,
         });
+        poller.setWanted(tileSources(await getSetting<string[]>(TILES_KEY, DASH_DEFAULT)));
         refs.current = { transport, poller, recorder, synth };
         refs.current.wl = await requestWakeLock();
         setWakeLock(!!refs.current.wl);
@@ -175,6 +181,7 @@ export function useObd() {
     status,
     error,
     adapter,
+    demo: refs.current.transport instanceof SimulatorTransport,
     values,
     history: history.current,
     cmdStates,
@@ -186,6 +193,7 @@ export function useObd() {
     lastDataAt: lastDataAt.current,
     start,
     stop,
+    setDashTiles,
     profile: DEFAULT_PROFILE,
   };
 }

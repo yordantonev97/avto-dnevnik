@@ -70,6 +70,24 @@ export const DASH_ITEMS: Record<string, { label: string; unit: string; group: st
 /** Таблото по подразбиране: първата плочка е голямата. */
 export const DASH_DEFAULT = ['speed', 'rpm', 'coolant', 'atf', 'oil', 'voltage', 'fuelL100', 'stft1', 'ltft1', 'ambient', 'cabin'];
 
+/** Ключ на избраните плочки в настройките. */
+export const TILES_KEY = 'dash.tiles.v2';
+
+/** Изчислените показатели се опресняват, когато дойдат тези, от които се смятат. */
+const COMPUTED_FROM: Record<string, string[]> = {
+  fuelL100: ['maf', 'speed'],
+  SYN_FUEL_L100: ['maf', 'speed'],
+  SYN_FUEL_LH: ['maf'],
+  SYN_DISTANCE: ['speed'],
+  trim: ['stft1', 'ltft1'],
+  SYN_TRIM_B1: ['stft1', 'ltft1'],
+};
+
+/** Сигналите зад плочките: по една група взаимозаменяеми източници за всеки показател. */
+export function tileSources(tiles: string[]): string[][] {
+  return [...new Set(tiles.flatMap((id) => COMPUTED_FROM[id] ?? [id]))].map((id) => ALIASES[id] ?? [id]);
+}
+
 /** Начални 6 плочки (решение от въпросника): ATF, двигател/масло, гориво, акумулатор. */
 export const DEFAULT_TILES = [
   'TOYOTA_ATF_T_V_10_7E1',

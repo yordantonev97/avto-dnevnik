@@ -1,15 +1,19 @@
 :root {
-  --bg: #0e1116;
-  --panel: #171b22;
-  --line: #262c36;
-  --text: #e8ebf0;
-  --muted: #8b94a3;
-  --accent: #4ea1ff;
-  --bad: #e5484d;
+  --bg: #000;
+  --panel: #12161a;
+  --line: #262d34;
+  --text: #f2f5f8;
+  --muted: #aab4be;
+  --accent: #a9cdf2;
+  --track: #39424b;
+  --bad: #e5404a;
+  --bad-fill: #bf1f2a;
   --bad-bg: #3a1416;
-  --warn: #f5a524;
+  --warn: #ffc247;
+  --warn-zone: #e0a01b;
   --warn-bg: #33270f;
-  --ok: #3dd68c;
+  --body: 'Sofia Sans Variable', system-ui, sans-serif;
+  --digits: 'Sofia Sans Semi Condensed Variable', 'Sofia Sans Variable', system-ui, sans-serif;
   color-scheme: dark;
 }
 
@@ -22,7 +26,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 16px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font: 16px/1.4 var(--body);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -38,18 +42,19 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: calc(env(safe-area-inset-top) + 10px) 16px 10px;
+  min-height: calc(env(safe-area-inset-top) + 46px);
+  padding: env(safe-area-inset-top) 20px 0;
   background: var(--bg);
-  border-bottom: 1px solid var(--line);
   z-index: 2;
 }
 
 .brand {
-  font-weight: 700;
+  font-weight: 600;
+  color: var(--muted);
 }
 
 .dot {
-  font-size: 13px;
+  font-size: 16px;
   color: var(--muted);
 }
 
@@ -64,24 +69,24 @@ body {
 }
 
 .dot.on {
-  color: #46c46b;
+  color: var(--text);
 }
 
 .dot.on::before {
-  background: #46c46b;
+  background: var(--text);
 }
 
 .dot.warn {
-  color: #e8a33d;
+  color: var(--warn);
 }
 
 .dot.warn::before {
-  background: #e8a33d;
+  background: var(--warn);
 }
 
 main {
   flex: 1;
-  padding-bottom: calc(env(safe-area-inset-bottom) + 72px);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 62px);
 }
 
 .screen {
@@ -98,8 +103,6 @@ h1 {
 h2 {
   font-size: 15px;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   margin: 20px 0 8px;
 }
 
@@ -227,47 +230,6 @@ a {
   overflow: auto;
 }
 
-.tiles {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-.tile {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 12px;
-  min-height: 120px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.tile.bad {
-  background: var(--bad-bg);
-  border-color: var(--bad);
-}
-
-.tile.empty .tile-value {
-  color: var(--muted);
-}
-
-.tile-name {
-  font-size: 13px;
-  color: var(--muted);
-}
-
-.tile-value {
-  font-size: 34px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-}
-
-.tile.bad .tile-value {
-  color: #ff8a8d;
-}
-
 .unit {
   font-size: 15px;
   font-weight: 400;
@@ -383,7 +345,7 @@ table.cmp tr.watch td {
   right: 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  background: var(--panel);
+  background: var(--bg);
   border-top: 1px solid var(--line);
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -392,14 +354,21 @@ table.cmp tr.watch td {
   border: 0;
   border-radius: 0;
   background: transparent;
-  padding: 14px 4px;
+  min-height: 58px;
+  padding: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  line-height: 1.2;
   color: var(--muted);
   font-size: 14px;
 }
 
 .tabs button.active {
-  color: var(--accent);
-  font-weight: 700;
+  color: #fff;
+  font-weight: 600;
 }
 
 /* ---------- Табло ---------- */
@@ -415,154 +384,447 @@ button.link {
   font-size: 13px;
 }
 
-.dash {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-}
-
-@media (min-width: 640px) {
-  .dash {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-.dtile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 118px;
-  padding: 14px 14px 10px;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #1a1f27 0%, #141820 100%);
-  border: 1px solid #232a35;
-  overflow: hidden;
-  transition: border-color 0.3s, background 0.3s;
-}
-
-.dtile.hero {
-  grid-column: 1 / -1;
-  min-height: 190px;
-  align-items: center;
-  text-align: center;
-}
-
-.dtile-label {
-  font-size: 12px;
+.bar button.link {
+  min-height: 44px;
+  margin-right: -12px;
+  padding: 0 12px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Числата се сменят веднага; плавни са само дъгата, белезите и цветовете. */
+.cluster {
+  --pad: 14px;
+  --big: 46px;
+  max-width: 560px;
+  margin: 0 auto;
+  line-height: 1.2;
+}
+
+.num {
+  font-family: var(--digits);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 0.33s;
+}
+
+.num small {
+  margin-left: 3px;
+  font-size: 0.4em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.cell-name,
+.cell-unit {
+  font-size: 15px;
   color: var(--muted);
 }
 
-.dtile-value {
+.cell-unit {
+  font-size: 14px;
+}
+
+.note {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.hero {
+  position: relative;
+  height: var(--hero, 232px);
+  text-align: center;
+  transition: background-color 0.33s;
+}
+
+.hero.plain {
+  height: auto;
+  padding: 16px 20px 20px;
+}
+
+.arc {
+  display: block;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.arc-track,
+.arc-fill {
+  fill: none;
+  stroke: #20262c;
+  stroke-width: 14;
+}
+
+.arc-fill {
+  stroke: var(--accent);
+  transition:
+    stroke-dashoffset 0.25s linear,
+    stroke 0.33s;
+}
+
+.arc-cut {
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+
+.arc-mark {
+  fill: #8f9aa5;
+  font-size: 15px;
+  text-anchor: middle;
+}
+
+.hero-text {
   display: flex;
-  align-items: baseline;
-  gap: 5px;
-  margin: 6px 0 4px;
+  flex-direction: column;
+  align-items: center;
 }
 
-.dtile-value .num {
-  font-size: 40px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+.hero:not(.plain) .hero-text {
+  position: absolute;
+  inset: auto 0 2px;
 }
 
-.dtile.hero .dtile-value .num {
-  font-size: 96px;
-  font-weight: 300;
+.hero .num {
+  font-size: calc(var(--hero, 232px) * 0.5);
   letter-spacing: -0.04em;
 }
 
-.dtile-unit {
-  font-size: 14px;
+.hero .num.num.long {
+  font-size: calc(var(--hero, 232px) * 0.36);
+}
+
+.hero .cell-unit {
+  font-size: 17px;
+}
+
+.hero-rpm {
+  margin-top: 5px;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-rpm small {
+  font-size: 1em;
   color: var(--muted);
 }
 
-.dtile.hero .dtile-unit {
-  font-size: 18px;
+.cluster-rest {
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
 }
 
-.dtile-spark {
-  display: block;
-  color: var(--accent);
+.trow {
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 106px;
+  column-gap: 8px;
+  row-gap: 8px;
+  padding: var(--pad) 20px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.33s;
+}
+
+.trow-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.trow-name {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.trow-value {
+  grid-area: 1 / 2 / 3 / 3;
+  align-self: center;
+  text-align: right;
+  font-size: var(--big);
+  letter-spacing: -0.03em;
+}
+
+.gbar {
+  position: relative;
+  height: 16px;
+}
+
+.gbar > i {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+
+.gbar-track {
+  background: var(--track);
+}
+
+.gbar-warn {
+  background: var(--warn-zone);
+}
+
+.gbar-bad {
+  background: var(--bad);
+}
+
+.gbar > .gbar-zero {
+  top: 3px;
+  left: 50%;
+  right: auto;
+  width: 2px;
+  height: 10px;
+  margin-left: -1px;
+  background: #8f9aa5;
+}
+
+.gbar-pos {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.25s linear;
+}
+
+.gbar-pos i {
+  position: absolute;
+  top: 0;
+  left: -2px;
+  width: 4px;
+  height: 16px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--row, var(--bg));
+}
+
+.trims {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+  padding: 0 6px;
+}
+
+.trim {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: var(--pad) 14px;
+  transition: background-color 0.33s;
+}
+
+.trim-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.trim .num,
+.cell .num {
+  font-size: 32px;
+}
+
+.cells {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: space-between;
+  row-gap: 4px;
+  padding: 6px 12px;
+}
+
+.cell .note {
+  font-size: 14px;
+  line-height: 1.15;
+}
+
+.cells.wide {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 104px;
+  padding: 8px;
+  transition: background-color 0.33s;
+}
+
+.cells.wide .cell {
+  max-width: none;
+}
+
+.hint {
+  padding: 0 20px;
+}
+
+/* Внимание: жълти цифри. Извън норма: светва цялото поле, без мигане. */
+.cluster .warn {
+  color: inherit;
+}
+
+.warn > .num,
+.warn > * > .num,
+.warn .note {
+  color: var(--warn);
+}
+
+.cluster .bad {
+  --row: var(--bad-fill);
+  background-color: var(--bad-fill);
+}
+
+.bad .note,
+.bad .cell-name,
+.bad .cell-unit {
+  color: #fff;
+}
+
+.bad .gbar-track {
+  background: #e58087;
+}
+
+.bad .gbar-bad {
+  background: #fff;
+}
+
+/* Остаряла или липсваща стойност: сиви цифри. */
+.cluster .stale > .num,
+.cluster .stale > * > .num,
+.cluster .empty > .num,
+.cluster .empty > * > .num,
+.hero-rpm.stale,
+.hero-rpm.empty {
+  color: #7c8793;
+}
+
+.stale .note {
+  color: var(--warn);
+}
+
+.stale .gbar-pos {
   opacity: 0.45;
 }
 
-.dtile.stale .num {
-  color: #5d6574;
+.cluster .bad.stale > .num,
+.cluster .bad.stale > * > .num,
+.cluster .bad.stale .note {
+  color: #f4c3c6;
 }
 
-.dtile-age {
-  position: absolute;
-  top: 12px;
-  right: 14px;
-  font-size: 11px;
-  font-weight: 600;
-  color: #e8a33d;
+/* По-нисък екран (Bluefy с лентите си): всичко пак се събира без превъртане. */
+@media (max-height: 800px) and (orientation: portrait) {
+  .cluster {
+    --hero: 200px;
+    --pad: 10px;
+    --big: 42px;
+  }
+
+  .hero .num {
+    font-size: calc(var(--hero) * 0.46);
+  }
+
+  .cluster-rest {
+    margin-top: 8px;
+  }
 }
 
-.dtile.empty .num {
-  color: #4a5260;
+@media (max-height: 690px) and (orientation: portrait) {
+  .cluster {
+    --hero: 164px;
+    --pad: 7px;
+    --big: 36px;
+  }
+
+  .hero .num {
+    font-size: calc(var(--hero) * 0.42);
+  }
+
+  .hero .cell-unit,
+  .hero-rpm {
+    font-size: 16px;
+  }
+
+  .hero-rpm {
+    margin-top: 1px;
+  }
+
+  .cells {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .trim .num,
+  .cell .num {
+    font-size: 26px;
+  }
 }
 
-.dtile.bad {
-  border-color: var(--bad);
-  background: linear-gradient(180deg, #2a1418 0%, #1c1013 100%);
+/* Телефонът на стойка в хоризонтално положение: уредът вляво, останалото вдясно. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .cluster {
+    --hero: 250px;
+    --pad: 3px;
+    --big: 30px;
+    max-width: none;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: center;
+    padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
+  }
+
+  .cluster-rest {
+    margin: 0;
+    border-top: 0;
+  }
+
+  .trow {
+    row-gap: 2px;
+  }
+
+  .trow-name {
+    font-size: 17px;
+  }
+
+  .trim .num,
+  .cell .num {
+    font-size: 24px;
+  }
+
+  .trim,
+  .cell {
+    gap: 1px;
+  }
+
+  .cells {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .cell {
+    padding: 3px 8px;
+  }
+
+  .tabs button {
+    min-height: 44px;
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  main {
+    padding-bottom: calc(env(safe-area-inset-bottom) + 46px);
+  }
 }
 
-.dtile.bad .num,
-.dtile.bad .dtile-label {
-  color: #ff8a8d;
-}
-
-.dtile-note {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-.dtile.bad .dtile-note {
-  color: #ff8a8d;
-}
-
-/* Зелено: в нормата — само тънка лента и надпис, за да не крещи. */
-.dtile.ok {
-  border-color: #1f4d36;
-}
-
-.dtile.ok .dtile-note {
-  color: var(--ok);
-}
-
-/* Жълто: внимание — видимо, но по-тихо от червеното. */
-.dtile.warn {
-  border-color: var(--warn);
-  background: linear-gradient(180deg, #2a2312 0%, #1c180e 100%);
-}
-
-.dtile.warn .num,
-.dtile.warn .dtile-label,
-.dtile.warn .dtile-note {
-  color: #ffc861;
-}
-
-.dtile.warn .dtile-spark {
-  color: var(--warn);
-  opacity: 0.8;
-}
-
-.dtile.bad .dtile-spark {
-  color: var(--bad);
-  opacity: 0.8;
-}
-
-/* Последната плочка, ако остане сама на реда, се разпъва (само при 2 колони). */
-@media (max-width: 639px) {
-  .dash .dtile:last-child:nth-child(even) {
-    grid-column: 1 / -1;
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
   }
 }

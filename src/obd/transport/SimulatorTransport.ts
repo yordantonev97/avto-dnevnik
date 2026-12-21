@@ -87,6 +87,8 @@ export class SimulatorTransport implements Transport {
       RX_LONG_FT_B1S1: s.ltft, LONGFT1: s.ltft, LONGFT2: s.ltft + 0.8,
       RX_EOT_V2: s.oil, RX_VVTOT: s.oil,
       TOYOTA_ATF_T_V_10_7E1: s.atf, TOYOTA_ATF_T_V_11: s.atf + 4,
+      TOYOTA_ATF_T_V_14_7E1: s.atf, TOYOTA_ATF_T_V_21_7E1: s.atf,
+      RX_AAT_7C4: 6, AAT: 6, RX_ADJUSTED_AMBIENT_T: 6, RX_CABIN_T: 21,
       TOYOTA_ODO: s.odo,
       IAT: s.iat,
     };
