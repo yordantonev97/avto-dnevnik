@@ -2,6 +2,9 @@ import type { Transport } from './Transport';
 import { NAME_PREFIXES, candidateServices } from './bleCandidates';
 import { errorText, isUserCancel } from '../errors';
 
+const CONNECT_TIMEOUT_MS = 10_000;
+const CHANNEL_TIMEOUT_MS = 12_000;
+
 export interface BleChannelInfo {
   service: string;
   notify: string;
@@ -20,6 +23,9 @@ export class WebBluetoothTransport implements Transport {
   private decoder = new TextDecoder();
   private encoder = new TextEncoder();
   info?: BleChannelInfo;
+  private closed = false;
+  /** Дали браузърът поддържа `gatt.connected` — иначе не съдим по него. */
+  private flagWorks = false;
 
   constructor(private opts: { acceptAll?: boolean; log?: (msg: string) => void } = {}) {}
 
@@ -53,16 +59,59 @@ export class WebBluetoothTransport implements Transport {
       }
     }
     this.log?.(`Избран: ${this.device.name ?? '(без име)'}`);
-    this.device.addEventListener('gattserverdisconnected', () => this.discCbs.forEach((cb) => cb()));
+    this.device.addEventListener('gattserverdisconnected', () => {
+      if (this.device?.gatt?.connected) return; // закъсняло съобщение за старата връзка
+      this.writeChar = undefined;
+      this.discCbs.forEach((cb) => cb());
+    });
+    await this.open();
+  }
+
+  /** Работи без ново избиране: разрешението за адаптера важи, докато страницата е отворена. */
+  async reconnect(): Promise<void> {
+    if (!this.device?.gatt) throw new Error('Няма избран адаптер');
+    this.writeChar = undefined;
+    this.device.gatt.disconnect(); // чисти и увисналата връзка, и предишен незавършил опит
+    await this.open();
+  }
+
+  isConnected(): boolean {
+    return !this.flagWorks || this.device?.gatt?.connected !== false;
+  }
+
+  /** GATT връзка → услуга → известия. След прекъсване всичко се взима наново. */
+  private async open(): Promise<void> {
+    const gatt = this.device!.gatt!;
+    this.closed = false;
     let server: BluetoothRemoteGATTServer;
     try {
-      server = await this.device.gatt!.connect();
+      // iOS чака адаптера безкрайно, затова ограничаваме опита.
+      server = await withTimeout(gatt.connect(), CONNECT_TIMEOUT_MS, 'адаптерът не отговаря');
     } catch (e) {
-      throw new Error(`Свързване с ${this.device.name ?? 'адаптера'}: ${errorText(e)}`);
+      gatt.disconnect();
+      throw new Error(`Свързване с ${this.device!.name ?? 'адаптера'}: ${errorText(e)}`);
     }
+    if (this.closed) {
+      gatt.disconnect();
+      throw new Error('Връзката е спряна');
+    }
+    this.flagWorks = gatt.connected === true;
     this.log?.('Връзка с адаптера — търся услугата…');
+    try {
+      await withTimeout(this.openChannel(server), CHANNEL_TIMEOUT_MS, 'услугата не отговаря');
+    } catch (e) {
+      this.writeChar = undefined;
+      gatt.disconnect();
+      throw e;
+    }
+  }
 
-    for (const uuid of optionalServices) {
+  private async openChannel(server: BluetoothRemoteGATTServer): Promise<void> {
+    const known = this.info?.service;
+    const services = known ? [known, ...candidateServices().filter((u) => u !== known)] : candidateServices();
+    let notify: BluetoothRemoteGATTCharacteristic | undefined;
+    let write: BluetoothRemoteGATTCharacteristic | undefined;
+    for (const uuid of services) {
       let service: BluetoothRemoteGATTService;
       try {
         service = await server.getPrimaryService(uuid);
@@ -70,43 +119,47 @@ export class WebBluetoothTransport implements Transport {
         continue;
       }
       const chars = await service.getCharacteristics();
-      const notify = chars.find((c) => c.properties.notify || c.properties.indicate);
-      const write = chars.find((c) => c.properties.write || c.properties.writeWithoutResponse);
+      notify = chars.find((c) => c.properties.notify || c.properties.indicate);
+      write = chars.find((c) => c.properties.write || c.properties.writeWithoutResponse);
       if (notify && write) {
         this.log?.(`Услуга ${service.uuid}`);
-        this.notifyChar = notify;
-        this.writeChar = write;
         this.info = {
           service: service.uuid,
           notify: notify.uuid,
           write: write.uuid,
           // Без потвърждение е по-бързо (няма излишно чакане при всяка команда).
-          writeWithoutResponse: write.properties.writeWithoutResponse,
+          // Ако вече сме видели, че не работи, не го пробваме пак.
+          writeWithoutResponse: this.info?.writeWithoutResponse ?? write.properties.writeWithoutResponse,
         };
         break;
       }
     }
-    if (!this.notifyChar || !this.writeChar) {
-      server.disconnect();
+    if (!notify || !write) {
       throw new Error(
         'Адаптерът е намерен, но не открих позната услуга. Прочети UUID-а с nRF Connect и го въведи в настройките.',
       );
     }
-    this.notifyChar.addEventListener('characteristicvaluechanged', (ev) => {
-      const v = (ev.target as BluetoothRemoteGATTCharacteristic).value;
-      if (v) {
-        const chunk = this.decoder.decode(v);
-        this.dataCbs.forEach((cb) => cb(chunk));
-      }
-    });
-    await this.notifyChar.startNotifications();
+    this.notifyChar?.removeEventListener('characteristicvaluechanged', this.onValue);
+    this.notifyChar = notify;
+    notify.addEventListener('characteristicvaluechanged', this.onValue);
+    await notify.startNotifications();
+    this.writeChar = write;
   }
+
+  private onValue = (ev: Event) => {
+    const v = (ev.target as BluetoothRemoteGATTCharacteristic).value;
+    if (v) {
+      const chunk = this.decoder.decode(v);
+      this.dataCbs.forEach((cb) => cb(chunk));
+    }
+  };
 
   get deviceName(): string {
     return this.device?.name ?? 'адаптер';
   }
 
   async disconnect(): Promise<void> {
+    this.closed = true;
     try {
       await this.notifyChar?.stopNotifications();
     } catch {
@@ -146,9 +199,9 @@ export class WebBluetoothTransport implements Transport {
   }
 }
 
-function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+function withTimeout<T>(p: Promise<T>, ms: number, text = 'Записът към адаптера увисна'): Promise<T> {
   return new Promise<T>((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error('Записът към адаптера увисна')), ms);
+    const t = setTimeout(() => reject(new Error(text)), ms);
     p.then(
       (v) => {
         clearTimeout(t);

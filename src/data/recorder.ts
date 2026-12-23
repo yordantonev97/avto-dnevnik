@@ -52,7 +52,14 @@ export class SessionRecorder {
     await saveChunk({ sessionId: this.id, seq: this.seq++, rows, signals: [...this.signals] });
   }
 
-  summary(): SessionSummary {
+  /** Записва дотук, без да приключва — iOS може да затвори страницата на заден план. */
+  async checkpoint(): Promise<void> {
+    if (!this.signals.length) return;
+    await this.flush();
+    await saveSession(this.summary());
+  }
+
+  summary(endedAt = Date.now()): SessionSummary {
     const pick = (m: Map<string, StatsAccumulator>) => {
       const o: SessionSummary['all'] = {};
       for (const [k, acc] of m) {
@@ -66,7 +73,7 @@ export class SessionRecorder {
       id: this.id,
       profileId: this.profileId,
       startedAt: this.startedAt,
-      endedAt: Date.now(),
+      endedAt,
       odoStart: this.odoStart,
       odoEnd: odoEnd !== undefined ? Math.round(odoEnd) : undefined,
       distanceKm: Math.round(this.distanceKm * 10) / 10,
@@ -75,9 +82,9 @@ export class SessionRecorder {
     };
   }
 
-  async finish(): Promise<SessionSummary> {
+  async finish(endedAt?: number): Promise<SessionSummary> {
     await this.flush();
-    const s = this.summary();
+    const s = this.summary(endedAt);
     await saveSession(s);
     return s;
   }

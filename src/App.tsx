@@ -19,14 +19,15 @@ export default function App() {
   const obd = useObd();
   const [tab, setTab] = useState<Tab>('connect');
   const [editing, setEditing] = useState(false);
-  const live = obd.status === 'connected';
+  const live = obd.active;
+  const reconnecting = obd.status === 'reconnecting';
   const stalled = live && obd.now - obd.lastDataAt > STALE_MS;
 
   return (
     <div className="app">
       <header className="bar">
-        <span className={`dot ${live ? (stalled ? 'warn' : 'on') : ''}`}>
-          {!live ? 'Няма връзка' : stalled ? `Няма данни ${Math.round((obd.now - obd.lastDataAt) / 1000)} с` : obd.demo ? 'Демо режим, примерни данни' : 'Записва'}
+        <span className={`dot ${live ? (stalled || reconnecting ? 'warn' : 'on') : ''}`}>
+          {!live ? 'Няма връзка' : reconnecting ? 'Връщам връзката…' : stalled ? `Няма данни ${Math.round((obd.now - obd.lastDataAt) / 1000)} с` : obd.demo ? 'Демо режим, примерни данни' : 'Записва'}
         </span>
         {tab === 'tiles' && !editing ? (
           <button className="link" onClick={() => setEditing(true)}>

@@ -27,7 +27,7 @@ export function ConnectScreen({ obd }: { obd: ObdApi }) {
       <h1>Диагностика</h1>
       <p className="muted">{obd.profile.name}</p>
 
-      {obd.status !== 'connected' ? (
+      {!obd.active ? (
         <>
           <button className="primary big" disabled={obd.status === 'connecting'} onClick={() => obd.start('ble')}>
             {obd.status === 'connecting' ? 'Свързване…' : 'Свържи адаптер'}
@@ -92,6 +92,9 @@ export function ConnectScreen({ obd }: { obd: ObdApi }) {
               <b>{obd.wakeLock ? 'да' : 'не — изключи автоматичното заключване'}</b>
             </div>
           </div>
+          {obd.status === 'reconnecting' && (
+            <p className="warn">Връзката прекъсна. Връщам я сам, пътуването продължава.</p>
+          )}
           <p className="muted small">Записът тече автоматично. Натисни „Край“, когато спреш колата.</p>
           <button className="primary big" onClick={() => obd.stop()}>
             Край на пътуването

@@ -93,6 +93,8 @@ export interface ServiceResult {
   /** Код от отрицателен отговор (0x7F), напр. 0x31 = requestOutOfRange */
   nrc?: number;
   error?: string;
+  /** Отговорът е на друга заявка. */
+  mismatch?: boolean;
 }
 
 /** Проверява дали отговорът е положителен за дадената заявка и връща чистите данни. */
@@ -100,9 +102,9 @@ export function extractServiceData(payload: Uint8Array, cmdHex: string): Service
   const req = hexToBytes(cmdHex);
   if (payload.length === 0) return { ok: false, error: 'празен отговор' };
   if (payload[0] === 0x7f) return { ok: false, nrc: payload[2] };
-  if (payload[0] !== req[0] + 0x40) return { ok: false, error: 'неочакван отговор' };
+  if (payload[0] !== req[0] + 0x40) return { ok: false, error: 'неочакван отговор', mismatch: true };
   for (let i = 1; i < req.length; i++) {
-    if (payload[i] !== req[i]) return { ok: false, error: 'друг PID в отговора' };
+    if (payload[i] !== req[i]) return { ok: false, error: 'друг PID в отговора', mismatch: true };
   }
   return { ok: true, data: payload.slice(req.length) };
 }

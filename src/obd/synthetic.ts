@@ -1,6 +1,9 @@
 import type { Reading } from './types';
 import { ALIASES } from './signals';
 
+/** По-дълга дупка в данните не се брои за изминат път — не знаем как е карано. */
+const MAX_SPEED_GAP_MS = 10_000;
+
 /** Изчислява производните показатели от последните стойности. */
 export class SyntheticCalculator {
   private last = new Map<string, Reading>();
@@ -22,7 +25,7 @@ export class SyntheticCalculator {
 
     const speed = this.get('speed');
     if (speed !== undefined && readings.some((r) => ALIASES.speed.includes(r.signalId))) {
-      if (this.lastSpeedT) this.distanceKm += (speed * (t - this.lastSpeedT)) / 3_600_000;
+      if (this.lastSpeedT && t - this.lastSpeedT <= MAX_SPEED_GAP_MS) this.distanceKm += (speed * (t - this.lastSpeedT)) / 3_600_000;
       this.lastSpeedT = t;
       out.push({ t, signalId: 'SYN_DISTANCE', value: Math.round(this.distanceKm * 100) / 100 });
     }

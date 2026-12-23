@@ -84,7 +84,7 @@ export function TilesScreen({ obd, editing, onDone }: { obd: ObdApi; editing: bo
     const t = resolveTile(id, obd.values, byId);
     const { level, note } = tileStatus(t, coolant);
     const age = t.t !== undefined ? Math.max(0, Math.round((obd.now - t.t) / 1000)) : 0;
-    const stale = obd.status === 'connected' && t.t !== undefined && obd.now - t.t > STALE_MS;
+    const stale = obd.active && t.t !== undefined && obd.now - t.t > STALE_MS;
     return {
       t,
       note,
@@ -157,7 +157,7 @@ export function TilesScreen({ obd, editing, onDone }: { obd: ObdApi; editing: bo
             })}
           </div>
         )}
-        {obd.status !== 'connected' && <p className="muted small hint">Свържи адаптера или пусни демо режима от „Връзка“.</p>}
+        {!obd.active && <p className="muted small hint">Свържи адаптера или пусни демо режима от „Връзка“.</p>}
       </div>
     </section>
   );

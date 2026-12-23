@@ -13,6 +13,10 @@ export class ElmClient {
   /** След изтекло време отговорът на старата команда може да дойде късно — трябва да го изчакаме. */
   private stale = false;
   private staleWaiter?: () => void;
+  /** Сменя се при reset — команда отпреди него вече не бива да се праща. */
+  private epoch = 0;
+  /** Кога адаптерът последно е пратил нещо, дори „NO DATA“. */
+  lastRxAt = Date.now();
   log: (dir: '>' | '<', text: string) => void = () => {};
 
   constructor(private transport: Transport) {
@@ -20,6 +24,7 @@ export class ElmClient {
   }
 
   private onChunk(chunk: string) {
+    this.lastRxAt = Date.now();
     this.buffer += chunk;
     const idx = this.buffer.indexOf('>');
     if (idx >= 0 && !this.waiter) {
@@ -41,8 +46,11 @@ export class ElmClient {
 
   /** Изпраща една команда и връща суровия текстов отговор (без '>' и ехо). */
   send(cmd: string, timeoutMs = 2500): Promise<string> {
+    const epoch = this.epoch;
     const run = async () => {
+      if (epoch !== this.epoch) throw new Error('Рестарт на връзката');
       if (this.stale) await this.waitStale(1500);
+      if (epoch !== this.epoch) throw new Error('Рестарт на връзката');
       this.buffer = '';
       const p = new Promise<string>((resolve, reject) => {
         const timer = setTimeout(() => {
@@ -82,9 +90,15 @@ export class ElmClient {
     return next;
   }
 
-  /** Аварийно: прекъсва чакащата команда и изчиства опашката, за да тръгне всичко наново. */
-  reset(): void {
+  /**
+   * Аварийно: прекъсва чакащата команда и изчиства опашката, за да тръгне всичко наново.
+   * Отговорът на прекъснатата команда още може да дойде — следващата го изчаква, иначе всички
+   * отговори се изместват с един. При нова връзка (`fresh`) стар отговор няма как да дойде.
+   */
+  reset(fresh = false): void {
+    this.epoch++;
     const w = this.waiter;
+    const late = !fresh && (!!w || this.stale);
     this.waiter = undefined;
     if (w) {
       clearTimeout(w.timer);
@@ -93,7 +107,7 @@ export class ElmClient {
     this.queue = Promise.resolve();
     this.buffer = '';
     this.staleWaiter?.();
-    this.stale = false;
+    this.stale = late;
     this.currentHeader = '';
     this.currentRx = '';
   }
@@ -154,6 +168,9 @@ export class ElmClient {
     if (parsed.error) return { ok: false, error: parsed.error };
     const payload = parsed.byHeader.get(cmd.rax) ?? parsed.byHeader.values().next().value;
     if (!payload) return { ok: false, error: 'няма отговор' };
-    return extractServiceData(payload, cmd.cmd);
+    const res = extractServiceData(payload, cmd.cmd);
+    // Отговор на друга заявка: нашият още пътува. Изчакваме го, за да се изравним.
+    if (res.mismatch) this.stale = true;
+    return res;
   }
 }

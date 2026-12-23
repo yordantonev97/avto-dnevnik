@@ -76,7 +76,8 @@ export class Poller {
   async start(): Promise<void> {
     if (this.running) return;
     this.running = true;
-    this.lastProgressAt = Date.now();
+    // Може да е повторно пускане след прекъсване — паузата не е забиване.
+    this.lastProgressAt = this.lastOkAt = this.lastFastOkAt = Date.now();
     // Отделен таймер, който работи дори ако самият цикъл е блокирал на някоя заявка.
     this.stallTimer = setInterval(() => {
       if (this.running && Date.now() - this.lastProgressAt > STALL_MS) {
